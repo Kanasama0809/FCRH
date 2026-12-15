@@ -198,7 +198,7 @@ details.fold[open] summary::after{content:"－";}
 .slot .nm em{font-style:normal;display:block;font-size:9.5px;color:var(--amber);font-family:"Oswald",sans-serif;letter-spacing:.03em;}
 .str b.fn{font-size:18px;line-height:1.35;}
 .abs{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px;}
-.ab{display:grid;grid-template-columns:78px 1fr 30px;gap:8px;align-items:center;margin-bottom:6px;}
+.ab{display:grid;grid-template-columns:98px 1fr 30px;gap:8px;align-items:center;margin-bottom:6px;}
 .ab s{text-decoration:none;font-size:12px;color:var(--dim);}
 .ab .bar{height:8px;background:rgba(242,245,238,.12);border-radius:2px;overflow:hidden;}
 .ab .bar i{display:block;height:100%;background:var(--chalk);}
@@ -416,25 +416,28 @@ function clusterName(){
  for(var i=1;i<ys.length;i++){if(ys[i-1]-ys[i]>7){g.push(c);c=1;}else c++;}g.push(c);return g.join('-');
 }
 function migrateForm(){
+ if(!TACS[S.tac])S.tac=TACOLD[S.tac]||'poss';
  if(S.fpos)return;
  if(S.fs&&S.fbl){var out=[{x:50,y:92}],yy=YS[S.fbl.length]||YS[3];S.fbl.forEach(function(n,bi){XS[n].forEach(function(x){out.push({x:x,y:yy[bi]});});});S.fpos=out;}
  else{presetSet(BANDS[S.form]?S.form:'4-4-2');bestXI();}
 }
-var TACS={bal:{n:'バランス',d:'攻守のバランスをとる',f:1,a:1},
- atk:{n:'攻撃的',d:'点を取りにいくが、失点も増える',f:1.13,a:1.12},
- def:{n:'守備的',d:'しっかり守る。点は入りにくい',f:.85,a:.8},
- cnt:{n:'カウンター',d:'格上相手に強い',f:.94,a:.92,cnt:1},
- pos:{n:'ポゼッション',d:'ボールを持つ。連携が高いほど効く',f:1,a:1,pos:1}};
-var FOC={atk:{n:'攻撃練習',d:'シュートと崩しを徹底。<br>FWと攻撃的MFが伸びやすい',ab:{ATK:.18,PAS:.08},m:{fw:1.4,mf:1.15,df:.8,gk:.8},inj:1,chem:1},
- def:{n:'守備練習',d:'守備の組織と1対1。<br>DFとGKが伸びやすい',ab:{DEF:.18},m:{fw:.8,mf:1.1,df:1.4,gk:1.4},inj:1,chem:1},
+var TACS={
+ poss:{n:'ポゼッション',d:'ボールを持って短いパスで組み立てる。連携が高いほど効く',f:1,a:1,pos:1},
+ sct:{n:'ショートカウンター',d:'前で奪ってすぐ攻める。点は取りやすいが、体力を多く使う',f:1.09,a:1.03,tire:1.2},
+ lct:{n:'ロングカウンター',d:'守りを固めて一気に。失点が少なく、格上に強い',f:.92,a:.86,cnt:1},
+ side:{n:'サイドアタック',d:'サイドを広く使う。WGとSBが良いほど効く',f:1.03,a:1.01,side:1},
+ lb:{n:'ロングボール',d:'前線へ長いボール。フィジカルとスピードの勝負',f:1.02,a:1.02,lb:1}};
+var TACOLD={bal:'poss',pos:'poss',atk:'sct',def:'lct',cnt:'lct'};
+var FOC={atk:{n:'攻撃練習',d:'シュートと崩しを徹底。<br>FWと攻撃的MFが伸びやすい',ab:{ATK:.18,DRI:.08},m:{fw:1.4,mf:1.15,df:.8,gk:.8},inj:1,chem:1},
+ def:{n:'守備練習',d:'守備の組織と1対1。<br>DFとGKが伸びやすい',ab:{DEF:.18,POS:.06},m:{fw:.8,mf:1.1,df:1.4,gk:1.4},inj:1,chem:1},
  phy:{n:'フィジカル強化',d:'走り込みと筋トレ。<br>全員よく伸びるが、ケガが増える',ab:{PHY:.14,SPD:.06,STA:.14},m:{fw:1.25,mf:1.25,df:1.25,gk:1.1},inj:1.8,chem:1},
- tac:{n:'戦術・連携',d:'紅白戦とミーティング。<br>連携が上がる。個人の伸びは控えめ',ab:{PAS:.12},m:{fw:.85,mf:.9,df:.85,gk:.85},inj:.8,chem:8},
+ tac:{n:'戦術・連携',d:'紅白戦とミーティング。<br>連携が上がる。個人の伸びは控えめ',ab:{POS:.1,JDG:.1},m:{fw:.85,mf:.9,df:.85,gk:.85},inj:.8,chem:8},
  rest:{n:'休養・調整',d:'疲れを抜く。<br>ケガが早く治る。伸びは小さい',m:{fw:.5,mf:.5,df:.5,gk:.5},inj:.4,chem:2,heal:1},
  camp:{n:'夏合宿',d:'8月だけ。<br>全員が大きく伸びるが、ケガも増える',ab:{STA:.1,PHY:.06},m:{fw:1.6,mf:1.6,df:1.6,gk:1.5},inj:1.5,chem:5}};
-var AB=['ATK','DEF','PAS','SPD','PHY','STA'];
-var ABJ={ATK:'攻撃',DEF:'守備',PAS:'パス',SPD:'スピード',PHY:'フィジカル',STA:'スタミナ'};
-var ABGK={ATK:'攻撃',DEF:'セービング',PAS:'キック',SPD:'反応',PHY:'フィジカル',STA:'スタミナ'};
-var ABP={GK:[-25,6,-4,2,3,-2],CB:[-12,7,-3,-2,6,0],SB:[-3,3,0,4,-2,4],DM:[-6,5,3,-3,2,3],CM:[-1,0,5,-1,-1,3],OM:[4,-8,6,1,-4,0],WG:[4,-8,1,7,-4,1],CF:[8,-12,-2,2,4,-1]};
+var AB=['ATK','DEF','PHY','SPD','STA','DRI','POS','JDG'];
+var ABJ={ATK:'攻撃',DEF:'守備',PHY:'フィジカル',SPD:'スピード',STA:'スタミナ',DRI:'ドリブル',POS:'ポジショニング',JDG:'判断力'};
+var AW={GK:{ATK:0,DEF:.34,PHY:.16,SPD:0,STA:0,DRI:0,POS:.24,JDG:.26},CB:{ATK:0,DEF:.34,PHY:.22,SPD:.09,STA:.05,DRI:0,POS:.18,JDG:.12},SB:{ATK:.05,DEF:.22,PHY:.07,SPD:.2,STA:.16,DRI:.12,POS:.13,JDG:.05},DM:{ATK:.05,DEF:.26,PHY:.13,SPD:.04,STA:.15,DRI:.04,POS:.17,JDG:.16},CM:{ATK:.16,DEF:.08,PHY:.04,SPD:.04,STA:.16,DRI:.12,POS:.18,JDG:.22},OM:{ATK:.22,DEF:.02,PHY:.04,SPD:.1,STA:.06,DRI:.2,POS:.16,JDG:.2},WG:{ATK:.2,DEF:.02,PHY:.02,SPD:.24,STA:.1,DRI:.24,POS:.1,JDG:.08},CF:{ATK:.34,DEF:0,PHY:.1,SPD:.14,STA:.02,DRI:.12,POS:.2,JDG:.08}};
+var AD={GK:{ATK:-34,DEF:6,PHY:2,SPD:-14,STA:-8,DRI:-26,POS:8,JDG:6},CB:{ATK:-18,DEF:14,PHY:12,SPD:-5,STA:0,DRI:-14,POS:8,JDG:4},SB:{ATK:-6,DEF:6,PHY:-3,SPD:11,STA:8,DRI:3,POS:2,JDG:0},DM:{ATK:-9,DEF:10,PHY:7,SPD:-4,STA:6,DRI:-4,POS:6,JDG:6},CM:{ATK:2,DEF:1,PHY:-1,SPD:-1,STA:8,DRI:4,POS:5,JDG:9},OM:{ATK:9,DEF:-12,PHY:-7,SPD:3,STA:-2,DRI:11,POS:4,JDG:8},WG:{ATK:6,DEF:-13,PHY:-8,SPD:14,STA:2,DRI:13,POS:0,JDG:0},CF:{ATK:15,DEF:-16,PHY:6,SPD:5,STA:-3,DRI:2,POS:8,JDG:1}};
 var TIERN=['無名','新鋭','中堅','強豪','名門'];
 var GOALV=[2,3,4,6,9];
 var GOALM=['県予選ベスト16','県予選ベスト8','県予選ベスト4','全国大会に出場','全国大会ベスト8'];
@@ -552,8 +555,8 @@ function mkPlayer(o){
  p.off=mkOff(pos);
  return p;
 }
-function mkOff(pos){var o={};AB.forEach(function(k,i){o[k]=ABP[pos][i]+gauss()*3;});return o;}
-function abv(p,k){if(!p.off)p.off=mkOff(p.pos);return clamp(Math.round(p.ovr+p.off[k]),1,99);}
+function mkOff(pos){var o={},m=0;AB.forEach(function(k){o[k]=AD[pos][k]+gauss()*3.5;m+=AW[pos][k]*o[k];});AB.forEach(function(k){o[k]-=m;});return o;}
+function abv(p,k){if(!p.off||p.off.DRI===undefined)p.off=mkOff(p.pos);return clamp(Math.round(p.ovr+p.off[k]),1,99);}
 function height(pos){return pos==='GK'?178+rnd(12):pos==='CB'?175+rnd(13):162+rnd(18);}
 function ov(p){return Math.round(p.ovr);}
 function aptm(p,slot){
@@ -607,13 +610,16 @@ function myStr(){ensureXI();return strengthOf(xiList());}
 function xgBase(d){return clamp(1.32*Math.exp(d/11),.12,4.6);}
 function scorerW(slot){return {GK:0,CB:.7,SB:.6,DM:.8,CM:1.5,OM:3,WG:3.4,CF:5.2}[slot];}
 function assistW(slot){return {GK:.1,CB:.4,SB:1.3,DM:1,CM:2,OM:3,WG:2.6,CF:1.4}[slot];}
+function wingQ(){var s=0,n=0;xiList().forEach(function(x){if(x.p&&(x.slot==='WG'||x.slot==='SB')){s+=x.p.ovr;n++;}});return n?s/n*(n>=4?1:n/4):40;}
+function teamAb(ks){var s=0,n=0;xiList().forEach(function(x){if(x.p&&x.slot!=='GK')ks.forEach(function(k){s+=abv(x.p,k);n++;});});return n?s/n:40;}
 function lostIn(teamId){var o=[];(S.lost||[]).forEach(function(l){if(l.team===teamId&&S.year<=l.until)o.push(l);});return o;}
 function simMatch(opp,cfg){
  cfg=cfg||{};
  var fixed=ensureXI();
  var on=xiList().filter(function(x){return x.p;});
  var bench=benchList();
- var T0=TACS[S.tac],ev=[],gf=0,ga=0,subs=0,partic={};
+ if(!TACS[S.tac])S.tac=TACOLD[S.tac]||'poss';
+ var T0=TACS[S.tac],ev=[],gf=0,ga=0,subs=0,partic={},cbk=0;
  var mins={};on.forEach(function(x){partic[x.p.id]=x.p;mins[x.p.id]=90;});
  var os=opp.st+gauss()*1.2;
  var lost=lostIn(opp.id);
@@ -621,7 +627,7 @@ function simMatch(opp,cfg){
  if(lost.length)ev.push({m:0,t:'スカウトを断った'+lost[0].name+'が、相手のメンバーに入っている…',c:'ph'});
  function lam(me,their,mine){
   var d=me-their,l=xgBase(mine?d:-d);
-  if(mine){l*=T0.f;if(T0.cnt&&their>me)l*=1.13;if(T0.pos)l*=.96+S.chem*.001;}
+  if(mine){l*=T0.f;if(T0.cnt&&their>me)l*=1.13;if(T0.pos)l*=.96+S.chem*.001;if(T0.side)l*=.94+wingQ()*.0016;if(T0.lb)l*=.92+teamAb(['PHY','SPD'])*.0018;}
   else{l*=T0.a;if(T0.pos)l*=1.04-S.chem*.0015;}
   return l;
  }
@@ -633,7 +639,7 @@ function simMatch(opp,cfg){
   ev.push({m:m,t:'ゴール！ '+sc.p.name+(as?'（アシスト '+as.p.name+'）':''),c:'g',sc:[gf,ga]});
  }
  function goalAg(m){
-  ga++;var n=(lost.length&&Math.random()<.4)?lost[0].name+'（因縁）':randName();
+  ga++;if(ga-gf>=2)cbk=1;var n=(lost.length&&Math.random()<.4)?lost[0].name+'（因縁）':randName();
   ev.push({m:m,t:'失点… '+n+'に決められる',c:'og',sc:[gf,ga]});
  }
  function seg(a,b,mult){
@@ -683,12 +689,12 @@ function simMatch(opp,cfg){
  S.A.forEach(function(q){q.fat=Math.max(0,(q.fat||0)-8);});
  for(var id in partic){var p=partic[id];p.s.app++;p.c.app++;
   if(Math.random()<.011*(S.injMul||1)*(1+(p.fat||0)/80)){p.inj=1+rnd(3);injs.push(p);}
-  p.fat=Math.min(100,(p.fat||0)+16*((mins[id]||45)/90)*(1.22-abv(p,'STA')/250));}
+  p.fat=Math.min(100,(p.fat||0)+16*(T0.tire||1)*((mins[id]||45)/90)*(1.22-abv(p,'STA')/250));}
  var me=strengthOf(on);
- var poss=clamp(Math.round(50+(me-os)*.8+(T0.pos?6:0)-(T0.cnt?6:0)-(S.tac==='def'?5:0)+gauss()*3),28,72);
+ var poss=clamp(Math.round(50+(me-os)*.8+(T0.pos?6:0)-(T0.cnt?8:0)-(T0.lb?6:0)+gauss()*3),28,72);
  var sh1=Math.min(26,gf+2+pois(Math.min(3,lam(me,os,true))*3.2)),sh2=Math.min(26,ga+2+pois(Math.min(3,lam(me,os,false))*3.2));
  var win=gf>ga||(pk&&pk[0]>pk[1]);
- return {opp:opp,gf:gf,ga:ga,pk:pk,et:et,win:win,draw:!cfg.ko&&gf===ga,ev:ev,injs:injs,
+ return {cbk:cbk,opp:opp,gf:gf,ga:ga,pk:pk,et:et,win:win,draw:!cfg.ko&&gf===ga,ev:ev,injs:injs,
   st:{sh:[sh1,sh2],sot:[gf+rnd(Math.max(1,sh1-gf)),ga+rnd(Math.max(1,sh2-ga))],poss:[poss,100-poss]},label:cfg.label||''};
 }
 function pkShoot(on,os){
@@ -859,11 +865,12 @@ function infoScreen(o){
   +'<button class="btn cta" id="info-next">'+(o.btn||'次へ')+'</button>'+(o.extra||'')+'</div>';
  show('s-info');topNow();
  $('info-next').onclick=function(){if(o.fn)o.fn();else go();};
+ var pls=document.querySelectorAll('#s-info .plist');for(var i=0;i<pls.length;i++)pls[i].onclick=function(e){var li=e.target.closest('li');if(li&&getP(li.getAttribute('data-id')))playerModal(getP(li.getAttribute('data-id')));};
  if(o.after)o.after();
 }
 function fgauge(p){var v=stam(p);return '<span class="fg"><i class="'+(v<45?'lo':v<70?'md':'')+'" style="width:'+v+'%"></i></span>';}
 function pRow(p,right,cls){
- return '<li class="'+(cls||'')+'" data-id="'+p.id+'">'+posTag(p.pos)+'<div class="nm">'+esc(p.name)+(inA(p.id)?fgauge(p):'')+'<small>'+p.grade+'年'+(p.inj>0?' <span class="inj">ケガ 残り'+p.inj+'ヶ月</span>':'')+(right&&right.sub?' ・ '+right.sub:'')+'</small></div><div class="ov">'+(right&&right.v!==undefined?right.v:ov(p))+'</div></li>';
+ return '<li class="'+(cls||'')+'" data-id="'+p.id+'">'+posTag(p.pos)+'<div class="nm">'+esc(p.name)+'<small>'+p.grade+'年'+(p.inj>0?' <span class="inj">ケガ 残り'+p.inj+'ヶ月</span>':'')+(right&&right.sub?' ・ '+right.sub:'')+'</small></div><div class="ov">'+(right&&right.v!==undefined?right.v:ov(p))+'</div></li>';
 }
 
 /* ============ 開始 ============ */
@@ -879,7 +886,7 @@ function dispName(n,type){return (type==='高校'||type==='高等学校')?n:n+ty
 function startNew(){
  var n=$('in-name').value.trim()||'千住',type=$('in-type').value,pi=+$('in-pref').value;
  S={v:1,nid:1,tid:1,teams:{},tnames:{},school:{name:n,type:type,full:n+type,disp:dispName(n,type),pi:pi},
-  year:1,y0:2027,month:4,rep:4,trust:50,warn:0,chem:30,form:'4-4-2',fs:null,fbl:null,tac:'bal',xi:[],A:[],B:[],extra:6,
+  year:1,y0:2027,month:4,rep:4,trust:50,warn:0,chem:30,form:'4-4-2',fs:null,fbl:null,tac:'poss',xi:[],A:[],B:[],extra:6,
   recruits:[],offers:[],lost:[],hist:[],hall:[],titles:[],grads:[],natApps:0,anime:[],goalTier:0,cands:null,slotsLeft:0,shares:[]};
  initWorld();presetSet('4-4-2');
  var pos=['GK','GK','CB','CB','CB','SB','SB','DM','CM','CM','OM','WG','WG','CF','CF','SB'];
@@ -891,7 +898,7 @@ function startNew(){
  Q=[function(){
   fx({k:'2027年 春',h:esc(S.school.full)+'<br>サッカー部',s:'無名のサッカー部の、<br>監督を頼まれた。'},go);
  },function(){
-  infoScreen({k:'APRIL',h:'部員は'+S.A.length+'人',body:'<p>グラウンドに集まったのは、たった'+S.A.length+'人。<br>'+lgName('K3')+'からのスタートです。</p><ul class="plist">'+sortPos(S.A).map(function(p){return pRow(p);}).join('')+'</ul>'});
+  infoScreen({k:'APRIL',h:'部員は'+S.A.length+'人',body:'<p>グラウンドに集まったのは、たった'+S.A.length+'人。<br>'+lgName('K3')+'からのスタートです。</p><p class="hint">選手をタップすると能力が見られます。</p><ul class="plist">'+sortPos(S.A).map(function(p){return pRow(p);}).join('')+'</ul>'});
  },stepGoal];
  go();
 }
@@ -933,6 +940,7 @@ function toHome(){
  +'<s>所属</s><b>'+lgName(ss.lg)+' '+(sumGames()?rank+'位':'')+'</b>'
  +'<s>チーム連携</s><b>'+Math.round(S.chem)+'</b>'
  +'<s>校長の信頼</s><b>'+trustT+(S.warn?'（厳重注意中）':'')+'</b></div></div>'
+ +teamStamHTML()
  +'<div class="hcard"><div class="sub" style="font-weight:700">今月の予定</div><ul class="sched">'+schedPlan(m).map(function(x){return '<li>'+(x[0]?'<i class="'+(x[0]==='大会'?'t':'')+'">'+x[0]+'</i>':'')+esc(x[1])+'</li>';}).join('')+'</ul></div>'
  +'<div class="nav"><button id="n-team">メンバー'+(injN?'<span class="bd">'+injN+'</span>':'')+'</button><button id="n-tbl">順位表</button><button id="n-rec">記録</button><button id="n-share">まとめ</button></div>'
  +'<div class="sec"><h2>今月の練習方針</h2><p class="sub">選んだ練習によって、起きるイベントも変わります。</p><div id="foc"></div></div>'
@@ -946,6 +954,11 @@ function toHome(){
  $('n-share').onclick=function(){shareScreen('sum',toHome);};
  $('n-reset').onclick=function(e){e.preventDefault();modal('<h3>最初からやり直す？</h3><p class="sub" style="margin-top:8px">今のデータは消えます。</p><div class="btnrow"><button class="btn ghost small" id="rs-n">やめる</button><button class="btn small" id="rs-y">やり直す</button></div>');$('rs-n').onclick=closeModal;$('rs-y').onclick=function(){closeModal();try{localStorage.removeItem(SAVEKEY);}catch(e){}location.reload();};};
 }
+function teamStamHTML(){
+ var top=S.A.filter(function(p){return p.inj<=0;}).sort(function(a,b){return b.ovr-a.ovr;}).slice(0,16);
+ var v=top.length?Math.round(sum(top,stam)/top.length):100,tired=top.filter(function(p){return stam(p)<50;}).length;
+ return '<div class="hcard"><div class="ab" style="margin:0;grid-template-columns:auto 1fr 34px"><s style="font-weight:700;color:var(--chalk)">チームの体力</s><div class="bar"><i class="'+(v<55?'lo':v<75?'md':'ok')+'" style="width:'+v+'%"></i></div><u>'+v+'</u></div><div class="sub" style="margin-top:4px">'+(tired?'疲れている主力が'+tired+'人。休養で回復できます':v>=85?'みんな元気いっぱい':'まずまずのコンディション')+'</div></div>';
+}
 function sumGames(){var r=S.ss.tb.ME;return r?r.w+r.d+r.l:0;}
 
 /* ============ 月の進行 ============ */
@@ -955,7 +968,7 @@ function grow(f){
   var gap=p.pot-p.ovr;if(gap<=0){p.ovr+=Math.max(0,gauss()*.1);return;}
   var g=gap*.058*f.m[PGRP[p.pos]]*tm[p.gt][p.grade-1]*(inA(p.id)?1:.8)*(p.inj>0?.2:1)+gauss()*.25;
   g=Math.max(-.2,g);p.ovr=Math.min(p.pot+.5,p.ovr+g);p.gy+=g;
-  if(f.ab){if(!p.off)p.off=mkOff(p.pos);var add=0;for(var k in f.ab){var d=f.ab[k]*(.6+Math.random()*.8);if(p.off[k]+d>18)d=0;p.off[k]+=d;add+=d;}AB.forEach(function(k2){p.off[k2]-=add/6;});}
+  if(f.ab){if(!p.off||p.off.DRI===undefined)p.off=mkOff(p.pos);var add=0;for(var k in f.ab){var d=f.ab[k]*(.6+Math.random()*.8);if(p.off[k]+d>18)d=0;p.off[k]+=d;add+=d;}AB.forEach(function(k2){p.off[k2]-=add/6;});}
  });
 }
 function runMonth(fk){
@@ -1058,7 +1071,8 @@ function repGain(x){S.rep=clamp(S.rep+x,0,100);}
 /* 12月：リーグ終了 */
 function stepLeagueEnd(){
  var ss=S.ss,rank=myRank(),lg=ss.lg,n=ss.ids.length,body='',fn=null;
- ss.rank=rank;ss.final=tableRows();if(ss.tb.ME.l===0)award('unbeaten');
+ ss.rank=rank;ss.final=tableRows();if(ss.tb.ME.l===0)award('unbeaten');if(ss.tb.ME.ga<=10)award('cleanyear');if(ss.tb.ME.gf>=50)award('goals50');
+ if(rank===1&&lg.indexOf('PR')===0)award('princewin');if(rank===1&&(lg==='PE'||lg==='PW'))award('premwin');
  var champ=rank===1;
  if(champ){S.titles.push({y:S.year,t:lgName(lg)+' 優勝'});repGain(lgLevel(lg)<=2?6:3);}
  else if(rank<=3&&lgLevel(lg)<=3)repGain(lgLevel(lg)===1?4:2);
@@ -1066,7 +1080,7 @@ function stepLeagueEnd(){
  if(lg==='K3'||lg==='K2'){if(rank<=2)ss.promo=1;}
  if(lg!=='K3'&&rank>n-2)ss.promo=-1;
  if(ss.promo===1){repGain(4);S.mlog.push(lgName(lg)+'で'+rank+'位、昇格！');}
- if(ss.promo===-1){repGain(-4);S.mlog.push(lgName(lg)+'で'+rank+'位、降格…');}
+ if(ss.promo===-1){award('relegate');repGain(-4);S.mlog.push(lgName(lg)+'で'+rank+'位、降格…');}
  body='<div class="hcard"><div class="big">'+lgName(lg)+' <em>'+rank+'位</em></div><p class="sub" style="margin:6px 0 0">'+zoneNote()+'</p></div>'+tableHTML();
  var h=ss.promo===1?'昇格決定！':ss.promo===-1?'降格…':'リーグ戦終了';
  if(lg==='K1'&&champ){h='県1部 優勝！';body+='<p style="margin-top:10px">プリンスリーグ参入戦へ。勝てばプリンスリーグに昇格。</p>';Q.unshift(stepPO('entry'));}
@@ -1287,7 +1301,7 @@ function stepScoutResult(){
 /* ============ 月のまとめ ============ */
 function stepSummary(){
  var ss=S.ss,m=S.month;
- if(allP().some(function(p){return p.s.g>=25;}))award('striker');if(tier()>=4)award('meimon');
+ if(allP().some(function(p){return p.s.g>=25;}))award('striker');if(members()>=100)award('members100');if(S.A.some(function(p){return p.ovr>=70&&(p.src==='gen'||p.eva==='△');}))award('gem');if(tier()>=4)award('meimon');
  var h='<div class="sec"><div class="kicker">'+m+'月のまとめ</div><h2>'+yearLabel()+' '+m+'月</h2>';
  if(ss.mres.length){
   h+='<ul class="rlist">'+ss.mres.map(function(x){var r=x.res,c=r.win||(!r.pk&&r.gf>r.ga)?'w':(r.gf===r.ga&&!r.pk)?'':'l';
@@ -1350,7 +1364,7 @@ function newYear(){
  allP().forEach(function(p){p.grade++;});
  /* 入部 */
  var t=tier(),joined=[];
- S.recruits.forEach(function(c){var p=mkPlayer({pos:c.pos,grade:1,ovr:c.ovr,pot:c.pot,src:'scout',name:c.name,ht:c.ht,from:c.jhs});p.scout=1;S.A.push(p);joined.push(p);});
+ S.recruits.forEach(function(c){var p=mkPlayer({pos:c.pos,grade:1,ovr:c.ovr,pot:c.pot,src:'scout',name:c.name,ht:c.ht,from:c.jhs});p.scout=1;p.eva=c.eva;S.A.push(p);joined.push(p);});
  S.recruits=[];
  var gen=[4,5,6,7,8][t]+rnd(2);
  for(var i=0;i<gen;i++){
@@ -1365,7 +1379,7 @@ function newYear(){
  newSeason();
  ensureXI();checkYearStart();
  Q=[function(){
-  var body='<p>新しく'+joined.length+'人が入部しました。</p><ul class="plist">'+sortPos(joined).map(function(p){return pRow(p,{sub:p.scout?'スカウト':'一般入部'});}).join('')+'</ul>'
+  var body='<p>新しく'+joined.length+'人が入部しました。<br><span class="hint">タップで能力が見られます。</span></p><ul class="plist">'+sortPos(joined).map(function(p){return pRow(p,{sub:p.scout?'スカウト':'一般入部'});}).join('')+'</ul>'
    +(moved.length?'<p class="sub" style="margin-top:10px">Aチームは30人まで。'+moved.length+'人がBチームからのスタートになりました。</p>':'')
    +'<p class="sub" style="margin-top:10px">今年の所属：'+lgName(S.ss.lg)+'</p>';
   infoScreen({k:'APRIL',h:'入学式',body:body});
@@ -1456,14 +1470,15 @@ function showMatch(res,opts){
 
 /* ============ メンバー画面 ============ */
 function teamScreen(tab){
+ if(!TACS[S.tac])S.tac=TACOLD[S.tac]||'poss';
  ensureXI();
  var h='<div class="sec"><div class="kicker">TEAM</div><h2>メンバー</h2><div class="chips"><button class="chip'+(tab==='xi'?' on':'')+'" data-t="xi">布陣・スタメン</button><button class="chip'+(tab==='a'?' on':'')+'" data-t="a">選手一覧 '+S.A.length+'人</button></div>';
  if(tab==='xi'){
   var xs=xiList(),st=strengthOf(xs),pos=slotXY();
   h+='<div class="str"><div><b>'+Math.round(st)+'</b><s>チーム戦力</s></div><div><b>'+Math.round(S.chem)+'</b><s>連携</s></div><div><b class="fn">'+esc(clusterName())+'</b><s>布陣</s></div></div>'
    +'<div class="pitchbox" id="t-pitch"><div class="box1"></div><div class="box2"></div>'+xs.map(function(x,i){var p=x.p,e=p?eff(p,x.slot):0,warn=p&&e<p.ovr-1;var v=p?stam(p):100;
-     return '<div class="slot" data-i="'+i+'" style="left:'+pos[i].x+'%;top:'+pos[i].y+'%"><div class="disc'+(warn?' warn':'')+'">'+(p?Math.round(e):'')+'</div>'+(p?'<span class="fg s"><i class="'+(v<45?'lo':v<70?'md':'')+'" style="width:'+v+'%"></i></span>':'')+'<div class="nm">'+(p?esc(p.name.split(' ')[0]):'（空き）')+'<em>'+x.slot+(p?' '+p.grade+'年':'')+'</em></div></div>';}).join('')+'</div>'
-   +'<p class="hint">選手を<b>ドラッグ</b>すると位置を動かせます（場所でポジションが決まります）。タップで入れ替え。<br>赤い数字は本職ではないポジション。下のバーは体力。</p>'
+     return '<div class="slot" data-i="'+i+'" style="left:'+pos[i].x+'%;top:'+pos[i].y+'%"><div class="disc'+(warn?' warn':'')+'">'+(p?Math.round(e):'')+'</div>'+'<div class="nm">'+(p?esc(p.name.split(' ')[0]):'（空き）')+'<em>'+x.slot+(p?' '+p.grade+'年':'')+'</em></div></div>';}).join('')+'</div>'
+   +'<p class="hint">選手を<b>ドラッグ</b>すると位置を動かせます（場所でポジションが決まります）。タップで入れ替え。<br>赤い数字は本職ではないポジション。</p>'
    +'<label class="fld">基本の形から選ぶ<select id="t-form"><option value="">いまの布陣：'+esc(S.form)+'</option>'+Object.keys(BANDS).map(function(f){return '<option value="'+f+'">'+f+'</option>';}).join('')+'</select></label>'
    +'<label class="fld">戦術<select id="t-tac">'+Object.keys(TACS).map(function(k){return '<option value="'+k+'"'+(k===S.tac?' selected':'')+'>'+TACS[k].n+'（'+TACS[k].d+'）</option>';}).join('')+'</select></label>'
    +'<button class="btn small cta" id="t-best">ベストメンバーで組む</button>'
@@ -1521,7 +1536,7 @@ function slotModal(i){
 }
 function playerModal(p){
  if(!p)return;
- var lab=p.pos==='GK'?ABGK:ABJ;
+ var lab=ABJ;
  var h='<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><div>'+posTag(p.pos)+'<h3 style="font-size:22px;margin-top:6px">'+esc(p.name)+'</h3><div class="sub">'+p.grade+'年 ・ '+POSJ[p.pos]+' ・ '+p.ht+'cm</div>'+(p.from?'<div class="sub">'+esc(p.from)+'出身</div>':'')+'</div><div style="text-align:center"><div class="num" style="font-size:44px;line-height:1">'+ov(p)+'</div><div class="sub" style="font-size:10px">総合</div></div></div>'
   +'<div class="abs">'+AB.map(function(k){var v=abv(p,k);return '<div class="ab"><s>'+lab[k]+'</s><div class="bar"><i class="'+(v>=ov(p)+5?'hi':'')+'" style="width:'+v+'%"></i></div><u>'+v+'</u></div>';}).join('')+'</div>'
   +'<div class="ab" style="margin-top:2px"><s>体力</s><div class="bar"><i class="'+(stam(p)<45?'lo':stam(p)<70?'md':'ok')+'" style="width:'+stam(p)+'%"></i></div><u>'+stam(p)+'</u></div>'
@@ -1665,7 +1680,18 @@ var TITLES=[
  {id:'y10',n:'10年の重み',d:'監督10年目を迎える',r:'R'},
  {id:'y20',n:'生ける伝説',d:'監督20年目を迎える',r:'SSR'},
  {id:'travel',n:'全国行脚',d:'5つの都道府県で全国大会に出場（別のプレイも合算）',r:'SSR'},
+ {id:'shinwin',n:'新チームの船出',d:'新人戦の県大会で優勝',r:'R'},
+ {id:'etwin',n:'延長の死闘',d:'延長戦で勝つ',r:'N'},
+ {id:'comeback',n:'大逆転',d:'2点差を追いついて勝つ',r:'SR'},
+ {id:'cleanyear',n:'鉄壁',d:'リーグ戦の失点を10以下で終える',r:'SR'},
+ {id:'goals50',n:'攻撃サッカー',d:'リーグ戦で50得点',r:'SR'},
+ {id:'princewin',n:'地域の王者',d:'プリンスリーグ優勝',r:'SR'},
+ {id:'premwin',n:'東西の覇者',d:'プレミアリーグEASTかWESTで優勝',r:'SSR'},
+ {id:'members100',n:'大所帯',d:'部員が100人をこえる',r:'SR'},
+ {id:'gem',n:'原石を磨く',d:'一般入部か、スカウト評価△の選手を総合70に育てる',r:'SR'},
+ {id:'nat5',n:'全国常連',d:'全国大会に5回出場',r:'SSR'},
  {id:'fired',n:'志半ば',d:'解任される',r:'N',hid:1},
+ {id:'relegate',n:'苦い経験',d:'リーグで降格する',r:'N',hid:1},
  {id:'kind',n:'寛大な監督',d:'金髪を許す',r:'N',hid:1},
  {id:'anime',n:'どこかで見た学校',d:'アニメ・漫画の学校と対戦する',r:'SR',hid:1},
  {id:'animewin',n:'物語を超えて',d:'アニメ・漫画の学校に勝つ',r:'SSR',hid:1}
@@ -1697,6 +1723,8 @@ function checkMatch(res){
  var win=res.win||(!res.pk&&res.gf>res.ga);
  if(win)award('win1');
  if(res.gf>=7)award('goal7');
+ if(win&&res.et)award('etwin');
+ if(win&&res.cbk)award('comeback');
  if(res.pk&&res.pk[0]>res.pk[1])award('pk');
  if(win&&res.opp.st-myStr()>=8)award('giant');
  if(win&&lostIn(res.opp.id).length)award('revenge');
@@ -1710,9 +1738,9 @@ function checkYearStart(){
  if(tier()>=4)award('meimon');
 }
 function checkRes(key,v){
- var kind=key.replace('N','');if(kind==='shin')return;
+ var kind=key.replace('N','');if(kind==='shin'){if(v===6)award('shinwin');return;}
  if(v>=3)award('pref8');if(v>=4)award('pref4');
- if(v>=6){award('nat');natPref();if(S.year<=3)award('fastnat');}
+ if(v>=6){award('nat');if(S.natApps>=5)award('nat5');natPref();if(S.year<=3)award('fastnat');}
  if(v>=9)award('nat8');
  if(v===12){
   award(kind==='sk'?'skwin':'ihwin');
