@@ -119,6 +119,17 @@ select option{color:#000;}
 .scard .cm{margin-top:6px;font-size:13px;}
 .scard .ach{display:inline-block;margin-top:5px;font-size:11px;font-weight:700;padding:1px 7px;border-radius:2px;background:rgba(8,33,26,.1);}
 .scard .chk{position:absolute;right:10px;bottom:8px;font-size:12px;font-weight:900;color:var(--clay);}
+.note{position:relative;background:#FBF7E8;color:#1E2A24;border-radius:3px;padding:12px 12px 10px 30px;margin-top:12px;background-image:repeating-linear-gradient(#FBF7E8 0 25px,#C9D6E8 25px 26px);box-shadow:0 3px 0 rgba(0,0,0,.25);cursor:pointer;}
+.note .mt{font-size:11.5px;color:#5E6B64;}
+.note .hole{position:absolute;left:10px;top:0;bottom:0;border-left:2px solid #E59A8E;}
+.note .nn{font-size:21px;font-weight:900;margin-top:2px;line-height:26px;margin-right:60px;}
+.note .nt{margin-right:60px;}
+.note .line{font-size:13px;line-height:26px;}
+.note .stars{color:#C8321F;letter-spacing:.05em;}.note .stars i{font-style:normal;color:#C9CFC9;}
+.stamp{position:absolute;right:10px;top:12px;width:52px;height:52px;border-radius:50%;border:3px solid;display:flex;align-items:center;justify-content:center;font-size:27px;font-weight:900;transform:rotate(-12deg);}
+.stamp.s1{color:#C8321F;border-color:#C8321F;}.stamp.s2{color:#2F6FB0;border-color:#2F6FB0;}.stamp.s3{color:#777;border-color:#999;}
+.fus{position:absolute;right:-6px;bottom:12px;background:#FFC21A;color:#08211A;font-weight:900;font-size:12px;padding:4px 10px;transform:rotate(4deg);box-shadow:0 2px 4px rgba(0,0,0,.3);}
+.note.sel{outline:3px solid var(--amber);}
 /* 試合 */
 .board{background:rgba(0,0,0,.32);border:1px solid var(--line);border-radius:6px;padding:12px 10px 10px;margin-top:12px;text-align:center;}
 .board .lab{font-size:12px;color:var(--amber);font-weight:700;}
@@ -259,7 +270,7 @@ details.fold[open] summary::after{content:"－";}
  <button class="btn cta" id="btn-new">監督を引き受ける</button>
  <button class="btn ghost cta" id="btn-cont" style="display:none;margin-top:10px">続きから</button>
  <button class="btn ghost small cta" id="btn-titles" style="margin-top:10px">称号コレクション</button>
- <div class="foot"><span class="nw">Football Champion Road シリーズ</span><br><a class="nw" href="https://kanasama0809.github.io/FCRJ/">FCRJ（Jリーグ版）</a><br><a class="nw" href="https://kanasama0809.github.io/FCRE/">FCRE（欧州版）</a><br><a class="nw" href="https://kanasama0809.github.io/FLR/">FLR（選手キャリア版）</a><br>KanasamaGames ・ ver 1.8</div>
+ <div class="foot"><span class="nw">Football Champion Road シリーズ</span><br><a class="nw" href="https://kanasama0809.github.io/FCRJ/">FCRJ（Jリーグ版）</a><br><a class="nw" href="https://kanasama0809.github.io/FCRE/">FCRE（欧州版）</a><br><a class="nw" href="https://kanasama0809.github.io/FLR/">FLR（選手キャリア版）</a><br>KanasamaGames ・ ver 1.9</div>
 </section>
 
 <section class="screen" id="s-setup">
@@ -1245,8 +1256,13 @@ function moveToA(p){S.B=S.B.filter(function(x){return x!==p;});S.A.push(p);}
 function moveToB(p){S.A=S.A.filter(function(x){return x!==p;});S.B.push(p);S.xi=S.xi.map(function(id){return id===p.id?null:id;});}
 
 /* ============ スカウト ============ */
-var CMT={fw:['足が速い','ゴール前の嗅覚がある','ヘディングが強い','シュートがうまい','ドリブルで仕掛けられる'],mf:['パスセンスがある','運動量が多い','視野が広い','ボールを失わない','守備をサボらない'],df:['対人に強い','背が高い','読みがいい','声が出る','足元がうまい'],gk:['反応がいい','手足が長い','キックが正確','落ち着いている']};
-var CMTN=['線が細い','ムラがある','気分屋らしい','体力に不安','ケガが多かったらしい'];
+var CMT={fw:['足が速い','ゴール前の嗅覚がある','ヘディングが強い','シュートがうまい','ドリブルで仕掛けられる','裏への抜け出しがうまい','左右どちらの足でも蹴れる','ポストプレーができる','こぼれ球への反応が速い','1対1で物おじしない'],
+ mf:['パスセンスがある','運動量が多い','視野が広い','ボールを失わない','守備をサボらない','ミドルシュートが打てる','セットプレーのキックがいい','試合を読む力がある','切り替えが速い','狭いところでもさばける'],
+ df:['対人に強い','背が高い','読みがいい','声が出る','足元がうまい','空中戦で負けない','カバーリングがうまい','スライディングがきれい','ロングフィードが正確','スピードについていける'],
+ gk:['反応がいい','手足が長い','キックが正確','落ち着いている','飛び出しの判断がいい','PKに強い','コーチングの声が大きい','ハイボールに強い']};
+var CMTN=['線が細い','ムラがある','気分屋らしい','体力に不安','ケガが多かったらしい','守備が苦手','利き足しか使えない','試合だと緊張しやすい','練習をサボりがち','背が伸びるかどうか'];
+var CHAR=['負けず嫌い','まじめで練習熱心','ムードメーカー','おとなしいが芯が強い','リーダー気質','マイペース','お調子者','勉強もできるらしい','家族思い','サッカー漫画が大好き','寮生活にあこがれている','地元愛が強い','兄もサッカー部だった','朝練が苦手らしい','とにかく声が大きい'];
+function scoutStars(c){var p=clamp(.55+(S.rep-c.demand)*.012,.08,.93);return p>=.75?1:p>=.55?2:p>=.38?3:p>=.22?4:5;}
 function scoutSlots(){return [2,3,3,4,5][tier()];}
 function mkCand(){
  var t=tier(),pos=randPos(),o=clamp(46+S.rep*.22+gauss()*5.5,38,75),pot=o+10+rnd(18);
@@ -1257,8 +1273,9 @@ function mkCand(){
  if(oo>=60&&Math.random()<.5){var yt=teamsWhere(function(x){return x.kind==='youth'&&x.reg===T('ME').reg;});jhs=yt.length?pick(yt).club+' U-15':'FC'+pick(c)+'ジュニアユース';}
  else jhs=Math.random()<.35?'FC'+pick(c)+'ジュニアユース':pick(c)+pick(['中学','第一中学','第二中学','北中学','南中学','東中学']);
  var ach=oo>=64?'県選抜・ナショトレ候補':oo>=60?'県選抜':oo>=56?'地区トレセン':oo>=52?'県大会ベスト8':oo>=48?'市大会優勝':'とくに実績なし';
- var cm=pick(CMT[PGRP[pos]==='gk'?'gk':PGRP[pos]==='df'?'df':PGRP[pos]==='mf'?'mf':'fw'])+(Math.random()<.4?'。ただ'+pick(CMTN):'');
- return {id:'c'+(S.nid++),name:uniqueName(),pos:pos,ovr:o,pot:pot,ht:height(pos),jhs:jhs,ach:ach,cm:cm,eva:sc>=64?'◎':sc>=56?'○':'△',demand:(o-44)*2.2};
+ var pool=CMT[PGRP[pos]==='gk'?'gk':PGRP[pos]==='df'?'df':PGRP[pos]==='mf'?'mf':'fw'],c1=pick(pool),c2=pick(pool);while(c2===c1)c2=pick(pool);
+ var cm=c1+'。'+(Math.random()<.5?c2:'ただ'+pick(CMTN));
+ return {id:'c'+(S.nid++),name:uniqueName(),pos:pos,ovr:o,pot:pot,ht:height(pos),jhs:jhs,ach:ach,cm:cm,chr:pick(CHAR),eva:sc>=64?'◎':sc>=56?'○':'△',demand:(o-44)*2.2};
 }
 function stepScout(win){
  var total=scoutSlots(),n=win===1?Math.ceil(total/2):total-S.offers.length;
@@ -1268,11 +1285,14 @@ function stepScout(win){
  var sel={};
  function render(){
   var k=Object.keys(sel).length;
-  var h='<div class="sec"><div class="kicker">SCOUTING</div><h2>中学生の視察（'+(win===1?'夏':'秋')+'）</h2><p class="sub" style="margin-top:6px">声をかける中学生を選ぼう（あと'+(n-k)+'人）。本当の実力は、入部してみるまで分からない。返事は2月に来ます。</p>'
-   +cands.map(function(c){return '<div class="scard'+(sel[c.id]?' sel':'')+'" data-id="'+c.id+'"><div class="t"><div>'+posTag(c.pos)+' <span class="mt">'+c.ht+'cm</span><div class="nm">'+esc(c.name)+'</div><div class="mt">'+esc(c.jhs)+'</div></div><div class="ev">スカウト評価<b>'+c.eva+'</b></div></div><span class="ach">'+esc(c.ach)+'</span><div class="cm">「'+esc(c.cm)+'」</div>'+(sel[c.id]?'<div class="chk">声をかける</div>':'')+'</div>';}).join('')
+  var h='<div class="sec"><div class="kicker">SCOUTING</div><h2>中学生の視察（'+(win===1?'夏':'秋')+'）</h2><p class="sub" style="margin-top:6px">声をかけられるのは<b style="color:var(--amber)">あと'+(n-k)+'人</b>。返事は2月。<br>本当の実力は、入部してみるまで分からない。</p>'
+   +cands.map(function(c){var st=scoutStars(c),sv=c.eva==='◎'?1:c.eva==='○'?2:3;return '<div class="note'+(sel[c.id]?' sel':'')+'" data-id="'+c.id+'"><div class="hole"></div><div class="nt">'+posTag(c.pos)+' <span class="mt">'+c.ht+'cm ・ '+esc(c.jhs)+'</span></div>'
+    +'<div class="nn">'+esc(c.name)+'</div><div class="line">実績：'+esc(c.ach)+'</div><div class="line">スカウトのメモ</div>'+c.cm.split('。').filter(Boolean).map(function(t){return '<div class="line">・'+esc(t)+'</div>';}).join('')+'<div class="line">性格：'+esc(c.chr)+'</div>'
+    +'<div class="line">スカウト難易度：<span class="stars">'+'★★★★★'.slice(0,st)+'<i>'+'★★★★★'.slice(st)+'</i></span></div>'
+    +'<div class="stamp s'+sv+'">'+c.eva+'</div>'+(sel[c.id]?'<div class="fus">声かけ済</div>':'')+'</div>';}).join('')
    +'<button class="btn cta" id="sc-go">'+(k?k+'人に声をかける':'今回は誰にも声をかけない')+'</button></div>';
   $('s-scout').innerHTML=h;
-  var cs=document.querySelectorAll('#s-scout .scard');
+  var cs=document.querySelectorAll('#s-scout .note');
   for(var j=0;j<cs.length;j++)cs[j].onclick=function(){var id=this.getAttribute('data-id');if(sel[id])delete sel[id];else if(Object.keys(sel).length<n)sel[id]=1;var y=window.scrollY;render();window.scrollTo(0,y);};
   $('sc-go').onclick=function(){cands.forEach(function(c){if(sel[c.id])S.offers.push(c);});if(Object.keys(sel).length)S.mlog.push('スカウト：'+cands.filter(function(c){return sel[c.id];}).map(function(c){return c.name;}).join('、')+'に声をかけた');go();};
  }
