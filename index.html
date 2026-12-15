@@ -205,9 +205,23 @@ details.fold[open] summary::after{content:"－";}
 .ab .bar i.hi{background:var(--amber);}
 .ab u{text-decoration:none;font-family:"Oswald",sans-serif;font-weight:700;font-size:14px;text-align:right;}
 .chip:disabled{cursor:default;}
-/* 改行の調整 */
-h1,h2,h3,.big,.opt b,.fx .h,.hero .lead,.evbox h2,.kv b,.res,.scard .cm{word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance;}
-p,.opt span,.sub,.hint,.evbox p,.body,.fx .s,.rules li,.log div,.rlist li{text-wrap:pretty;line-break:strict;}
+.nw{display:inline-block;}
+.fx .h,.fx .s,.fx .k{max-width:420px;width:100%;}
+.toast{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top,0px));transform:translate(-50%,-140%);z-index:60;width:calc(100% - 24px);max-width:440px;background:var(--deep);border:2px solid var(--amber);border-radius:8px;padding:10px 14px;box-shadow:0 10px 26px rgba(0,0,0,.45);transition:transform .45s cubic-bezier(.2,.9,.3,1.2),opacity .3s;opacity:0;pointer-events:none;}
+.toast.on{transform:translate(-50%,0);opacity:1;}
+.toast .tk{font-family:"Oswald",sans-serif;font-size:11px;letter-spacing:.2em;color:var(--amber);}
+.toast .tn{font-weight:900;font-size:17px;line-height:1.35;}
+.toast .td{font-size:12px;color:var(--dim);}
+.rr{display:inline-block;font-family:"Oswald",sans-serif;font-weight:700;font-size:11px;padding:0 6px;border-radius:2px;color:var(--ink);margin-right:6px;vertical-align:2px;}
+.rN{background:#C7CED8}.rR{background:#8FD3FF}.rSR{background:#C9A6FF}.rSSR{background:#FFC21A}.rUR{background:#FF9AE0}
+.tg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:10px;}
+.tc{border-radius:6px;padding:9px 10px;background:rgba(0,0,0,.24);border:1.5px solid var(--line);min-height:74px;}
+.tc b{display:block;font-size:14px;font-weight:900;line-height:1.35;margin-top:3px;}
+.tc small{display:block;font-size:11px;color:var(--dim);line-height:1.45;margin-top:2px;}
+.tc.lock{border-style:dashed;opacity:.55;}
+.tc.lock b{color:var(--dim);}
+.prog{display:flex;align-items:baseline;gap:6px;margin-top:6px;}.prog b{font:700 30px Oswald,sans-serif;color:var(--amber);}
+.pb{height:8px;background:rgba(242,245,238,.12);border-radius:4px;overflow:hidden;margin-top:4px;}.pb i{display:block;height:100%;background:var(--amber);}
 @keyframes rise{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
 @keyframes slin{from{opacity:0;transform:translateX(-10px);}to{opacity:1;transform:none;}}
 @keyframes blink{50%{opacity:.3;}}
@@ -225,18 +239,20 @@ p,.opt span,.sub,.hint,.evbox p,.body,.fx .s,.rules li,.log div,.rlist li{text-w
  <div class="hero">
   <div class="kicker">ROAD TO KOKURITSU</div>
   <h1>Football Champion Road<br>High School</h1>
-  <p class="lead">無名の高校サッカー部の監督を頼まれた。<br>スカウトと練習で部を育てて、県リーグの一番下から国立を目指そう。</p>
+  <p class="lead"><span class="nw">無名の高校サッカー部の</span><span class="nw">監督を頼まれた。</span><br><span class="nw">スカウトと練習で部を育てて、</span><br><span class="nw">県リーグの一番下から</span><span class="nw">国立を目指そう。</span></p>
  </div>
  <ul class="rules">
-  <li>1ターンは<b>1ヶ月</b>。毎月、<b>練習方針</b>を選ぶと、その月のイベントと試合が進みます</li>
-  <li>夏と秋に中学生を<b>スカウト</b>。返事は2月。断られることもあります</li>
-  <li>県リーグ3部 → 2部 → 1部 → <b>プリンスリーグ</b> → <b>プレミアリーグ</b>。インハイと選手権も</li>
-  <li>3年生は選手権が終わると引退。進路しだいで部の評判が変わります</li>
-  <li>毎年3月に<b>校長面談</b>。目標に届かないと解任されることも</li>
+  <li>1ターンは<b>1ヶ月</b>。<br><span class="nw">毎月<b>練習方針</b>を選ぶと、</span><span class="nw">その月のイベントと</span><span class="nw">試合が進みます</span></li>
+  <li>夏と秋に中学生を<b>スカウト</b>。<br><span class="nw">返事は2月。</span><span class="nw">断られることもあります</span></li>
+  <li><span class="nw">県リーグ3部 → 2部 → 1部</span><br><span class="nw">→ <b>プリンスリーグ</b></span> <span class="nw">→ <b>プレミアリーグ</b></span><br>インハイと選手権も</li>
+  <li><span class="nw">3年生は選手権が終わると引退。</span><br><span class="nw">進路しだいで</span><span class="nw">部の評判が変わります</span></li>
+  <li>毎年3月に<b>校長面談</b>。<br><span class="nw">目標に届かないと</span><span class="nw">解任されることも</span></li>
+  <li><b>称号</b>を集めよう。<br><span class="nw">何度も監督をやり直すほど</span><span class="nw">コレクションが増えます</span></li>
  </ul>
  <button class="btn cta" id="btn-new">監督を引き受ける</button>
  <button class="btn ghost cta" id="btn-cont" style="display:none;margin-top:10px">続きから</button>
- <div class="foot">Football Champion Road シリーズ<br><a href="https://kanasama0809.github.io/FCRJ/">FCRJ（Jリーグ版）</a> ・ <a href="https://kanasama0809.github.io/FCRE/">FCRE（欧州版）</a> ・ <a href="https://kanasama0809.github.io/FLR/">FLR（選手キャリア版）</a><br>KanasamaGames</div>
+ <button class="btn ghost small cta" id="btn-titles" style="margin-top:10px">称号コレクション</button>
+ <div class="foot"><span class="nw">Football Champion Road シリーズ</span><br><a class="nw" href="https://kanasama0809.github.io/FCRJ/">FCRJ（Jリーグ版）</a><br><a class="nw" href="https://kanasama0809.github.io/FCRE/">FCRE（欧州版）</a><br><a class="nw" href="https://kanasama0809.github.io/FLR/">FLR（選手キャリア版）</a><br>KanasamaGames</div>
 </section>
 
 <section class="screen" id="s-setup">
@@ -263,10 +279,12 @@ p,.opt span,.sub,.hint,.evbox p,.body,.fx .s,.rules li,.log div,.rlist li{text-w
 <section class="screen" id="s-match"></section>
 <section class="screen info" id="s-info"></section>
 <section class="screen" id="s-share"></section>
+<section class="screen" id="s-titles"></section>
 
 </div>
 <div class="modal" id="modal"><div class="box" id="modal-box"></div></div>
 <div class="fx" id="fx"></div>
+<div class="toast" id="toast"></div>
 <script>
 'use strict';
 var SEI='佐藤 鈴木 高橋 田中 渡辺 伊藤 山本 中村 小林 加藤 吉田 山田 佐々木 山口 松本 井上 木村 斎藤 清水 山崎 池田 橋本 石川 中島 前田 藤田 後藤 岡田 長谷川 村上 近藤 石井 坂本 遠藤 青木 藤井 西村 福田 太田 宮崎 大塚 平野 柴田 神谷 相原 日高 瀬戸 三宅 千葉 大西 小野 南 堀 森本 矢野 中西 杉山 本田 近江 天野 芦田 荒井 飯田 五十嵐 生田 池上 石橋 泉 磯部 市川 今井 入江 岩本 上田 宇野 江口 大久保 大島 大谷 荻野 奥村 尾崎 落合 甲斐 笠原 片山 金子 川口 河野 菊地 岸本 北村 木下 串田 工藤 倉持 黒田 桑原 小池 香川 児玉 小西 小林原 斉木 坂上 篠原 島田 白石 菅野 杉浦 鈴村 関口 瀬川 曽根 平 高梨 滝沢 竹内 立花 田村 千原 塚本 辻 土屋 寺田 富田 内藤 中原 永田 成瀬 西川 沼田 野村 萩原 橋詰 長谷部 服部 花田 濱口 早川 樋口 久保田 平松 深沢 福島 古賀 星野 堀田 本間 前川 牧野 増田 松尾 三浦 水上 溝口 皆川 宮本 向井 村瀬 望月 森下 矢口 安田 柳沢 薮田 山岸 湯浅 横山 吉川 若林 渡部 遠山 植田 谷口 小川 藤本 須藤 酒井 吉野 野口 丸山 杉本 平井 荒木 石原 久野 岩崎 菅原 小島 新井 永井 秋山 西田 小松 岩田 堀江 菊池 松井 高木 大野 松下 福井 山内 武田 大川 中川 小山 水野 桜井 千田 飯島 岡本 中山 原田 小野寺'.split(' ');
@@ -820,9 +838,10 @@ function show(id){
 }
 function setTop(t){$('topstate').textContent=t;}
 function topNow(){if(S)setTop(S.school.disp+' ・ '+S.year+'年目 '+S.month+'月');}
+function phr(s){return String(s).split('<br>').map(function(line){return line.replace(/([、。！ ])/g,'$1\u0001').split('\u0001').filter(function(x){return x;}).map(function(x){return '<span class="nw">'+x+'</span>';}).join('');}).join('<br>');}
 function fx(o,cb){
  var el=$('fx');
- el.innerHTML='<div class="k">'+(o.k||'')+'</div><div class="h">'+o.h+'</div>'+(o.s?'<div class="s">'+o.s+'</div>':'')+'<div class="tap">タップで次へ</div>';
+ el.innerHTML='<div class="k">'+(o.k||'')+'</div><div class="h">'+phr(o.h)+'</div>'+(o.s?'<div class="s">'+phr(o.s)+'</div>':'')+'<div class="tap">タップで次へ</div>';
  if(o.conf){for(var i=0;i<60;i++){var c=document.createElement('i');c.className='cf';c.style.left=(Math.random()*100)+'%';c.style.background=pick(['#FFC21A','#F2F5EE','#D0412C','#8FD3FF','#9BE3B5']);c.style.animationDuration=(2+Math.random()*2.5)+'s';c.style.animationDelay=(Math.random()*1.2)+'s';el.appendChild(c);}}
  el.classList.add('on');
  var ok=false;setTimeout(function(){ok=true;},700);
@@ -866,7 +885,7 @@ function startNew(){
  newSeason();
  S.goalTier=tier();
  Q=[function(){
-  fx({k:'2027年 春',h:esc(S.school.full)+'サッカー部',s:'無名のサッカー部の監督を<br>頼まれた。'},go);
+  fx({k:'2027年 春',h:esc(S.school.full)+'<br>サッカー部',s:'無名のサッカー部の、<br>監督を頼まれた。'},go);
  },function(){
   infoScreen({k:'APRIL',h:'部員は'+S.A.length+'人',body:'<p>グラウンドに集まったのは、たった'+S.A.length+'人。<br>'+lgName('K3')+'からのスタートです。</p><ul class="plist">'+sortPos(S.A).map(function(p){return pRow(p);}).join('')+'</ul>'});
  },stepGoal];
@@ -977,7 +996,7 @@ function stepLeague(ri){
   var opp=leagueRound(ri);
   if(!opp)return go();
   var o=T(opp),res=simMatch(o,{label:lgName(S.ss.lg)+' 第'+(ri+1)+'節'});
-  rec('ME',res.gf,res.ga);rec(opp,res.ga,res.gf);
+  rec('ME',res.gf,res.ga);rec(opp,res.ga,res.gf);checkMatch(res);
   S.ss.mres.push({lab:'リーグ 第'+(ri+1)+'節',res:res});
   showMatch(res,{fast:true});
  };
@@ -990,6 +1009,7 @@ function resLabel(kind,v){
 function setRes(key,v){
  var kind=key.replace('N','');
  if(v>S.ss.res[kind]){S.ss.res[kind]=v;S.ss.res[kind+'T']=resLabel(kind,v);}
+ checkRes(key,v);
 }
 function stepTour(key){
  return function(){
@@ -1001,7 +1021,7 @@ function stepTour(key){
   tr.myslot=my.slot;tr.myopp=my.opp;
   var opp=tObj(my.opp,tr);
   var res=simMatch(opp,{ko:true,et:tr.kind!=='shin'&&(rIdx>=last-1||tr.nat&&rIdx>=last-2),label:lab});
-  tourFinish(tr,res.win);
+  tourFinish(tr,res.win);checkMatch(res);
   var after=null;
   if(!res.win){
    tr.out=true;var v=tr.nat?6+rIdx:rIdx+1;setRes(key,v);
@@ -1033,7 +1053,7 @@ function repGain(x){S.rep=clamp(S.rep+x,0,100);}
 /* 12月：リーグ終了 */
 function stepLeagueEnd(){
  var ss=S.ss,rank=myRank(),lg=ss.lg,n=ss.ids.length,body='',fn=null;
- ss.rank=rank;ss.final=tableRows();
+ ss.rank=rank;ss.final=tableRows();if(ss.tb.ME.l===0)award('unbeaten');
  var champ=rank===1;
  if(champ){S.titles.push({y:S.year,t:lgName(lg)+' 優勝'});repGain(lgLevel(lg)<=2?6:3);}
  else if(rank<=3&&lgLevel(lg)<=3)repGain(lgLevel(lg)===1?4:2);
@@ -1062,14 +1082,14 @@ function stepPO(kind){
    var oc=S.ss.lg==='PE'?'PW':'PE';
    opp=teamsWhere(function(t){return t.lg===oc;}).sort(function(a,b){return b.st-a.st;})[0];lab='プレミアリーグ ファイナル';
   }
-  var res=simMatch(opp,{ko:true,et:et,label:lab});
+  var res=simMatch(opp,{ko:true,et:et,label:lab});checkMatch(res);
   S.ss.mres.push({lab:lab,res:res});
   var after=null;
   if(res.win){
    if(kind==='entry'){S.ss.promo=1;repGain(6);S.mlog.push('参入戦に勝利、プリンスリーグ昇格！');after=function(){fx({k:lab,h:'プリンスリーグ昇格！',s:'来季は地域リーグの舞台へ。',conf:1},go);};}
    else if(kind==='pr1'){Q.unshift(stepPO('pr2'));}
    else if(kind==='pr2'){S.ss.promo=1;repGain(8);S.mlog.push('プレーオフを制して、プレミアリーグ昇格！');after=function(){fx({k:lab,h:'プレミアリーグ昇格！',s:'高校年代の最高峰へ。',conf:1},go);};}
-   else{var t='プレミアリーグ ファイナル 優勝';S.titles.push({y:S.year,t:t});S.shares.push({kind:'title',t:t,y:S.year});repGain(10);S.trust=clamp(S.trust+10,0,100);S.mlog.push('プレミアリーグ ファイナル優勝！');after=function(){fx({k:'PREMIER LEAGUE FINAL',h:'U-18年代 日本一！',s:esc(S.school.full)+'がプレミアリーグを制した。',conf:1},go);};}
+   else{award('pfinal');var t='プレミアリーグ ファイナル 優勝';S.titles.push({y:S.year,t:t});S.shares.push({kind:'title',t:t,y:S.year});repGain(10);S.trust=clamp(S.trust+10,0,100);S.mlog.push('プレミアリーグ ファイナル優勝！');after=function(){fx({k:'PREMIER LEAGUE FINAL',h:'U-18年代 日本一！',s:esc(S.school.full)+'がプレミアリーグを制した。',conf:1},go);};}
   }else S.mlog.push(lab+'で敗退');
   showMatch(res,{after:after});
  };
@@ -1094,6 +1114,7 @@ function stepRoutes(){
  var pros=g3.filter(function(p){return p.route.k.charAt(0)==='J';});
  var body='<ul class="rlist">'+g3.sort(function(a,b){return b.ovr-a.ovr;}).map(function(p){return '<li><div>'+esc(p.name)+'<small>'+p.pos+' ・ '+ov(p)+'</small></div><div'+(p.route.k.charAt(0)==='J'?' class="w"':'')+' style="text-align:right;font-size:12.5px;font-weight:700">'+esc(routeText(p.route))+'</div></li>';}).join('')+'</ul>';
  if(!g3.length)body='<p>今年は3年生がいません。</p>';
+ if(pros.length)award('pro1');if(pros.length>=3)award('pro3');if(pros.some(function(p){return p.route.k==='J1';}))award('j1');if(pros.some(function(p){return p.src==='gen';}))award('zassou');
  if(pros.length)S.mlog.push('プロ内定：'+pros.map(function(p){return p.name+'（'+p.route.n+'）';}).join('、'));
  var show2=function(){infoScreen({k:'進路',h:pros.length?'Jクラブ内定！':'3年生の進路が決まった',body:body});};
  if(pros.length)fx({k:'NEWS',h:esc(pros[0].name)+'<br>'+esc(pros[0].route.n)+' 内定',s:(pros.length>1?'ほか'+(pros.length-1)+'人も':'')+esc(S.school.disp)+'からプロ選手が誕生。',conf:1},show2);else show2();
@@ -1124,7 +1145,7 @@ var EVENTS=[
  {f:'atk',c:function(){return rA(function(p){return p.pos!=='GK'&&p.pos!=='CB';});},t:'無回転FK',d:function(p){return p.name+'が「無回転FKを習得したい」と言い出した。';},
   o:[{t:'とことんやらせる',d:'足への負担が心配',r:function(p){bump(p,2.2);if(Math.random()<.3){p.inj=1;return p.name+'のキックが鋭くなった。ただ、足を少し痛めてしまった（1ヶ月）。';}return p.name+'のキックが別物になった！';}},{t:'ほどほどに',r:function(p){bump(p,.8);return '少しずつ形になってきた。';}}]},
  {f:'*',w:.6,c:function(){return rA(function(p){return !!p.hpos;});},t:'隠れた適性？',d:function(p){return p.name+'（'+p.pos+'）の動きを見ていて、ふと思った。「こいつ、'+POSJ[p.hpos]+'のほうが向いてるんじゃないか？」';},
-  o:[{t:POSJ_T('試してみる'),d:'ポジションを変えてみる',r:function(p){var o=p.pos;p.pos=p.hpos;p.hpos=null;bump(p,3);var no=mkOff(p.pos);if(p.off)AB.forEach(function(k){p.off[k]=(p.off[k]+no[k]*3)/4;});else p.off=no;return '大当たり！ '+p.name+'は'+o+'から'+p.pos+'にコンバート。見違えるように動けている。';}},{t:'今のままでいく',r:function(p){return '今のポジションで育てることにした。';}}]},
+  o:[{t:POSJ_T('試してみる'),d:'ポジションを変えてみる',r:function(p){award('convert');var o=p.pos;p.pos=p.hpos;p.hpos=null;bump(p,3);var no=mkOff(p.pos);if(p.off)AB.forEach(function(k){p.off[k]=(p.off[k]+no[k]*3)/4;});else p.off=no;return '大当たり！ '+p.name+'は'+o+'から'+p.pos+'にコンバート。見違えるように動けている。';}},{t:'今のままでいく',r:function(p){return '今のポジションで育てることにした。';}}]},
  {f:'def',c:function(){return true;},t:'ゾーンかマンツーマンか',d:function(){return 'DF陣で守り方の意見が割れた。キャプテンが判断を求めてくる。';},
   o:[{t:'ゾーンで守る',r:function(){chem(4);return '全員で守備の約束を確認した。（連携アップ）';}},{t:'マンツーマンで守る',r:function(){S.A.filter(function(p){return PGRP[p.pos]==='df';}).forEach(function(p){bump(p,.6);});return '1対1の強さを鍛えることになった。DFが少し伸びた。';}}]},
  {f:'def',c:function(){return rA(function(p){return p.pos==='GK';});},t:'GKのPK特訓',d:function(p){return 'GKの'+p.name+'が、毎日PKを止める練習をしたいと言ってきた。';},
@@ -1148,7 +1169,7 @@ var EVENTS=[
  {f:'*',c:function(){return true;},t:'地元新聞の取材',d:function(){return '地元の新聞社から「頑張る部活」の特集で取材したいと連絡があった。';},
   o:[{t:'取材を受ける',r:function(){repGain(2);return '記事が載った。部の名前が少し知られるようになった。（評判アップ）';}},{t:'練習に集中したいので断る',r:function(){chem(2);return '練習に集中できた。';}}]},
  {f:'*',c:function(){return rA(function(p){return p.grade>=2;});},t:'金髪',d:function(p){return p.name+'が、髪を金色にしてきた。本人はかなり気に入っている。';},
-  o:[{t:'黒に戻させる',r:function(p){trust(3);return '次の日、真っ黒になって現れた。教頭先生は満足そうだ。';}},{t:'似合ってるから許す',r:function(p){chem(3);trust(-3);return p.name+'は張り切っている。教頭先生は不満そうだ。';}}]},
+  o:[{t:'黒に戻させる',r:function(p){trust(3);return '次の日、真っ黒になって現れた。教頭先生は満足そうだ。';}},{t:'似合ってるから許す',r:function(p){award('kind');chem(3);trust(-3);return p.name+'は張り切っている。教頭先生は不満そうだ。';}}]},
  {f:'*',c:function(){return S.year>=2;},t:'OBの差し入れ',d:function(){return '卒業したOBが、スポーツドリンクを箱で持ってきてくれた。';},
   o:[{t:'ありがたくいただく',r:function(){chem(3);return '「先輩みたいになりたい」と1年生が言っていた。';}}]},
  {f:'*',c:function(){return rA(function(p){return p.grade<=2;});},t:'家の事情',d:function(p){return p.name+'から「家の事情でアルバイトをしないといけないかもしれない」と相談された。';},
@@ -1188,12 +1209,12 @@ function stepBRec(){
  $('s-ev').innerHTML='<div class="sec">'+h+'</div>';show('s-ev');topNow();
  var box=$('ev-o');
  function add(t,d,fn,main){var b=document.createElement('button');b.className='opt'+(main?' main':'');b.innerHTML='<b>'+t+'</b>'+(d?'<span>'+d+'</span>':'');b.onclick=fn;box.appendChild(b);}
- if(!full)add('Aチームに上げる','',function(){moveToA(p);done(p.name+'をAチームに上げた。');},true);
+ if(!full)add('Aチームに上げる','',function(){award('bup');moveToA(p);done(p.name+'をAチームに上げた。');},true);
  else add('Aの誰かと入れ替える','入れ替える選手を選ぶ',function(){
   var list=sortPos(S.A).map(function(q){return pRow(q);}).join('');
   modal('<h3>Bチームに回す選手を選ぶ</h3><p class="sub">'+esc(p.name)+'（'+p.pos+' '+ov(p)+'）と入れ替えます</p><ul class="plist" id="sw-l">'+list+'</ul><button class="btn ghost small cta" id="sw-c">やめる</button>');
   $('sw-c').onclick=closeModal;
-  $('sw-l').onclick=function(e){var li=e.target.closest('li');if(!li)return;var q=getP(li.getAttribute('data-id'));closeModal();moveToB(q);moveToA(p);done(p.name+'をAチームに上げ、'+q.name+'をBチームに回した。');};
+  $('sw-l').onclick=function(e){var li=e.target.closest('li');if(!li)return;var q=getP(li.getAttribute('data-id'));closeModal();award('bup');moveToB(q);moveToA(p);done(p.name+'をAチームに上げ、'+q.name+'をBチームに回した。');};
  },true);
  add('今回は見送る','',function(){done('今回は見送った。');});
  function done(t){box.innerHTML='<div class="res">'+esc(t)+'</div><button class="btn cta" id="ev-n">次へ</button>';$('ev-n').onclick=go;}
@@ -1248,6 +1269,7 @@ function stepScoutResult(){
    c.rival=rv.name;ng.push(c);S.lost.push({name:c.name,team:rv.id,until:S.year+3});
   }
  });
+ if((S.offers||[]).length>=3&&!ng.length)award('scoutall');
  S.offers=[];
  var body='';
  if(!ok.length&&!ng.length)body='<p>今年は誰にも声をかけていませんでした。</p>';
@@ -1260,6 +1282,7 @@ function stepScoutResult(){
 /* ============ 月のまとめ ============ */
 function stepSummary(){
  var ss=S.ss,m=S.month;
+ if(allP().some(function(p){return p.s.g>=25;}))award('striker');if(tier()>=4)award('meimon');
  var h='<div class="sec"><div class="kicker">'+m+'月のまとめ</div><h2>'+yearLabel()+' '+m+'月</h2>';
  if(ss.mres.length){
   h+='<ul class="rlist">'+ss.mres.map(function(x){var r=x.res,c=r.win||(!r.pk&&r.gf>r.ga)?'w':(r.gf===r.ga&&!r.pk)?'':'l';
@@ -1288,7 +1311,7 @@ function stepGraduation(){
   if(r.k.charAt(0)==='J')S.hall.push({name:p.name,pos:p.pos,club:r.n,y:S.year,app:p.c.app,g:p.c.g});
   if(p.gen===2&&p.src!=='init')first=true;
  });
- S.extra=Math.round(S.rep*1.6);
+ S.extra=Math.round(S.rep*1.6);if(S.hall.length>=10)award('hall10');
  body='<p>'+g.length+'人の3年生が卒業しました。</p><ul class="rlist">'+g.slice().sort(function(a,b){return b.ovr-a.ovr;}).map(function(p){var J=p.route.k.charAt(0)==='J';return '<li><div>'+esc(p.name)+'<small>'+p.pos+' ・ '+ov(p)+' ・ 通算'+p.c.app+'試合'+p.c.g+'得点</small></div><div class="'+(J?'w':'')+'" style="text-align:right;font-size:12.5px;font-weight:700">'+esc(routeText(p.route))+'</div></li>';}).join('')+'</ul>';
  if(pros.length)body+='<p style="margin-top:10px">プロに進む卒業生が出たことで、部の評判が上がった。</p>';
  var extra='';
@@ -1304,7 +1327,7 @@ function stepPrincipal(){
  var verdict,h,fired=false;
  if(ok){trust(12);S.warn=0;verdict='「目標達成ですね。来年もお願いしますよ。」';h='続投';}
  else if((S.warn===0&&S.trust>=30)||S.trust>=60){trust(-15);S.warn=1;verdict='「今年は目標に届きませんでしたね。来年も同じなら…分かっていますね。」';h='続投（厳重注意）';}
- else{fired=true;verdict='「残念ですが、今年度で監督を退いていただきます。」';h='解任';}
+ else{fired=true;award('fired');verdict='「残念ですが、今年度で監督を退いていただきます。」';h='解任';}
  var yr={y:S.year,lg:lgName(ss.lg),rank:ss.rank,promo:ss.promo,ih:ss.res.ih,sk:ss.res.sk,ihT:ss.res.ihT,skT:ss.res.skT,shinT:ss.res.shinT,tier:tier(),ok:ok};
  S.hist.push(yr);
  var body='<div class="hcard"><div class="sub">今年の目標</div><div style="font-weight:900">'+GOALM[gt]+'</div><div class="sub">インハイか選手権で'+(gt<=2?'／またはリーグ昇格':'')+'</div><div class="sub" style="margin-top:8px">今年の成績</div>'+best.map(function(x){return '<div>'+esc(x)+'</div>';}).join('')+'</div>'
@@ -1335,7 +1358,7 @@ function newYear(){
  S.chem=clamp(S.chem-12,20,100);
  S.extra=Math.round(S.rep*1.6);
  newSeason();
- ensureXI();
+ ensureXI();checkYearStart();
  Q=[function(){
   var body='<p>新しく'+joined.length+'人が入部しました。</p><ul class="plist">'+sortPos(joined).map(function(p){return pRow(p,{sub:p.scout?'スカウト':'一般入部'});}).join('')+'</ul>'
    +(moved.length?'<p class="sub" style="margin-top:10px">Aチームは30人まで。'+moved.length+'人がBチームからのスタートになりました。</p>':'')
@@ -1528,8 +1551,8 @@ function recScreen(){
  h+='<details class="fold" open><summary>タイトル</summary>'+(S.titles.length?'<ul class="rlist">'+S.titles.map(function(t){return '<li><div>'+esc(t.t)+'</div><div class="sub">'+t.y+'年目</div></li>';}).join('')+'</ul>':'<p class="sub">まだありません</p>')+'</details>';
  h+='<details class="fold" open><summary>歴代成績</summary>'+(S.hist.length?'<ul class="rlist">'+S.hist.map(function(y){return '<li><div>'+y.y+'年目 '+esc(y.lg)+' '+y.rank+'位'+(y.promo===1?' ↑':y.promo===-1?' ↓':'')+'<small>インハイ '+esc(y.ihT||'-')+' ／ 選手権 '+esc(y.skT||'-')+'</small></div><div class="'+(y.ok?'w':'l')+'" style="font-size:12px;font-weight:700">'+(y.ok?'目標達成':'未達成')+'</div></li>';}).join('')+'</ul>':'<p class="sub">1年目の3月に記録されます</p>')+'</details>';
  h+='<details class="fold"><summary>殿堂（プロになったOB）</summary>'+(S.hall.length?'<ul class="rlist">'+S.hall.map(function(p){return '<li><div>'+esc(p.name)+'<small>'+p.pos+' ・ '+p.y+'年目卒業 ・ 通算'+p.app+'試合'+p.g+'得点</small></div><div class="w" style="font-weight:700;font-size:12.5px">'+esc(p.club)+'</div></li>';}).join('')+'</ul>':'<p class="sub">まだいません</p>')+'</details>';
- h+='<button class="btn ghost cta" id="rc-b">戻る</button></div>';
- $('s-rec').innerHTML=h;show('s-rec');topNow();$('rc-b').onclick=toHome;
+ h+='<button class="btn small cta" id="rc-t">称号コレクション（'+countTitles()+'／'+TITLES.length+'）</button><button class="btn ghost cta" id="rc-b">戻る</button></div>';
+ $('s-rec').innerHTML=h;show('s-rec');topNow();$('rc-b').onclick=toHome;$('rc-t').onclick=function(){titlesScreen(recScreen);};
 }
 
 /* ============ シェア画像 ============ */
@@ -1550,7 +1573,7 @@ function drawCard(kind,ex){
  var head,big,lines=[];
  if(kind==='title'){head='号外';big=ex.t;lines=[S.school.full+'（'+prefName()+'）',yearLabel(),'監督'+S.year+'年目でつかんだ日本一'];}
  else if(kind==='grad1'){head='1期生 卒業';big='最初の教え子たち、巣立つ';var gs=(S.grads||[]).filter(function(p){return p.gen===2;});lines=[S.school.full+'（'+prefName()+'）'].concat(gs.slice(0,6).map(function(p){return p.name+'　'+routeText(p.route);}));if(gs.length>6)lines.push('ほか'+(gs.length-6)+'人');}
- else{head=S.over?'監督生活 終了':'監督生活のまとめ';big=S.school.full;lines=['所在地　'+prefName(),'監督　'+S.year+'年目','部の評判　'+TIERN[tier()],'所属　'+lgName(S.ss.lg),'全国大会出場　'+S.natApps+'回','最高成績　'+bestResult(),'プロ輩出　'+S.hall.length+'人','タイトル　'+(S.titles.filter(function(t){return t.t.indexOf('県')<0;}).length)+'個'];}
+ else{head=S.over?'監督生活 終了':'監督生活のまとめ';big=S.school.full;lines=['所在地　'+prefName(),'監督　'+S.year+'年目','部の評判　'+TIERN[tier()],'所属　'+lgName(S.ss.lg),'全国大会出場　'+S.natApps+'回','最高成績　'+bestResult(),'プロ輩出　'+S.hall.length+'人','称号　'+countTitles()+' ／ '+TITLES.length,'タイトル　'+(S.titles.filter(function(t){return t.t.indexOf('県')<0;}).length)+'個'];}
  g.fillStyle='#D0412C';g.fillRect(84,240,W-168,88);g.fillStyle='#F2F5EE';g.font='900 52px '+F;g.fillText(head,112,302);
  g.fillStyle='#F2F5EE';g.font='900 '+(big.length>12?78:96)+'px '+F;var yy=wrap(big,84,450,W-168,big.length>12?96:112);
  g.font='700 40px '+F;yy+=110;
@@ -1598,6 +1621,114 @@ initSetup();
  $('btn-back').onclick=function(){show('s-title');};
  $('btn-go').onclick=startNew;
 })();
+
+/* ============ 称号 ============ */
+var TKEY='fcrh_titles_v1';
+var TITLES=[
+ {id:'win1',n:'はじめの一歩',d:'公式戦で初勝利',r:'N'},
+ {id:'pref8',n:'県のダークホース',d:'県予選でベスト8',r:'N'},
+ {id:'k2',n:'階段をひとつ',d:'県リーグ2部に昇格',r:'N'},
+ {id:'convert',n:'名伯楽の目',d:'隠れたポジション適性を見つける',r:'N'},
+ {id:'goal7',n:'ゴールラッシュ',d:'1試合で7得点',r:'R'},
+ {id:'pk',n:'PKの申し子',d:'PK戦に勝つ',r:'N'},
+ {id:'pref4',n:'県の4強',d:'県予選でベスト4',r:'R'},
+ {id:'k1',n:'県の一部リーグ',d:'県リーグ1部に昇格',r:'R'},
+ {id:'giant',n:'ジャイアントキリング',d:'戦力が8以上上の相手に勝つ',r:'R'},
+ {id:'revenge',n:'因縁の対決',d:'スカウトを断った選手がいる学校に勝つ',r:'R'},
+ {id:'scoutall',n:'口説きの達人',d:'3人以上に声をかけて全員入部',r:'R'},
+ {id:'pro1',n:'プロへの扉',d:'教え子がJクラブに内定',r:'R'},
+ {id:'bup',n:'Bからの叩き上げ',d:'Bチームの推薦選手をAに上げる',r:'N'},
+ {id:'unbeaten',n:'無敗のシーズン',d:'リーグ戦を負けなしで終える',r:'SR'},
+ {id:'striker',n:'怪物ストライカー',d:'1人がシーズン25得点',r:'SR'},
+ {id:'nat',n:'全国の舞台へ',d:'インハイか選手権の全国大会に出場',r:'R'},
+ {id:'fastnat',n:'スピード出世',d:'監督3年目までに全国大会に出場',r:'SR'},
+ {id:'nat8',n:'全国8強',d:'全国大会でベスト8',r:'SR'},
+ {id:'prince',n:'プリンスの仲間入り',d:'プリンスリーグに昇格',r:'SR'},
+ {id:'premier',n:'最高峰へ',d:'プレミアリーグに昇格',r:'SSR'},
+ {id:'j1',n:'J1への架け橋',d:'教え子がJ1クラブに内定',r:'SR'},
+ {id:'pro3',n:'プロ量産',d:'1年で3人以上がJクラブに内定',r:'SSR'},
+ {id:'zassou',n:'雑草魂',d:'一般入部の選手がJクラブに内定',r:'SR'},
+ {id:'hall10',n:'名門の証',d:'プロ輩出10人',r:'SSR'},
+ {id:'meimon',n:'名門校',d:'部の評判が「名門」になる',r:'SSR'},
+ {id:'ihwin',n:'夏の王者',d:'インハイ優勝',r:'SSR'},
+ {id:'skwin',n:'国立の主役',d:'選手権優勝',r:'SSR'},
+ {id:'pfinal',n:'U-18日本一',d:'プレミアリーグ ファイナル優勝',r:'SSR'},
+ {id:'double',n:'夏冬連覇',d:'同じ年にインハイと選手権を優勝',r:'UR'},
+ {id:'treble',n:'高校三冠',d:'同じ年にインハイ・選手権・プレミアを制覇',r:'UR'},
+ {id:'skback',n:'選手権連覇',d:'選手権を2年連続で優勝',r:'UR'},
+ {id:'dream',n:'無名からの日本一',d:'監督10年目までに選手権優勝',r:'UR'},
+ {id:'y10',n:'10年の重み',d:'監督10年目を迎える',r:'R'},
+ {id:'y20',n:'生ける伝説',d:'監督20年目を迎える',r:'SSR'},
+ {id:'travel',n:'全国行脚',d:'5つの都道府県で全国大会に出場（別のプレイも合算）',r:'SSR'},
+ {id:'fired',n:'志半ば',d:'解任される',r:'N',hid:1},
+ {id:'kind',n:'寛大な監督',d:'金髪を許す',r:'N',hid:1},
+ {id:'anime',n:'どこかで見た学校',d:'アニメ・漫画の学校と対戦する',r:'SR',hid:1},
+ {id:'animewin',n:'物語を超えて',d:'アニメ・漫画の学校に勝つ',r:'SSR',hid:1}
+];
+function tStore(){try{return JSON.parse(localStorage.getItem(TKEY)||'{}')||{};}catch(e){return {};}}
+function tSave(o){try{localStorage.setItem(TKEY,JSON.stringify(o));}catch(e){}}
+function tDef(id){for(var i=0;i<TITLES.length;i++)if(TITLES[i].id===id)return TITLES[i];return null;}
+var toastQ=[],toastOn=false;
+function award(id){
+ var st=tStore();if(!st.got)st.got={};
+ if(st.got[id])return;
+ var d=tDef(id);if(!d)return;
+ st.got[id]={at:Date.now(),school:S?S.school.full:'',y:S?S.year:0};tSave(st);
+ if(S){if(!S.newT)S.newT=[];S.newT.push(id);if(S.mlog)S.mlog.push('称号「'+d.n+'」を獲得！');}
+ toastQ.push(d);showToast();
+}
+function showToast(){
+ if(toastOn||!toastQ.length)return;
+ var d=toastQ.shift(),el=$('toast');toastOn=true;
+ el.innerHTML='<div class="tk">NEW TITLE ・ 称号獲得</div><div class="tn"><span class="rr r'+d.r+'">'+d.r+'</span>'+esc(d.n)+'</div><div class="td">'+esc(d.d)+'</div>';
+ el.classList.add('on');
+ var t0=window._realST||window.setTimeout;
+ t0(function(){el.classList.remove('on');t0(function(){toastOn=false;showToast();},500);},2600);
+}
+window._realST=window.setTimeout;
+function natPref(){var st=tStore();if(!st.prefs)st.prefs={};st.prefs[S.school.pi]=1;tSave(st);if(Object.keys(st.prefs).length>=5)award('travel');}
+/* 試合ごとのチェック */
+function checkMatch(res){
+ var win=res.win||(!res.pk&&res.gf>res.ga);
+ if(win)award('win1');
+ if(res.gf>=7)award('goal7');
+ if(res.pk&&res.pk[0]>res.pk[1])award('pk');
+ if(win&&res.opp.st-myStr()>=8)award('giant');
+ if(win&&lostIn(res.opp.id).length)award('revenge');
+ if(res.opp.anime){award('anime');if(win)award('animewin');}
+}
+function checkYearStart(){
+ var lg=S.ss.lg;
+ if(lg==='K2')award('k2');if(lg==='K1')award('k1');
+ if(lg.indexOf('PR')===0)award('prince');if(lg==='PE'||lg==='PW')award('premier');
+ if(S.year>=10)award('y10');if(S.year>=20)award('y20');
+ if(tier()>=4)award('meimon');
+}
+function checkRes(key,v){
+ var kind=key.replace('N','');if(kind==='shin')return;
+ if(v>=3)award('pref8');if(v>=4)award('pref4');
+ if(v>=6){award('nat');natPref();if(S.year<=3)award('fastnat');}
+ if(v>=9)award('nat8');
+ if(v===12){
+  award(kind==='sk'?'skwin':'ihwin');
+  var r=S.ss.res;
+  if(r.ih===12&&r.sk===12)award('double');
+  if(r.ih===12&&r.sk===12&&S.titles.some(function(t){return t.y===S.year&&t.t.indexOf('ファイナル')>=0;}))award('treble');
+  if(kind==='sk'){if(S.year<=10)award('dream');var prev=S.hist.filter(function(h){return h.y===S.year-1;})[0];if(prev&&prev.sk===12)award('skback');}
+ }
+}
+function countTitles(){var g=(tStore().got)||{};return Object.keys(g).filter(function(k){return tDef(k);}).length;}
+function titlesScreen(back){
+ var g=(tStore().got)||{},n=countTitles(),all=TITLES.length;
+ var h='<div class="sec"><div class="kicker">TITLES</div><h2>称号コレクション</h2><div class="prog"><b>'+n+'</b><span class="sub">／ '+all+'</span></div><div class="pb"><i style="width:'+Math.round(n/all*100)+'%"></i></div>'
+  +'<p class="hint">称号は、やり直しても消えません。</p><div class="tg">'
+  +TITLES.map(function(t){var got=g[t.id];
+   return '<div class="tc'+(got?'':' lock')+'"><span class="rr r'+t.r+'">'+t.r+'</span><b>'+(got?esc(t.n):'？？？')+'</b><small>'+(got||!t.hid?esc(t.d):'ひみつ')+'</small>'+(got&&got.school?'<small>'+esc(got.school)+' '+got.y+'年目</small>':'')+'</div>';}).join('')
+  +'</div><button class="btn ghost cta" id="tt-b">戻る</button></div>';
+ $('s-titles').innerHTML=h;show('s-titles');
+ $('tt-b').onclick=back;
+}
+$('btn-titles').onclick=function(){titlesScreen(function(){show('s-title');});};
 
 </script>
 </body>
