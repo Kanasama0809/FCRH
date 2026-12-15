@@ -273,7 +273,7 @@ details.fold[open] summary::after{content:"－";}
  <button class="btn cta" id="btn-new">監督を引き受ける</button>
  <button class="btn ghost cta" id="btn-cont" style="display:none;margin-top:10px">続きから</button>
  <button class="btn ghost small cta" id="btn-titles" style="margin-top:10px">称号コレクション</button>
- <div class="foot"><span class="nw">Football Champion Road シリーズ</span><br><a class="nw" href="https://kanasama0809.github.io/FCRJ/">FCRJ（Jリーグ版）</a><br><a class="nw" href="https://kanasama0809.github.io/FCRE/">FCRE（欧州版）</a><br><a class="nw" href="https://kanasama0809.github.io/FLR/">FLR（選手キャリア版）</a><br>KanasamaGames ・ ver 2.3</div>
+ <div class="foot"><span class="nw">Football Champion Road シリーズ</span><br><a class="nw" href="https://kanasama0809.github.io/FCRJ/">FCRJ（Jリーグ版）</a><br><a class="nw" href="https://kanasama0809.github.io/FCRE/">FCRE（欧州版）</a><br><a class="nw" href="https://kanasama0809.github.io/FLR/">FLR（選手キャリア版）</a><br>KanasamaGames ・ ver 2.4</div>
 </section>
 
 <section class="screen" id="s-setup">
@@ -868,6 +868,7 @@ function fx(o,cb){
  var el=$('fx');
  el.innerHTML='<div class="k">'+(o.k||'')+'</div><div class="h">'+phr(o.h)+'</div>'+(o.s?'<div class="s">'+phr(o.s)+'</div>':'')+'<div class="tap">タップで次へ</div>';
  if(o.conf){for(var i=0;i<60;i++){var c=document.createElement('i');c.className='cf';c.style.left=(Math.random()*100)+'%';c.style.background=pick(['#FFC21A','#F2F5EE','#D0412C','#8FD3FF','#9BE3B5']);c.style.animationDuration=(2+Math.random()*2.5)+'s';c.style.animationDelay=(Math.random()*1.2)+'s';el.appendChild(c);}}
+ el.style.backgroundImage=o.img?'linear-gradient(rgba(10,20,16,.45),rgba(10,20,16,.82)),url('+o.img+')':'';el.style.backgroundSize='cover';el.style.backgroundPosition='center';
  el.classList.add('on');
  var ok=false;setTimeout(function(){ok=true;},700);
  el.onclick=function(){if(!ok)return;el.classList.remove('on');el.onclick=null;if(cb)cb();};
@@ -937,7 +938,7 @@ function startNew(){
 
   S.rep=86;S.trust=55;S.chem=60;
   var P30=['GK','GK','GK','CB','CB','CB','CB','CB','CB','SB','SB','SB','SB','SB','DM','DM','DM','CM','CM','CM','CM','OM','OM','OM','WG','WG','WG','CF','CF','CF'];
-  P30.forEach(function(ps,i){var g=1+(i%3),o=base-(3-g)*3.5-3+gauss()*3.2;S.A.push(mkPlayer({pos:ps,grade:g,ovr:o,pot:o+6+rnd(12),src:'init',gen:1}));});
+  P30.forEach(function(ps,i){var g=1+(i%3),o=base-(3-g)*3.5-6+gauss()*3.2;S.A.push(mkPlayer({pos:ps,grade:g,ovr:o,pot:o+6+rnd(12),src:'init',gen:1}));});
   for(var b=0;b<14;b++){var g2=1+(b%3),o2=base-16+gauss()*4;S.B.push(mkPlayer({grade:g2,ovr:o2,pot:o2+6+rnd(14),src:'init',gen:1}));}
   S.extra=Math.round(S.rep*1.6);S.realStart=real;
  }else{
@@ -1111,7 +1112,8 @@ function stepTour(key){
    tr.out=true;var v=tr.nat?6+rIdx:rIdx+1;setRes(key,v);
    repGain(tr.kind==='shin'?0:(tr.nat?(rIdx)*2:[0,0,1,2,3,4][v]));
    S.mlog.push(TOURN[tr.kind]+'：'+resLabel(tr.kind,v));
-   if(tr.nat&&rIdx===last)after=function(){fx({k:TOURN[tr.kind]+' 決勝',h:'準優勝',s:'あと一歩、日本一に届かなかった。<br>胸を張っていい。'},go);};
+   if(tr.nat&&rIdx<last&&tr.kind==='sk')after=function(){fx({img:'img/fcrh-tears.jpg',k:'選手権 全国大会',h:resLabel('sk',v).replace('全国','')+'で敗退',s:'3年生たちの冬が終わった。'},go);};
+   if(tr.nat&&rIdx===last)after=function(){fx({img:'img/fcrh-tears.jpg',k:TOURN[tr.kind]+' 決勝',h:'準優勝',s:'あと一歩、日本一に届かなかった。<br>胸を張っていい。'},go);};
   }else if(tr.champ==='ME'){
    var v2=tr.nat?12:6;setRes(key,v2);
    if(tr.kind==='shin'){S.mlog.push('新人戦 県大会で優勝！');repGain(2);after=function(){fx({k:'新人戦',h:prefName()+'大会 優勝',s:'来年に向けて、いいスタートが切れた。'},go);};}
@@ -1125,7 +1127,7 @@ function stepTour(key){
     var t=(tr.kind==='sk'?'全国高校サッカー選手権':'インハイ')+' 優勝';
     S.titles.push({y:S.year,t:t});S.shares.push({kind:'title',t:t,y:S.year});
     S.mlog.push(t+'！');
-    after=function(){fx({k:tr.kind==='sk'?'国立競技場':'インハイ 決勝',h:'日本一！',s:esc(S.school.full)+'が<br>'+t+'。',conf:1},go);};
+    after=function(){fx({img:'img/fcrh-champion.jpg',k:tr.kind==='sk'?'国立競技場':'インハイ 決勝',h:'日本一！',s:esc(S.school.full)+'が<br>'+t+'。',conf:1},go);};
    }
   }else if(tr.nat){repGain(2);}
   S.ss.mres.push({lab:lab,res:res});
@@ -1175,7 +1177,7 @@ function stepPO(kind){
    if(kind==='entry'){S.ss.promo=1;repGain(6);S.mlog.push('参入戦に勝利、プリンスリーグ昇格！');after=function(){fx({k:lab,h:'プリンスリーグ昇格！',s:'来季は地域リーグの舞台へ。',conf:1},go);};}
    else if(kind==='pr1'){Q.unshift(stepPO('pr2'));}
    else if(kind==='pr2'){S.ss.promo=1;repGain(8);S.mlog.push('プレーオフを制して、プレミアリーグ昇格！');after=function(){fx({k:lab,h:'プレミアリーグ昇格！',s:'高校年代の最高峰へ。',conf:1},go);};}
-   else{award('pfinal');var t='プレミアリーグ ファイナル 優勝';S.titles.push({y:S.year,t:t});S.shares.push({kind:'title',t:t,y:S.year});repGain(10);S.trust=clamp(S.trust+10,0,100);S.mlog.push('プレミアリーグ ファイナル優勝！');after=function(){fx({k:'PREMIER LEAGUE FINAL',h:'U-18年代 日本一！',s:esc(S.school.full)+'がプレミアリーグを制した。',conf:1},go);};}
+   else{award('pfinal');var t='プレミアリーグ ファイナル 優勝';S.titles.push({y:S.year,t:t});S.shares.push({kind:'title',t:t,y:S.year});repGain(10);S.trust=clamp(S.trust+10,0,100);S.mlog.push('プレミアリーグ ファイナル優勝！');after=function(){fx({img:'img/fcrh-champion.jpg',k:'PREMIER LEAGUE FINAL',h:'U-18年代 日本一！',s:esc(S.school.full)+'がプレミアリーグを制した。',conf:1},go);};}
   }else S.mlog.push(lab+'で敗退');
   showMatch(res,{after:after});
  });
@@ -1203,7 +1205,7 @@ function stepRoutes(){
  if(pros.length)award('pro1');if(pros.length>=3)award('pro3');if(pros.some(function(p){return p.route.k==='J1';}))award('j1');if(pros.some(function(p){return p.src==='gen';}))award('zassou');
  if(pros.length)S.mlog.push('プロ内定：'+pros.map(function(p){return p.name+'（'+p.route.n+'）';}).join('、'));
  var show2=function(){infoScreen({k:'進路',h:pros.length?'Jクラブ内定！':'3年生の進路が決まった',body:body});};
- if(pros.length)fx({k:'NEWS',h:esc(pros[0].name)+'<br>'+esc(pros[0].route.n)+' 内定',s:(pros.length>1?'ほか'+(pros.length-1)+'人も':'')+esc(S.school.disp)+'からプロ選手が誕生。',conf:1},show2);else show2();
+ if(pros.length)fx({img:pick(CARDIMG.ob),k:'NEWS',h:esc(pros[0].name)+'<br>'+esc(pros[0].route.n)+' 内定',s:(pros.length>1?'ほか'+(pros.length-1)+'人も':'')+esc(S.school.disp)+'からプロ選手が誕生。',conf:1},show2);else show2();
 }
 /* 1月：3年生引退 */
 function stepRetire(){
@@ -1429,7 +1431,7 @@ function stepPrincipal(){
   +'<p style="margin-top:12px">'+verdict+'</p><div class="big" style="margin-top:8px">'+(fired?'<span class="l">解任</span>':'<em>'+h+'</em>')+'</div>';
  if(fired){
   S.over=1;save();
-  infoScreen({k:'校長面談',h:'3月 校長室',body:body,btn:'監督生活をふりかえる',fn:function(){fx({k:'GAME OVER',h:esc(S.school.full)+'を去る',s:S.year+'年間の監督生活が終わった。'},function(){shareScreen('sum',function(){try{localStorage.removeItem(SAVEKEY);}catch(e){}location.reload();},true);});}});
+  infoScreen({k:'校長面談',h:'3月 校長室',body:body,btn:'監督生活をふりかえる',fn:function(){fx({img:'img/fcrh-fired.jpg',k:'GAME OVER',h:esc(S.school.full)+'を去る',s:S.year+'年間の監督生活が終わった。'},function(){shareScreen('sum',function(){try{localStorage.removeItem(SAVEKEY);}catch(e){}location.reload();},true);});}});
   return;
  }
  infoScreen({k:'校長面談',h:'3月 校長室',body:body,btn:'新しい年度へ',fn:newYear});
@@ -1658,9 +1660,9 @@ function recScreen(){
   +'<div class="str"><div><b>'+S.year+'</b><s>監督年数</s></div><div><b>'+S.natApps+'</b><s>全国大会出場</s></div><div><b>'+S.hall.length+'</b><s>プロ輩出</s></div></div>';
  h+='<details class="fold" open><summary>タイトル</summary>'+(S.titles.length?'<ul class="rlist">'+S.titles.map(function(t){return '<li><div>'+esc(t.t)+'</div><div class="sub">'+t.y+'年目</div></li>';}).join('')+'</ul>':'<p class="sub">まだありません</p>')+'</details>';
  h+='<details class="fold" open><summary>歴代成績</summary>'+(S.hist.length?'<ul class="rlist">'+S.hist.map(function(y){return '<li><div>'+y.y+'年目 '+esc(y.lg)+' '+y.rank+'位'+(y.promo===1?' ↑':y.promo===-1?' ↓':'')+'<small>インハイ '+esc(y.ihT||'-')+' ／ 選手権 '+esc(y.skT||'-')+'</small></div><div class="'+(y.ok?'w':'l')+'" style="font-size:12px;font-weight:700">'+(y.ok?'目標達成':'未達成')+'</div></li>';}).join('')+'</ul>':'<p class="sub">1年目の3月に記録されます</p>')+'</details>';
- h+='<details class="fold"><summary>殿堂（プロになったOB）</summary>'+(S.hall.length?'<ul class="rlist">'+S.hall.map(function(p){return '<li><div>'+esc(p.name)+'<small>'+p.pos+' ・ '+p.y+'年目卒業 ・ 通算'+p.app+'試合'+p.g+'得点</small></div><div class="w" style="font-weight:700;font-size:12.5px">'+esc(p.club)+'</div></li>';}).join('')+'</ul>':'<p class="sub">まだいません</p>')+'</details>';
+ h+='<details class="fold"><summary>殿堂（プロになったOB）</summary>'+(S.hall.length?'<button class="btn ghost small cta" id="rc-ob" style="margin:4px 0 6px">卒業生を自慢する（シェア画像）</button>':'')+(S.hall.length?'<ul class="rlist">'+S.hall.map(function(p){return '<li><div>'+esc(p.name)+'<small>'+p.pos+' ・ '+p.y+'年目卒業 ・ 通算'+p.app+'試合'+p.g+'得点</small></div><div class="w" style="font-weight:700;font-size:12.5px">'+esc(p.club)+'</div></li>';}).join('')+'</ul>':'<p class="sub">まだいません</p>')+'</details>';
  h+='<button class="btn small cta" id="rc-t">称号コレクション（'+countTitles()+'／'+TITLES.length+'）</button><button class="btn ghost cta" id="rc-b">戻る</button></div>';
- $('s-rec').innerHTML=h;show('s-rec');topNow();$('rc-b').onclick=toHome;$('rc-t').onclick=function(){titlesScreen(recScreen);};
+ $('s-rec').innerHTML=h;show('s-rec');topNow();$('rc-b').onclick=toHome;$('rc-t').onclick=function(){titlesScreen(recScreen);};if($('rc-ob'))$('rc-ob').onclick=function(){shareScreen('ob',recScreen);};
 }
 
 /* ============ シェア画像 ============ */
@@ -1669,50 +1671,60 @@ function bestResult(){
  if(S.ss){b=Math.max(b,S.ss.res.ih,S.ss.res.sk);}
  return b>=6?NAT_RES[b]||'全国出場':b?'県予選 '+PREF_RES[b]:'-';
 }
-function drawCard(kind,ex){
+var CARDIMG={title:'img/fcrh-champion.jpg',grad1:'img/fcrh-graduate.jpg',sum:'img/fcrh-coach.jpg',fired:'img/fcrh-fired.jpg',ob:['img/fcrj-goal.jpg','img/fcrj-dribble.jpg','img/fcrj-bicycle.jpg','img/fcrj-play.jpg','img/fcrj-pass.jpg']};
+function loadImg(src){return new Promise(function(ok){var im=new Image();im.onload=function(){ok(im);};im.onerror=function(){ok(null);};im.src=src;});}
+function cardSrc(kind){if(kind==='sum'&&S.over)return CARDIMG.fired;var c=CARDIMG[kind];return Array.isArray(c)?pick(c):c;}
+function drawCard(kind,ex,img){
  var W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;var g=c.getContext('2d');
  var F='"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif',O='Oswald,sans-serif';
  g.fillStyle='#1D362D';g.fillRect(0,0,W,H);
- g.fillStyle='rgba(255,255,255,.035)';for(var y=0;y<H;y+=9)for(var x=(y/9%2)*4;x<W;x+=9)g.fillRect(x,y,1.6,1.6);
- g.strokeStyle='rgba(242,245,238,.5)';g.lineWidth=4;g.setLineDash([18,12]);g.strokeRect(40,40,W-80,H-80);g.setLineDash([]);
- g.fillStyle='#FFC21A';g.font='700 34px '+O;g.textAlign='left';g.fillText('FOOTBALL CHAMPION ROAD HIGH SCHOOL',84,126);
- g.fillStyle='rgba(242,245,238,.7)';g.font='500 30px '+O;g.fillText('ROAD TO KOKURITSU',84,172);
+ var IH=kind==='title'?820:kind==='grad1'?720:640;
+ if(img){var r=Math.max(W/img.width,IH/img.height),iw=img.width*r,ih=img.height*r;g.drawImage(img,(W-iw)/2,(IH-ih)/2,iw,ih);}
+ var gr=g.createLinearGradient(0,IH-260,0,IH);gr.addColorStop(0,'rgba(29,54,45,0)');gr.addColorStop(1,'rgba(29,54,45,1)');g.fillStyle=gr;g.fillRect(0,IH-260,W,260);
+ var gt=g.createLinearGradient(0,0,0,220);gt.addColorStop(0,'rgba(0,0,0,.55)');gt.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gt;g.fillRect(0,0,W,220);
+ g.fillStyle='rgba(255,255,255,.03)';for(var y=IH;y<H;y+=9)for(var x=(y/9%2)*4;x<W;x+=9)g.fillRect(x,y,1.6,1.6);
+ g.fillStyle='#FFC21A';g.font='700 32px '+O;g.textAlign='left';g.fillText('FOOTBALL CHAMPION ROAD HIGH SCHOOL',64,92);
+ g.fillStyle='rgba(242,245,238,.85)';g.font='500 28px '+O;g.fillText('ROAD TO KOKURITSU',64,134);
  function wrap(t,x,y,max,lh){var line='',ys=y;for(var i=0;i<t.length;i++){var tt=line+t[i];if(g.measureText(tt).width>max&&line){g.fillText(line,x,ys);line=t[i];ys+=lh;}else line=tt;}g.fillText(line,x,ys);return ys;}
  var head,big,lines=[];
- if(kind==='title'){head='号外';big=ex.t;lines=[S.school.full+'（'+prefName()+'）',yearLabel(),'監督'+S.year+'年目でつかんだ日本一'];}
- else if(kind==='grad1'){head='1期生 卒業';big='最初の教え子たち、巣立つ';var gs=(S.grads||[]).filter(function(p){return p.gen===2;});lines=[S.school.full+'（'+prefName()+'）'].concat(gs.slice(0,6).map(function(p){return p.name+'　'+routeText(p.route);}));if(gs.length>6)lines.push('ほか'+(gs.length-6)+'人');}
- else{head=S.over?'監督生活 終了':'監督生活のまとめ';big=S.school.full;lines=['所在地　'+prefName(),'監督　'+S.year+'年目','部の評判　'+TIERN[tier()],'所属　'+lgName(S.ss.lg),'全国大会出場　'+S.natApps+'回','最高成績　'+bestResult(),'プロ輩出　'+S.hall.length+'人','称号　'+countTitles()+' ／ '+TITLES.length,'タイトル　'+(S.titles.filter(function(t){return t.t.indexOf('県')<0;}).length)+'個'];}
- g.fillStyle='#D0412C';g.fillRect(84,240,W-168,88);g.fillStyle='#F2F5EE';g.font='900 52px '+F;g.fillText(head,112,302);
- g.fillStyle='#F2F5EE';g.font='900 '+(big.length>12?78:96)+'px '+F;var yy=wrap(big,84,450,W-168,big.length>12?96:112);
- g.font='700 40px '+F;yy+=110;
- lines.forEach(function(t,i){g.fillStyle=i===0?'#FFC21A':'#F2F5EE';yy=wrap(t,84,yy,W-168,54)+64;});
- g.save();g.globalAlpha=.07;g.fillStyle='#F2F5EE';g.font='700 300px '+O;g.textAlign='left';g.fillText('FCRH',70,H-120);g.restore();
- g.fillStyle='rgba(242,245,238,.6)';g.font='500 30px '+O;g.textAlign='right';g.fillText('kanasama0809.github.io/FCRH',W-84,H-84);
+ if(kind==='title'){head='号外';big=ex.t;lines=[S.school.full+'（'+prefName()+'）','監督'+S.year+'年目でつかんだ日本一'];}
+ else if(kind==='grad1'){head='1期生 卒業';big='最初の教え子たち、巣立つ';var gs=(S.grads||[]).filter(function(p){return p.gen===2;});lines=[S.school.full+'（'+prefName()+'）'].concat(gs.slice(0,5).map(function(p){return p.name+'　'+routeText(p.route);}));if(gs.length>5)lines.push('ほか'+(gs.length-5)+'人');}
+ else if(kind==='ob'){head='プロになった卒業生';big=S.school.full+'から'+S.hall.length+'人のプロ';var hs=S.hall.slice().sort(function(a,b){return a.club.length-b.club.length;});lines=S.hall.slice(-6).reverse().map(function(p){return p.name+'　'+p.club;});if(S.hall.length>6)lines.push('ほか'+(S.hall.length-6)+'人');}
+ else{head=S.over?'監督生活 終了':'監督生活のまとめ';big=S.school.full;lines=[prefName()+' ・ 監督'+S.year+'年目 ・ 評判 '+TIERN[tier()],'所属　'+lgName(S.ss.lg),'全国大会出場 '+S.natApps+'回 ・ プロ輩出 '+S.hall.length+'人','最高成績　'+bestResult(),'タイトル '+(S.titles.filter(function(t){return t.t.indexOf('県')<0;}).length)+'個 ・ 称号 '+countTitles()+'／'+TITLES.length];}
+ g.fillStyle='#D0412C';g.font='900 44px '+F;var hw=g.measureText(head).width;g.fillRect(64,IH-70,hw+56,74);g.fillStyle='#F2F5EE';g.fillText(head,92,IH-18);
+ g.fillStyle='#F2F5EE';var bs=big.length>13?64:big.length>9?78:92;g.font='900 '+bs+'px '+F;var yy=wrap(big,64,IH+bs+40,W-128,bs*1.18);
+ g.font='700 36px '+F;yy+=82;
+ lines.forEach(function(t,i){g.fillStyle=i===0&&kind!=='ob'&&kind!=='sum'?'#FFC21A':'#F2F5EE';yy=wrap(t,64,yy,W-128,48)+56;});
+ g.fillStyle='rgba(242,245,238,.6)';g.font='500 28px '+O;g.textAlign='right';g.fillText('kanasama0809.github.io/FCRH',W-64,H-56);
  return c;
 }
 function shareScreen(kind,back,over){
  var ex=kind==='title'?(S.shares.filter(function(s){return s.kind==='title';}).slice(-1)[0]||{t:'日本一'}):{};
- var h='<div class="sec"><div class="kicker">SHARE</div><h2>'+(kind==='title'?'優勝をシェア':kind==='grad1'?'1期生の卒業をシェア':'監督生活のまとめ')+'</h2><p class="sub" style="margin-top:6px">画像を長押しで保存できます。</p><div id="sh-img"></div>'
+ S.shares.forEach(function(s2){if(s2.kind==='title')s2.done=1;});
+ var ttl={title:'優勝をシェア',grad1:'1期生の卒業をシェア',ob:'プロになった卒業生を自慢',sum:'監督生活のまとめ'}[kind];
+ var h='<div class="sec"><div class="kicker">SHARE</div><h2>'+ttl+'</h2><p class="sub" style="margin-top:6px">画像を長押しで保存できます。</p><div id="sh-img"><p class="sub" style="margin-top:20px">画像を作っています…</p></div>'
   +'<div class="btnrow"><button class="btn small" id="sh-s">画像をシェア</button><button class="btn small ghost" id="sh-x">Xでポスト</button></div>'
   +'<button class="btn ghost cta" id="sh-b">'+(over?'タイトルに戻る':'戻る')+'</button></div>';
  $('s-share').innerHTML=h;show('s-share');
- var make=function(){
-  var c=drawCard(kind,ex),url=c.toDataURL('image/png');
+ var fr=(document.fonts&&document.fonts.ready)?document.fonts.ready:Promise.resolve();
+ Promise.all([fr,loadImg(cardSrc(kind))]).then(function(r){
+  var c=drawCard(kind,ex,r[1]),url;
+  try{url=c.toDataURL('image/jpeg',.9);}catch(e){c=drawCard(kind,ex,null);url=c.toDataURL('image/jpeg',.9);}
   $('sh-img').innerHTML='<img class="cardimg" alt="シェア画像" src="'+url+'">';
   $('sh-s').onclick=function(){
    c.toBlob(function(b){
-    try{var f=new File([b],'fcrh.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],text:shareText(kind,ex)}).catch(function(){});return;}}catch(e){}
-    var a=document.createElement('a');a.href=url;a.download='fcrh.png';a.click();
-   });
+    try{var f=new File([b],'fcrh.jpg',{type:'image/jpeg'});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],text:shareText(kind,ex)}).catch(function(){});return;}}catch(e){}
+    var a=document.createElement('a');a.href=url;a.download='fcrh.jpg';a.click();
+   },'image/jpeg',.9);
   };
- };
- if(document.fonts&&document.fonts.ready)document.fonts.ready.then(make);else make();
+ });
  $('sh-x').onclick=function(){window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(shareText(kind,ex))+'&url='+encodeURIComponent(URL),'_blank');};
  $('sh-b').onclick=back||toHome;
 }
 function shareText(kind,ex){
  if(kind==='title')return esc(S.school.full)+'が'+ex.t+'！（監督'+S.year+'年目） #FCRH';
  if(kind==='grad1')return S.school.full+'の1期生が卒業しました #FCRH';
+ if(kind==='ob')return S.school.full+'からプロになった卒業生は'+S.hall.length+'人！ #FCRH';
  return S.school.full+'（'+prefName()+'）監督'+S.year+'年目｜全国大会'+S.natApps+'回・最高成績 '+bestResult()+'・プロ輩出'+S.hall.length+'人 #FCRH';
 }
 
