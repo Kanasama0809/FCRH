@@ -273,7 +273,7 @@ details.fold[open] summary::after{content:"－";}
  <button class="btn cta" id="btn-new">監督を引き受ける</button>
  <button class="btn ghost cta" id="btn-cont" style="display:none;margin-top:10px">続きから</button>
  <button class="btn ghost small cta" id="btn-titles" style="margin-top:10px">称号コレクション</button>
- <div class="foot"><span class="nw">Football Champion Road シリーズ</span><br><a class="nw" href="https://kanasama0809.github.io/FCRJ/">FCRJ（Jリーグ版）</a><br><a class="nw" href="https://kanasama0809.github.io/FCRE/">FCRE（欧州版）</a><br><a class="nw" href="https://kanasama0809.github.io/FLR/">FLR（選手キャリア版）</a><br>KanasamaGames ・ ver 2.4</div>
+ <div class="foot"><span class="nw">Football Champion Road シリーズ</span><br><a class="nw" href="https://kanasama0809.github.io/FCRJ/">FCRJ（Jリーグ版）</a><br><a class="nw" href="https://kanasama0809.github.io/FCRE/">FCRE（欧州版）</a><br><a class="nw" href="https://kanasama0809.github.io/FLR/">FLR（選手キャリア版）</a><br>KanasamaGames ・ ver 2.5</div>
 </section>
 
 <section class="screen" id="s-setup">
@@ -936,11 +936,12 @@ function startNew(){
   if(rl==='K1'&&idsOf('K2').length>10){var w2=idsOf('K2').sort(function(a,b){return T(a).st-T(b).st;})[0];T(w2).lg='K3';}
   if(idsOf('K3').length>10){var w3=idsOf('K3').filter(function(x){return x!=='ME';}).sort(function(a,b){return T(a).st-T(b).st;})[0];T(w3).lg='POOL';}
 
-  S.rep=86;S.trust=55;S.chem=60;
+  S.rep=clamp(30+(base-62)*4,25,88);S.trust=55;S.chem=60;
   var P30=['GK','GK','GK','CB','CB','CB','CB','CB','CB','SB','SB','SB','SB','SB','DM','DM','DM','CM','CM','CM','CM','OM','OM','OM','WG','WG','WG','CF','CF','CF'];
   P30.forEach(function(ps,i){var g=1+(i%3),o=base-(3-g)*3.5-6+gauss()*3.2;S.A.push(mkPlayer({pos:ps,grade:g,ovr:o,pot:o+6+rnd(12),src:'init',gen:1}));});
   for(var b=0;b<14;b++){var g2=1+(b%3),o2=base-16+gauss()*4;S.B.push(mkPlayer({grade:g2,ovr:o2,pot:o2+6+rnd(14),src:'init',gen:1}));}
   S.extra=Math.round(S.rep*1.6);S.realStart=real;
+  if(legLeft().length&&Math.random()<.5){var lx=pick(legLeft());S.legUsed[lx[0]]=1;var lp=mkPlayer({name:lx[0],pos:lx[1],grade:1,ovr:base-12+rnd(4),pot:88+rnd(5),hpos:null,src:'init',gen:1});lp.leg=1;S.A.push(lp);}
  }else{
   var pos=['GK','GK','CB','CB','CB','SB','SB','DM','CM','CM','OM','WG','WG','CF','CF','SB'];
   var gr=shuffle([3,3,3,3,3,2,2,2,2,2,2,1,1,1,1,1]);
@@ -1332,17 +1333,33 @@ function mkCand(){
  var cm=c1+'。'+(Math.random()<.5?c2:'ただ'+pick(CMTN));
  return {id:'c'+(S.nid++),name:uniqueName(),pos:pos,ovr:o,pot:pot,ht:height(pos),jhs:jhs,ach:ach,cm:cm,chr:pick(CHAR),eva:sc>=64?'◎':sc>=56?'○':'△',demand:(o-44)*2.2};
 }
+/* 実在の強豪校で始めたときだけ出てくる、名OBのもじり選手 */
+var LEGHS={'青森山中':[['柴咲 岳','CM'],['松樹 玖斗','CM'],['郷屋 友汰','OM']],'市立舟橋':[['鈴城 唯斗','OM'],['杉丘 大輝','CB'],['北島 秀郎','CF']],
+ '流経学園柏':[['関河 郁真','CB'],['大間 元基','WG']],'静岡学院':[['旗出 玲央','WG'],['大嶋 涼太','CM'],['松邑 優汰','WG']],'西福岡':[['永友 佑都','SB'],['本森 雅史','OM']],
+ '国見台':[['大窪 喜人','CF'],['平岡 相汰','CF']],'大津北':[['植野 直道','CB'],['谷川 章吾','CB'],['車谷 紳太','SB']],'神林学園':[['福井 獅央','CF']],'帝都':[['田仲 達哉','CF']],
+ '前橋英育':[['松井 直紀','CB'],['細川 萌人','DM']],'尚士':[['染川 唯月','CF']],'昌栄':[['須崎 直樹','OM']],'鹿児島実工':[['円堂 保仁','CM'],['前島 真生','OM'],['白 彰治','CF']],
+ '滝山第二':[['岡先 慎二','CF'],['金島 夢生','WG']],'野洲南':[['犬井 貴士','WG']],'星陵':[['誉田 圭介','OM'],['豊川 陽平','CF']],'富山第壱':[['柳川 篤','CF']],
+ '清水西':[['長谷山 健太','CF'],['高平 直康','CF']],'藤枝西':[['長谷辺 誠司','DM'],['中川 雅志','CF']],'桐陽学園':[['中村 隼輔','OM'],['小河 航生','CF']],
+ '四日市中部工業':[['小椋 隆司','CF'],['浅田 拓真','CF']],'米子北陵':[['正木 源','CB']],'興邦':[['古川 亨吾','CF']],'西山':[['鎌谷 大智','OM']]};
+function legLeft(){var L=LEGHS[S.realStart]||[];S.legUsed=S.legUsed||{};return L.filter(function(x){return !S.legUsed[x[0]];});}
+function mkLegCand(x){
+ S.legUsed[x[0]]=1;
+ var c=mkCand();c.name=x[0];c.pos=x[1];c.ht=height(x[1]);c.ovr=60+rnd(5);c.pot=87+rnd(6);c.leg=1;c.demand=-40;c.eva='◎';c.ach='ナショナルトレセン';
+ c.cm='どこかで見たことがある気がする。'+pick(CMT[PGRP[x[1]]==='df'?'df':PGRP[x[1]]==='mf'?'mf':PGRP[x[1]]==='gk'?'gk':'fw']);
+ return c;
+}
 function stepScout(win){
  var total=scoutSlots(),n=win===1?Math.ceil(total/2):total-S.offers.length;
  if(win===1)S.offers=[];
  n=Math.max(0,n);
  var cands=[];for(var i=0;i<[4,5,6,6,7][tier()];i++)cands.push(mkCand());
+ if(S.realStart&&legLeft().length&&Math.random()<.24){cands[cands.length-1]=mkLegCand(pick(legLeft()));cands.unshift(cands.pop());}
  var sel={};
  function render(){
   var k=Object.keys(sel).length;
   var h='<div class="sec"><div class="kicker">SCOUTING</div><h2>中学生の視察（'+(win===1?'夏':'秋')+'）</h2><p class="sub" style="margin-top:6px">声をかけられるのは<b style="color:var(--amber)">あと'+(n-k)+'人</b>。返事は2月。<br>本当の実力は、入部してみるまで分からない。</p>'
    +cands.map(function(c){var st=scoutStars(c),sv=c.eva==='◎'?1:c.eva==='○'?2:3;return '<div class="note'+(sel[c.id]?' sel':'')+'" data-id="'+c.id+'"><div class="hole"></div><div class="nt">'+posTag(c.pos)+' <span class="mt">'+c.ht+'cm ・ '+esc(c.jhs)+'</span></div>'
-    +'<div class="nn">'+esc(c.name)+'</div><div class="line">実績：'+esc(c.ach)+'</div><div class="line">スカウトのメモ</div>'+c.cm.split('。').filter(Boolean).map(function(t){return '<div class="line">・'+esc(t)+'</div>';}).join('')+'<div class="line">性格：'+esc(c.chr)+'</div>'
+    +'<div class="nn">'+(c.leg?'⭐':'')+esc(c.name)+'</div><div class="line">実績：'+esc(c.ach)+'</div><div class="line">スカウトのメモ</div>'+c.cm.split('。').filter(Boolean).map(function(t){return '<div class="line">・'+esc(t)+'</div>';}).join('')+'<div class="line">性格：'+esc(c.chr)+'</div>'
     +'<div class="line">スカウト難易度：<span class="stars">'+'★★★★★'.slice(0,st)+'<i>'+'★★★★★'.slice(st)+'</i></span></div>'
     +'<div class="stamp s'+sv+'">'+c.eva+'</div>'+(sel[c.id]?'<div class="fus">声かけ済</div>':'')+'</div>';}).join('')
    +'<button class="btn cta" id="sc-go">'+(k?k+'人に声をかける':'今回は誰にも声をかけない')+'</button></div>';
@@ -1442,7 +1459,7 @@ function newYear(){
  allP().forEach(function(p){p.grade++;});
  /* 入部 */
  var t=tier(),joined=[];
- S.recruits.forEach(function(c){var p=mkPlayer({pos:c.pos,grade:1,ovr:c.ovr,pot:c.pot,src:'scout',name:c.name,ht:c.ht,from:c.jhs});p.scout=1;p.eva=c.eva;S.A.push(p);joined.push(p);});
+ S.recruits.forEach(function(c){var p=mkPlayer({pos:c.pos,grade:1,ovr:c.ovr,pot:c.pot,src:'scout',name:c.name,ht:c.ht,from:c.jhs});p.scout=1;p.eva=c.eva;if(c.leg)p.leg=1;S.A.push(p);joined.push(p);});
  S.recruits=[];
  var gen=[4,5,6,7,8][t]+rnd(2);
  for(var i=0;i<gen;i++){
