@@ -270,7 +270,7 @@ details.fold[open] summary::after{content:"－";}
  <button class="btn cta" id="btn-new">監督を引き受ける</button>
  <button class="btn ghost cta" id="btn-cont" style="display:none;margin-top:10px">続きから</button>
  <button class="btn ghost small cta" id="btn-titles" style="margin-top:10px">称号コレクション</button>
- <div class="foot"><span class="nw">Football Champion Road シリーズ</span><br><a class="nw" href="https://kanasama0809.github.io/FCRJ/">FCRJ（Jリーグ版）</a><br><a class="nw" href="https://kanasama0809.github.io/FCRE/">FCRE（欧州版）</a><br><a class="nw" href="https://kanasama0809.github.io/FLR/">FLR（選手キャリア版）</a><br>KanasamaGames ・ ver 2.1</div>
+ <div class="foot"><span class="nw">Football Champion Road シリーズ</span><br><a class="nw" href="https://kanasama0809.github.io/FCRJ/">FCRJ（Jリーグ版）</a><br><a class="nw" href="https://kanasama0809.github.io/FCRE/">FCRE（欧州版）</a><br><a class="nw" href="https://kanasama0809.github.io/FLR/">FLR（選手キャリア版）</a><br>KanasamaGames ・ ver 2.2</div>
 </section>
 
 <section class="screen" id="s-setup">
@@ -945,7 +945,7 @@ function startNew(){
  ['K1','K2','K3'].forEach(function(k2){var g3=0;while(idsOf(k2).length<10&&g3++<5){var c=idsOf('POOL').sort(function(a,b){return T(b).st-T(a).st;})[0];if(!c)c=genTeam(S.school.pi,42+rnd(8),'POOL').id;T(c).lg=k2;}});
  for(var r9=0;r9<9;r9++){var g4=0;while(idsOf('PR'+r9).length<10&&g4++<3)genTeam(pi,57,'PR'+r9);}
  var aceP=null;
- if(chiba){aceP=mkPlayer({name:'かなさま',pos:'CF',grade:1,ovr:63,pot:90,gt:'norm',hpos:null,src:'init',gen:1,from:'千住中学'});}
+ if(chiba){aceP=mkPlayer({name:'かなさま',pos:'CF',grade:1,ovr:63,pot:90,gt:'norm',hpos:null,src:'init',gen:1,from:'四街道西中学'});}
  else if(ace){aceP=mkPlayer({name:ace[0],pos:ace[1],grade:1,ovr:63,pot:89,gt:'norm',hpos:null,src:'init',gen:1});}
  if(aceP){aceP.ace=1;AB.forEach(function(k){aceP.off[k]+=(['ATK','DRI','SPD'].indexOf(k)>=0?4:0);});S.A.push(aceP);}
  if(real||chiba||ace)award('secret');
