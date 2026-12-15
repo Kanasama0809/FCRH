@@ -270,7 +270,7 @@ details.fold[open] summary::after{content:"－";}
  <button class="btn cta" id="btn-new">監督を引き受ける</button>
  <button class="btn ghost cta" id="btn-cont" style="display:none;margin-top:10px">続きから</button>
  <button class="btn ghost small cta" id="btn-titles" style="margin-top:10px">称号コレクション</button>
- <div class="foot"><span class="nw">Football Champion Road シリーズ</span><br><a class="nw" href="https://kanasama0809.github.io/FCRJ/">FCRJ（Jリーグ版）</a><br><a class="nw" href="https://kanasama0809.github.io/FCRE/">FCRE（欧州版）</a><br><a class="nw" href="https://kanasama0809.github.io/FLR/">FLR（選手キャリア版）</a><br>KanasamaGames ・ ver 1.9</div>
+ <div class="foot"><span class="nw">Football Champion Road シリーズ</span><br><a class="nw" href="https://kanasama0809.github.io/FCRJ/">FCRJ（Jリーグ版）</a><br><a class="nw" href="https://kanasama0809.github.io/FCRE/">FCRE（欧州版）</a><br><a class="nw" href="https://kanasama0809.github.io/FLR/">FLR（選手キャリア版）</a><br>KanasamaGames ・ ver 2.0</div>
 </section>
 
 <section class="screen" id="s-setup">
@@ -896,23 +896,71 @@ function initSetup(){
  $('in-name').oninput=pv;t.onchange=pv;p.onchange=pv;pv();
 }
 function dispName(n,type){return (type==='高校'||type==='高等学校')?n:n+type.replace('高校','');}
+/* 隠し要素：実在の強豪校・千葉工業・アニメの学校 */
+var REALSCH={'青森山田':'青森山中','前橋育英':'前橋英育','流通経済大学付属柏':'流経学園柏','流通経済大柏':'流経学園柏','流経大柏':'流経学園柏','市立船橋':'市立舟橋','市船':'市立舟橋','船橋市立船橋':'市立舟橋',
+ '静岡学園':'静岡学院','東福岡':'西福岡','国見':'国見台','大津':'大津北','神村学園':'神林学園','帝京':'帝都','尚志':'尚士','昌平':'昌栄','帝京長岡':'帝都長岡','米子北':'米子北陵','東山':'西山',
+ '矢板中央':'矢板中部','鹿島学園':'鹿島学院','桐光学園':'桐陽学園','日大藤沢':'日成藤沢','日本大学藤沢':'日成藤沢','桐蔭学園':'桐英学園','國學院久我山':'國学館久我山','國學院大學久我山':'國学館久我山','国学院久我山':'國学館久我山',
+ '星稜':'星陵','富山第一':'富山第壱','京都橘':'京都桜','履正社':'履成社','興国':'興邦','興國':'興邦','滝川第二':'滝山第二','滝川二':'滝山第二','立正大淞南':'立成大淞南','高川学園':'高山学園','日章学園':'日昇学園',
+ '長崎総科大附':'長崎総合大附','長崎総合科学大学附属':'長崎総合大附','鹿児島城西':'鹿児島城南','鹿児島実業':'鹿児島実工','広島皆実':'広島皆美','岡山学芸館':'岡山学園館','清水東':'清水西','藤枝東':'藤枝西','山梨学院':'山梨学園',
+ '盛岡商業':'盛岡商工','盛岡商':'盛岡商工','聖和学園':'聖輪学園','野洲':'野洲南','四日市中央工業':'四日市中部工業','四日市中央工':'四日市中部工業','明秀日立':'明修日立','佐野日大':'佐野日成','佐野日本大学':'佐野日成',
+ '桐生第一':'桐生第壱','武南':'武西','堀越':'堀川','実践学園':'実戦学園','帝京大可児':'帝都大可児','中京大中京':'中経大中京','大阪桐蔭':'大阪桐英','金光大阪':'金明大阪','神戸弘陵':'神戸弘稜','初芝橋本':'初柴橋本',
+ '奈良育英':'奈良英育','仙台育英':'仙台英育','旭川実業':'旭川商実','札幌大谷':'札幌大森','大谷室蘭':'大野室蘭','筑陽学園':'筑陵学園','佐賀東':'佐賀東陵','ルーテル学院':'ルター学院','鵬翔':'鵬翼','那覇西':'那覇西陵',
+ '浜松開誠館':'浜松開成館','丸岡':'丸岡北','松本国際':'松本国学','都市大塩尻':'都大塩尻','韮崎':'韮崎西','新潟明訓':'新潟明徳','明徳義塾':'明徳義学','済美':'済実','大手前高松':'大手門高松','徳島市立':'徳島市立北','東邦':'東峰'};
+var ANIMEACE={'南葛':['大空 羽','OM'],'東邦学園':['日向 小太郎','CF'],'東方学園':['日向 小太郎','CF'],'ふらの':['松山 晃','CM'],'富良野北':['松山 晃','CM'],
+ '掛川':['田中 俊介','CF'],'掛川北':['田中 俊介','CF'],'聖蹟':['柄本 つくね','CM'],'聖跡':['柄本 つくね','CM'],'一難':['潔 世二','CF'],'一南':['潔 世二','CF']};
+function schStem(n,type){var f=(n+type).replace(/(高等学校|高校)$/,'');return f;}
 function startNew(){
  var n=$('in-name').value.trim()||'桜ヶ丘',type=$('in-type').value,pi=+$('in-pref').value;
+ var stem=schStem(n,type),stem2=n.replace(/(高等学校|高校)$/,'');
+ var plain=(type==='高校'||type==='高等学校');
+ var ace=ANIMEACE[stem]||(plain&&ANIMEACE[stem2]),chiba=(stem==='千葉工業'),real=ace?null:(REALSCH[stem]||(plain&&REALSCH[stem2]));
  S={v:1,nid:1,tid:1,teams:{},tnames:{},school:{name:n,type:type,full:n+type,disp:dispName(n,type),pi:pi},
   year:1,y0:2027,month:4,rep:4,trust:50,warn:0,chem:30,form:'4-4-2',fs:null,fbl:null,tac:'poss',xi:[],A:[],B:[],extra:6,
   recruits:[],offers:[],lost:[],hist:[],hall:[],titles:[],grads:[],natApps:0,anime:[],goalTier:0,cands:null,slotsLeft:0,shares:[]};
+ if(real){var fp=null;FAMOUS.split(';').forEach(function(seg){var a=seg.split('|');a[1].split(',').forEach(function(x){if(x.split(':')[0]===real)fp=prefIndex(a[0]);});});if(fp!==null)S.school.pi=pi=fp;}
+ if(chiba)S.school.pi=pi=11;
  initWorld();presetSet('4-4-2');
- var pos=['GK','GK','CB','CB','CB','SB','SB','DM','CM','CM','OM','WG','WG','CF','CF','SB'];
- var gr=shuffle([3,3,3,3,3,2,2,2,2,2,2,1,1,1,1,1]);
- pos.forEach(function(ps,i){var o=35+rnd(13)+gr[i]*1.6;S.A.push(mkPlayer({pos:ps,grade:gr[i],ovr:o,pot:o+5+rnd(13),src:'init',gen:1}));});
+ /* 自分と同じ名前の学校は消す */
+ var rt=real?findTeam(real):null,base=55;
+ for(var k in S.teams){if(k!=='ME'&&(S.teams[k].name===S.school.disp||S.teams[k].name===S.school.full)&&S.teams[k]!==rt){delete S.teams[k];}}
+ if(rt){
+  base=rt.base;var rl=rt.lg;delete S.teams[rt.id];
+  if(['PE','PW','K1','K2','K3'].indexOf(rl)<0&&rl.indexOf('PR')!==0)rl='K1';
+  S.teams.ME.lg=rl;
+  var need=(rl==='PE'||rl==='PW')?12:10,ids=idsOf(rl),gx=0;
+  while(ids.length>need&&gx++<5){var w=ids.filter(function(x){return x!=='ME';}).sort(function(a,b){return T(a).st-T(b).st;})[0];T(w).lg=rl==='K1'?'K2':'POOL';ids=idsOf(rl);}
+  if(rl==='K1'&&idsOf('K2').length>10){var w2=idsOf('K2').sort(function(a,b){return T(a).st-T(b).st;})[0];T(w2).lg='K3';}
+  if(idsOf('K3').length>10){var w3=idsOf('K3').filter(function(x){return x!=='ME';}).sort(function(a,b){return T(a).st-T(b).st;})[0];T(w3).lg='POOL';}
+  ['K1','K2','K3'].forEach(function(k2){var g3=0;while(idsOf(k2).length<10&&g3++<5){var c=idsOf('POOL').sort(function(a,b){return T(b).st-T(a).st;})[0];if(!c)break;T(c).lg=k2;}});
+  S.rep=86;S.trust=55;S.chem=60;
+  var P30=['GK','GK','GK','CB','CB','CB','CB','CB','CB','SB','SB','SB','SB','SB','DM','DM','DM','CM','CM','CM','CM','OM','OM','OM','WG','WG','WG','CF','CF','CF'];
+  P30.forEach(function(ps,i){var g=1+(i%3),o=base-(3-g)*3.5-3+gauss()*3.2;S.A.push(mkPlayer({pos:ps,grade:g,ovr:o,pot:o+6+rnd(12),src:'init',gen:1}));});
+  for(var b=0;b<14;b++){var g2=1+(b%3),o2=base-16+gauss()*4;S.B.push(mkPlayer({grade:g2,ovr:o2,pot:o2+6+rnd(14),src:'init',gen:1}));}
+  S.extra=Math.round(S.rep*1.6);S.realStart=real;
+ }else{
+  var pos=['GK','GK','CB','CB','CB','SB','SB','DM','CM','CM','OM','WG','WG','CF','CF','SB'];
+  var gr=shuffle([3,3,3,3,3,2,2,2,2,2,2,1,1,1,1,1]);
+  pos.forEach(function(ps,i){var o=35+rnd(13)+gr[i]*1.6;S.A.push(mkPlayer({pos:ps,grade:gr[i],ovr:o,pot:o+5+rnd(13),src:'init',gen:1}));});
+ }
+ var aceP=null;
+ if(chiba){aceP=mkPlayer({name:'かなさま',pos:'CF',grade:1,ovr:63,pot:90,gt:'norm',hpos:null,src:'init',gen:1,from:'千住中学'});}
+ else if(ace){aceP=mkPlayer({name:ace[0],pos:ace[1],grade:1,ovr:63,pot:89,gt:'norm',hpos:null,src:'init',gen:1});}
+ if(aceP){aceP.ace=1;AB.forEach(function(k){aceP.off[k]+=(['ATK','DRI','SPD'].indexOf(k)>=0?4:0);});S.A.push(aceP);}
+ if(real||chiba||ace)award('secret');
+ if(real)award('heavy');
  bestXI();
  newSeason();
  S.goalTier=tier();
+ var lg=lgName(S.teams.ME.lg);
  Q=[function(){
-  fx({k:'2027年 春',h:esc(S.school.full)+'<br>サッカー部',s:'無名のサッカー部の、<br>監督を頼まれた。'},go);
+  if(real)fx({k:'2027年 春',h:esc(S.school.full)+'<br>サッカー部',s:'名門の監督に就任した。<br>勝って当たり前。負ければ、クビ。'},go);
+  else fx({k:'2027年 春',h:esc(S.school.full)+'<br>サッカー部',s:'無名のサッカー部の、<br>監督を頼まれた。'},go);
  },function(){
-  infoScreen({k:'APRIL',h:'部員は'+S.A.length+'人',body:'<p>グラウンドに集まったのは、たった'+S.A.length+'人。<br>'+lgName('K3')+'からのスタートです。</p><p class="hint">選手をタップすると能力が見られます。</p><ul class="plist">'+sortPos(S.A).map(function(p){return pRow(p);}).join('')+'</ul>'});
- },stepGoal];
+  var body=real?'<p>部員は'+members()+'人。Aチームは'+S.A.length+'人。<br>'+lg+'からのスタートです。</p>':'<p>グラウンドに集まったのは、たった'+S.A.length+'人。<br>'+lg+'からのスタートです。</p>';
+  infoScreen({k:'APRIL',h:real?'名門の部員たち':'部員は'+S.A.length+'人',body:body+'<p class="hint">選手をタップすると能力が見られます。</p><ul class="plist">'+sortPos(S.A).map(function(p){return pRow(p,p.ace?{sub:'エース'}:null);}).join('')+'</ul>'});
+ }];
+ if(aceP)Q.push(function(){fx({k:'NEW FACE',h:esc(aceP.name)+'<br>入部！',s:'とんでもない1年生が<br>入ってきた。',conf:1},go);});
+ Q.push(stepGoal);
  go();
 }
 function stepGoal(){
@@ -1716,7 +1764,7 @@ var TITLES=[
  {id:'y20',n:'生ける伝説',d:'監督20年目を迎える',r:'SSR'},
  {id:'travel',n:'全国行脚',d:'5つの都道府県で全国大会に出場（別のプレイも合算）',r:'SSR'},
  {id:'shinwin',n:'新チームの船出',d:'新人戦の県大会で優勝',r:'R'},
- {id:'etwin',n:'延長の死闘',d:'延長戦で勝つ',r:'N'},
+ {id:'heavy',n:'名門の重圧',d:'実在の強豪校の名前で始める',r:'SR',hid:1},
  {id:'comeback',n:'大逆転',d:'2点差を追いついて勝つ',r:'SR'},
  {id:'cleanyear',n:'鉄壁',d:'リーグ戦の失点を10以下で終える',r:'SR'},
  {id:'goals50',n:'攻撃サッカー',d:'リーグ戦で50得点',r:'SR'},
@@ -1727,7 +1775,7 @@ var TITLES=[
  {id:'nat5',n:'全国常連',d:'全国大会に5回出場',r:'SSR'},
  {id:'fired',n:'志半ば',d:'解任される',r:'N',hid:1},
  {id:'relegate',n:'苦い経験',d:'リーグで降格する',r:'N',hid:1},
- {id:'kind',n:'寛大な監督',d:'金髪を許す',r:'N',hid:1},
+ {id:'secret',n:'隠された入口',d:'学校名の隠しコマンドを見つける',r:'R',hid:1},
  {id:'anime',n:'どこかで見た学校',d:'アニメ・漫画の学校と対戦する',r:'SR',hid:1},
  {id:'animewin',n:'物語を超えて',d:'アニメ・漫画の学校に勝つ',r:'SSR',hid:1}
 ];
@@ -1758,7 +1806,6 @@ function checkMatch(res){
  var win=res.win||(!res.pk&&res.gf>res.ga);
  if(win)award('win1');
  if(res.gf>=7)award('goal7');
- if(win&&res.et)award('etwin');
  if(win&&res.cbk)award('comeback');
  if(res.pk&&res.pk[0]>res.pk[1])award('pk');
  if(win&&res.opp.st-myStr()>=8)award('giant');
