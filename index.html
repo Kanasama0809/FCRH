@@ -259,7 +259,7 @@ details.fold[open] summary::after{content:"－";}
  <button class="btn cta" id="btn-new">監督を引き受ける</button>
  <button class="btn ghost cta" id="btn-cont" style="display:none;margin-top:10px">続きから</button>
  <button class="btn ghost small cta" id="btn-titles" style="margin-top:10px">称号コレクション</button>
- <div class="foot"><span class="nw">Football Champion Road シリーズ</span><br><a class="nw" href="https://kanasama0809.github.io/FCRJ/">FCRJ（Jリーグ版）</a><br><a class="nw" href="https://kanasama0809.github.io/FCRE/">FCRE（欧州版）</a><br><a class="nw" href="https://kanasama0809.github.io/FLR/">FLR（選手キャリア版）</a><br>KanasamaGames ・ ver 1.7</div>
+ <div class="foot"><span class="nw">Football Champion Road シリーズ</span><br><a class="nw" href="https://kanasama0809.github.io/FCRJ/">FCRJ（Jリーグ版）</a><br><a class="nw" href="https://kanasama0809.github.io/FCRE/">FCRE（欧州版）</a><br><a class="nw" href="https://kanasama0809.github.io/FLR/">FLR（選手キャリア版）</a><br>KanasamaGames ・ ver 1.8</div>
 </section>
 
 <section class="screen" id="s-setup">
@@ -423,11 +423,11 @@ function migrateForm(){
  else{presetSet(BANDS[S.form]?S.form:'4-4-2');bestXI();}
 }
 var TACS={
- poss:{n:'ポゼッション',d:'ボールを持って短いパスで組み立てる。連携が高いほど効く',f:1,a:1,pos:1},
- sct:{n:'ショートカウンター',d:'前で奪ってすぐ攻める。点は取りやすいが、体力を多く使う',f:1.09,a:1.03,tire:1.2},
- lct:{n:'ロングカウンター',d:'守りを固めて一気に。失点が少なく、格上に強い',f:.92,a:.86,cnt:1},
- side:{n:'サイドアタック',d:'サイドを広く使う。WGとSBが良いほど効く',f:1.03,a:1.01,side:1},
- lb:{n:'ロングボール',d:'前線へ長いボール。フィジカルとスピードの勝負',f:1.02,a:1.02,lb:1}};
+ poss:{n:'ポゼッション',k:'パス・連携',d:'ボールを持って短いパスで組み立てる。連携が高いほど効く',f:1,a:1,pos:1},
+ sct:{n:'ショートカウンター',k:'攻撃・体力',d:'前で奪ってすぐ攻める。点は取りやすいが、体力を多く使う',f:1.09,a:1.03,tire:1.2},
+ lct:{n:'ロングカウンター',k:'守備・格上',d:'守りを固めて一気に。失点が少なく、格上に強い',f:.92,a:.86,cnt:1},
+ side:{n:'サイドアタック',k:'WG・SB',d:'サイドを広く使う。WGとSBが良いほど効く',f:1.03,a:1.01,side:1},
+ lb:{n:'ロングボール',k:'フィジカル・スピード',d:'前線へ長いボール。フィジカルとスピードの勝負',f:1.02,a:1.02,lb:1}};
 var TACOLD={bal:'poss',pos:'poss',atk:'sct',def:'lct',cnt:'lct'};
 var FOC={atk:{n:'攻撃練習',d:'シュートと崩しを徹底。<br>FWと攻撃的MFが伸びやすい',ab:{ATK:.18,DRI:.08},m:{fw:1.4,mf:1.15,df:.8,gk:.8},inj:1,chem:1},
  def:{n:'守備練習',d:'守備の組織と1対1。<br>DFとGKが伸びやすい',ab:{DEF:.18,POS:.06},m:{fw:.8,mf:1.1,df:1.4,gk:1.4},inj:1,chem:1},
@@ -1495,7 +1495,7 @@ function teamScreen(tab){
      return '<div class="slot" data-i="'+i+'" style="left:'+pos[i].x+'%;top:'+pos[i].y+'%"><div class="disc'+(warn?' warn':'')+'">'+(p?Math.round(e):'')+'</div>'+'<div class="nm">'+(p?esc(p.name.split(' ')[0]):'（空き）')+'<em>'+x.slot+(p?' '+p.grade+'年':'')+'</em></div></div>';}).join('')+'</div>'
    +'<p class="hint">選手を<b>ドラッグ</b>すると位置を動かせます（場所でポジションが決まります）。タップで入れ替え。<br>赤い数字は本職ではないポジション。</p>'
    +'<label class="fld">基本の形から選ぶ<select id="t-form"><option value="">いまの布陣：'+esc(S.form)+'</option>'+Object.keys(BANDS).map(function(f){return '<option value="'+f+'">'+f+'</option>';}).join('')+'</select></label>'
-   +'<label class="fld">戦術<select id="t-tac">'+Object.keys(TACS).map(function(k){return '<option value="'+k+'"'+(k===S.tac?' selected':'')+'>'+TACS[k].n+'（'+TACS[k].d+'）</option>';}).join('')+'</select></label>'
+   +'<label class="fld">戦術<select id="t-tac">'+Object.keys(TACS).map(function(k){return '<option value="'+k+'"'+(k===S.tac?' selected':'')+'>'+TACS[k].n+'（'+TACS[k].k+'）</option>';}).join('')+'</select></label><p class="hint" style="margin-top:5px">'+esc(TACS[S.tac].d)+'</p>'
    +'<button class="btn small cta" id="t-best">ベストメンバーで組む</button>'
    +'<h3 style="margin-top:18px;font-size:15px">ベンチ</h3><ul class="plist" id="t-bench">'+benchList().map(function(p){return pRow(p);}).join('')+'</ul>';
  }else{
