@@ -270,7 +270,7 @@ details.fold[open] summary::after{content:"－";}
  <button class="btn cta" id="btn-new">監督を引き受ける</button>
  <button class="btn ghost cta" id="btn-cont" style="display:none;margin-top:10px">続きから</button>
  <button class="btn ghost small cta" id="btn-titles" style="margin-top:10px">称号コレクション</button>
- <div class="foot"><span class="nw">Football Champion Road シリーズ</span><br><a class="nw" href="https://kanasama0809.github.io/FCRJ/">FCRJ（Jリーグ版）</a><br><a class="nw" href="https://kanasama0809.github.io/FCRE/">FCRE（欧州版）</a><br><a class="nw" href="https://kanasama0809.github.io/FLR/">FLR（選手キャリア版）</a><br>KanasamaGames ・ ver 2.0</div>
+ <div class="foot"><span class="nw">Football Champion Road シリーズ</span><br><a class="nw" href="https://kanasama0809.github.io/FCRJ/">FCRJ（Jリーグ版）</a><br><a class="nw" href="https://kanasama0809.github.io/FCRE/">FCRE（欧州版）</a><br><a class="nw" href="https://kanasama0809.github.io/FLR/">FLR（選手キャリア版）</a><br>KanasamaGames ・ ver 2.1</div>
 </section>
 
 <section class="screen" id="s-setup">
@@ -931,7 +931,7 @@ function startNew(){
   while(ids.length>need&&gx++<5){var w=ids.filter(function(x){return x!=='ME';}).sort(function(a,b){return T(a).st-T(b).st;})[0];T(w).lg=rl==='K1'?'K2':'POOL';ids=idsOf(rl);}
   if(rl==='K1'&&idsOf('K2').length>10){var w2=idsOf('K2').sort(function(a,b){return T(a).st-T(b).st;})[0];T(w2).lg='K3';}
   if(idsOf('K3').length>10){var w3=idsOf('K3').filter(function(x){return x!=='ME';}).sort(function(a,b){return T(a).st-T(b).st;})[0];T(w3).lg='POOL';}
-  ['K1','K2','K3'].forEach(function(k2){var g3=0;while(idsOf(k2).length<10&&g3++<5){var c=idsOf('POOL').sort(function(a,b){return T(b).st-T(a).st;})[0];if(!c)break;T(c).lg=k2;}});
+
   S.rep=86;S.trust=55;S.chem=60;
   var P30=['GK','GK','GK','CB','CB','CB','CB','CB','CB','SB','SB','SB','SB','SB','DM','DM','DM','CM','CM','CM','CM','OM','OM','OM','WG','WG','WG','CF','CF','CF'];
   P30.forEach(function(ps,i){var g=1+(i%3),o=base-(3-g)*3.5-3+gauss()*3.2;S.A.push(mkPlayer({pos:ps,grade:g,ovr:o,pot:o+6+rnd(12),src:'init',gen:1}));});
@@ -942,6 +942,8 @@ function startNew(){
   var gr=shuffle([3,3,3,3,3,2,2,2,2,2,2,1,1,1,1,1]);
   pos.forEach(function(ps,i){var o=35+rnd(13)+gr[i]*1.6;S.A.push(mkPlayer({pos:ps,grade:gr[i],ovr:o,pot:o+5+rnd(13),src:'init',gen:1}));});
  }
+ ['K1','K2','K3'].forEach(function(k2){var g3=0;while(idsOf(k2).length<10&&g3++<5){var c=idsOf('POOL').sort(function(a,b){return T(b).st-T(a).st;})[0];if(!c)c=genTeam(S.school.pi,42+rnd(8),'POOL').id;T(c).lg=k2;}});
+ for(var r9=0;r9<9;r9++){var g4=0;while(idsOf('PR'+r9).length<10&&g4++<3)genTeam(pi,57,'PR'+r9);}
  var aceP=null;
  if(chiba){aceP=mkPlayer({name:'かなさま',pos:'CF',grade:1,ovr:63,pot:90,gt:'norm',hpos:null,src:'init',gen:1,from:'千住中学'});}
  else if(ace){aceP=mkPlayer({name:ace[0],pos:ace[1],grade:1,ovr:63,pot:89,gt:'norm',hpos:null,src:'init',gen:1});}
