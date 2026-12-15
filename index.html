@@ -142,6 +142,7 @@ select option{color:#000;}
 .rlist{list-style:none;padding:0;margin:8px 0 0;font-size:13.5px;}
 .rlist li{display:grid;grid-template-columns:1fr auto;gap:8px;padding:7px 0;border-top:1px dashed rgba(242,245,238,.16);}
 .rlist li small{display:block;color:var(--dim);font-size:11.5px;}
+.qr li,#qr-n{animation:rise .3s cubic-bezier(.2,.8,.3,1) both;}
 .rlist .s{font-family:"Oswald",sans-serif;font-weight:700;font-size:16px;}
 .w{color:var(--amber);}.l{color:#F7A08F;}
 /* 表 */
@@ -454,7 +455,8 @@ var SAVEKEY='fcrh_save_v1';
 
 var S=null;   /* ゲーム状態 */
 var Q=[];     /* その月の進行キュー */
-function go(){var f=Q.shift();if(f)f();else toHome();}
+function go(){var f=Q.shift();if(S&&S.qbuf&&S.qbuf.length&&!(f&&f.mq)){if(f)Q.unshift(f);return flushQuick(go);}if(f)f();else toHome();}
+function mq(f){f.mq=1;return f;}
 function T(id){return S.teams[id];}
 function prefName(){return PREFS[S.school.pi][1];}
 function tier(){return S.rep<20?0:S.rep<40?1:S.rep<60?2:S.rep<80?3:4;}
@@ -1010,14 +1012,14 @@ function nextMonth(){S.month=S.month===12?1:S.month+1;toHome();}
 
 /* リーグ1節 */
 function stepLeague(ri){
- return function(){
+ return mq(function(){
   var opp=leagueRound(ri);
   if(!opp)return go();
   var o=T(opp),res=simMatch(o,{label:lgName(S.ss.lg)+' 第'+(ri+1)+'節'});
   rec('ME',res.gf,res.ga);rec(opp,res.ga,res.gf);checkMatch(res);
   S.ss.mres.push({lab:'リーグ 第'+(ri+1)+'節',res:res});
-  showMatch(res,{fast:true});
- };
+  quickRes(res,'リーグ 第'+(ri+1)+'節');
+ });
 }
 /* トーナメント1ラウンド */
 function resLabel(kind,v){
@@ -1030,7 +1032,7 @@ function setRes(key,v){
  checkRes(key,v);
 }
 function stepTour(key){
- return function(){
+ return mq(function(){
   var tr=S.ss[key];
   if(!tr||tr.champ)return go();
   var lab=roundLabel(tr),rIdx=tr.r,last=tr.names.length-1;
@@ -1063,8 +1065,9 @@ function stepTour(key){
    }
   }else if(tr.nat){repGain(2);}
   S.ss.mres.push({lab:lab,res:res});
-  showMatch(res,{after:after});
- };
+  var big=tr.nat||after||(tr.kind==='shin'?rIdx===last:rIdx>=last-2);
+  if(big)showMatch(res,{after:after});else quickRes(res,lab);
+ });
 }
 function repGain(x){S.rep=clamp(S.rep+x,0,100);}
 
@@ -1089,7 +1092,7 @@ function stepLeagueEnd(){
  infoScreen({k:'LEAGUE',h:h,body:body,after:function(){if(ss.promo===1&&lg.charAt(0)==='K'&&lg!=='K1')fx({k:lgName(lg),h:'昇格決定！',s:'来季は'+lgName(lg==='K3'?'K2':'K1')+'へ。',conf:1},function(){});}});
 }
 function stepPO(kind){
- return function(){
+ return mq(function(){
   var reg=T('ME').reg,opp,lab,et=true;
   if(kind==='entry'){
    var ps=[];PREFS.forEach(function(p,i){if(p[2]===reg&&i!==S.school.pi)ps.push(i);});if(!ps.length)ps=[S.school.pi];
@@ -1111,7 +1114,7 @@ function stepPO(kind){
    else{award('pfinal');var t='プレミアリーグ ファイナル 優勝';S.titles.push({y:S.year,t:t});S.shares.push({kind:'title',t:t,y:S.year});repGain(10);S.trust=clamp(S.trust+10,0,100);S.mlog.push('プレミアリーグ ファイナル優勝！');after=function(){fx({k:'PREMIER LEAGUE FINAL',h:'U-18年代 日本一！',s:esc(S.school.full)+'がプレミアリーグを制した。',conf:1},go);};}
   }else S.mlog.push(lab+'で敗退');
   showMatch(res,{after:after});
- };
+ });
 }
 
 /* 11月：進路 */
@@ -1433,8 +1436,19 @@ function seasonMoves(){
 
 /* ============ 試合ダイジェスト ============ */
 function fmtMin(m){if(m===0||m>=121||m%1)return '';return m+"'";}
+function quickRes(res,lab){if(!S.qbuf)S.qbuf=[];S.qbuf.push({lab:lab,res:res});go();}
+function flushQuick(cb){
+ var b=S.qbuf||[];S.qbuf=[];
+ var h='<div class="sec"><div class="kicker">RESULTS</div><h2>試合結果</h2><ul class="rlist qr">'+b.map(function(x,i){var r=x.res,w=r.win||(!r.pk&&r.gf>r.ga),d=!r.pk&&r.gf===r.ga;
+  var sc=r.ev.filter(function(e){return e.c==='g'&&e.m<121;}).map(function(e){return e.t.replace('ゴール！ ','').split('（')[0].split(' ')[0];});
+  return '<li style="animation-delay:'+(i*.28)+'s"><div>'+esc(r.opp.name)+'<small>'+esc(x.lab)+(sc.length?' ・ 得点 '+esc(sc.join('、')):'')+'</small></div><div class="s '+(w?'w':d?'':'l')+'">'+(w?'○ ':d?'△ ':'● ')+r.gf+'-'+r.ga+(r.pk?' <small>PK'+r.pk[0]+'-'+r.pk[1]+'</small>':'')+'</div></li>';}).join('')+'</ul>'
+  +'<button class="btn cta" id="qr-n" style="animation-delay:'+(b.length*.28)+'s">次へ</button></div>';
+ $('s-match').innerHTML=h;show('s-match');topNow();
+ $('qr-n').onclick=cb;
+}
 function showMatch(res,opts){
  opts=opts||{};
+ if(S.qbuf&&S.qbuf.length){flushQuick(function(){showMatch(res,opts);});return;}
  var meS=Math.round(myStr()),opS=Math.round(res.opp.st);
  var h='<div class="board"><div class="lab">'+esc(res.label)+'</div><div class="tm"><div>'+esc(S.school.disp)+'</div><div class="sc" id="m-sc">0 - 0</div><div>'+esc(res.opp.name)+'</div></div>'
   +'<div class="clk" id="m-clk">キックオフ前</div><div class="opst">戦力 '+meS+' ／ '+opS+'</div><div class="pk" id="m-pk"></div></div>'
