@@ -259,7 +259,7 @@ details.fold[open] summary::after{content:"－";}
  <button class="btn cta" id="btn-new">監督を引き受ける</button>
  <button class="btn ghost cta" id="btn-cont" style="display:none;margin-top:10px">続きから</button>
  <button class="btn ghost small cta" id="btn-titles" style="margin-top:10px">称号コレクション</button>
- <div class="foot"><span class="nw">Football Champion Road シリーズ</span><br><a class="nw" href="https://kanasama0809.github.io/FCRJ/">FCRJ（Jリーグ版）</a><br><a class="nw" href="https://kanasama0809.github.io/FCRE/">FCRE（欧州版）</a><br><a class="nw" href="https://kanasama0809.github.io/FLR/">FLR（選手キャリア版）</a><br>KanasamaGames ・ ver 1.5</div>
+ <div class="foot"><span class="nw">Football Champion Road シリーズ</span><br><a class="nw" href="https://kanasama0809.github.io/FCRJ/">FCRJ（Jリーグ版）</a><br><a class="nw" href="https://kanasama0809.github.io/FCRE/">FCRE（欧州版）</a><br><a class="nw" href="https://kanasama0809.github.io/FLR/">FLR（選手キャリア版）</a><br>KanasamaGames ・ ver 1.6</div>
 </section>
 
 <section class="screen" id="s-setup">
@@ -1484,6 +1484,7 @@ function showMatch(res,opts){
 
 /* ============ メンバー画面 ============ */
 function teamScreen(tab){
+ var keepY=$('s-team').classList.contains('on')&&S._ttab===tab?window.scrollY:0;S._ttab=tab;
  if(!TACS[S.tac])S.tac=TACOLD[S.tac]||'poss';
  ensureXI();
  var h='<div class="sec"><div class="kicker">TEAM</div><h2>メンバー</h2><div class="chips"><button class="chip'+(tab==='xi'?' on':'')+'" data-t="xi">布陣・スタメン</button><button class="chip'+(tab==='a'?' on':'')+'" data-t="a">選手一覧 '+S.A.length+'人</button></div>';
@@ -1502,7 +1503,7 @@ function teamScreen(tab){
   if(S.B.length)h+='<p class="sub" style="margin-top:12px">Bチームの'+S.B.length+'人は、B監督におまかせ。いい選手がいれば推薦が来ます。</p>';
  }
  h+='<button class="btn ghost cta" id="t-back">戻る</button></div>';
- $('s-team').innerHTML=h;show('s-team');topNow();
+ $('s-team').innerHTML=h;show('s-team');topNow();if(keepY)window.scrollTo(0,keepY);
  var ch=document.querySelectorAll('#s-team .chip');for(var i=0;i<ch.length;i++)ch[i].onclick=function(){teamScreen(this.getAttribute('data-t'));};
  $('t-back').onclick=toHome;
  if(tab==='xi'){
