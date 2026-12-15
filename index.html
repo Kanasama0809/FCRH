@@ -186,6 +186,28 @@ details.fold[open] summary::after{content:"－";}
 .foot{margin-top:30px;padding-top:12px;border-top:1px dashed var(--line);font-size:12px;color:var(--dim);text-align:center;line-height:2;}
 .foot a{color:var(--chalk);}
 .hint{font-size:11.5px;color:rgba(242,245,238,.55);margin-top:8px;line-height:1.6;}
+.pitchbox{position:relative;aspect-ratio:3/4;margin-top:12px;border:1.5px solid rgba(242,245,238,.5);border-radius:4px;background:linear-gradient(0deg,rgba(0,0,0,.18),rgba(0,0,0,.05));overflow:hidden;}
+.pitchbox::before{content:"";position:absolute;left:0;right:0;top:50%;height:1.5px;background:rgba(242,245,238,.4);}
+.pitchbox::after{content:"";position:absolute;left:50%;top:50%;width:70px;height:70px;margin:-35px 0 0 -35px;border:1.5px solid rgba(242,245,238,.4);border-radius:50%;}
+.pitchbox .box1,.pitchbox .box2{position:absolute;left:25%;right:25%;height:14%;border:1.5px solid rgba(242,245,238,.4);}
+.pitchbox .box1{bottom:-1.5px;border-bottom:0;}.pitchbox .box2{top:-1.5px;border-top:0;}
+.slot{position:absolute;transform:translate(-50%,-50%);text-align:center;width:64px;z-index:1;cursor:pointer;}
+.slot .disc{width:34px;height:34px;margin:0 auto 2px;border-radius:50%;background:var(--chalk);color:var(--ink);font-family:"Oswald",sans-serif;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.35);}
+.slot .disc.warn{background:var(--clay);color:var(--chalk);}
+.slot .nm{font-size:11px;font-weight:700;line-height:1.2;text-shadow:0 1px 3px rgba(0,0,0,.7);white-space:nowrap;}
+.slot .nm em{font-style:normal;display:block;font-size:9.5px;color:var(--amber);font-family:"Oswald",sans-serif;letter-spacing:.03em;}
+.str b.fn{font-size:18px;line-height:1.35;}
+.abs{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px;}
+.ab{display:grid;grid-template-columns:78px 1fr 30px;gap:8px;align-items:center;margin-bottom:6px;}
+.ab s{text-decoration:none;font-size:12px;color:var(--dim);}
+.ab .bar{height:8px;background:rgba(242,245,238,.12);border-radius:2px;overflow:hidden;}
+.ab .bar i{display:block;height:100%;background:var(--chalk);}
+.ab .bar i.hi{background:var(--amber);}
+.ab u{text-decoration:none;font-family:"Oswald",sans-serif;font-weight:700;font-size:14px;text-align:right;}
+.chip:disabled{cursor:default;}
+/* 改行の調整 */
+h1,h2,h3,.big,.opt b,.fx .h,.hero .lead,.evbox h2,.kv b,.res,.scard .cm{word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance;}
+p,.opt span,.sub,.hint,.evbox p,.body,.fx .s,.rules li,.log div,.rlist li{text-wrap:pretty;line-break:strict;}
 @keyframes rise{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
 @keyframes slin{from{opacity:0;transform:translateX(-10px);}to{opacity:1;transform:none;}}
 @keyframes blink{50%{opacity:.3;}}
@@ -345,27 +367,61 @@ var POSJ={GK:'ゴールキーパー',CB:'センターバック',SB:'サイドバ
 var PORD={GK:0,CB:1,SB:2,DM:3,CM:4,OM:5,WG:6,CF:7};
 var ADJ={GK:[],CB:['SB','DM'],SB:['CB','WG','CM'],DM:['CM','CB'],CM:['DM','OM','SB'],OM:['CM','WG','CF'],WG:['SB','OM','CF'],CF:['WG','OM']};
 var PW={GK:.08,CB:.17,SB:.14,DM:.1,CM:.14,OM:.09,WG:.13,CF:.15};
-var FORMS={'4-4-2':['GK','SB','CB','CB','SB','WG','CM','CM','WG','CF','CF'],
- '4-3-3':['GK','SB','CB','CB','SB','DM','CM','CM','WG','CF','WG'],
- '4-2-3-1':['GK','SB','CB','CB','SB','DM','DM','WG','OM','WG','CF'],
- '4-1-4-1':['GK','SB','CB','CB','SB','DM','WG','CM','CM','WG','CF'],
- '3-5-2':['GK','CB','CB','CB','SB','DM','CM','CM','SB','CF','CF'],
- '3-4-3':['GK','CB','CB','CB','SB','CM','CM','SB','WG','CF','WG'],
- '5-3-2':['GK','SB','CB','CB','CB','SB','CM','DM','CM','CF','CF']};
+var BANDS={
+ '4-4-2':[['SB','CB','CB','SB'],['WG','CM','CM','WG'],['CF','CF']],
+ '4-3-3':[['SB','CB','CB','SB'],['CM','DM','CM'],['WG','CF','WG']],
+ '4-2-3-1':[['SB','CB','CB','SB'],['DM','DM'],['WG','OM','WG'],['CF']],
+ '4-4-1-1':[['SB','CB','CB','SB'],['WG','CM','CM','WG'],['OM'],['CF']],
+ '4-3-1-2':[['SB','CB','CB','SB'],['CM','DM','CM'],['OM'],['CF','CF']],
+ '4-1-4-1':[['SB','CB','CB','SB'],['DM'],['WG','CM','CM','WG'],['CF']],
+ '4-5-1':[['SB','CB','CB','SB'],['WG','CM','CM','CM','WG'],['CF']],
+ '4-2-2-2':[['SB','CB','CB','SB'],['DM','DM'],['WG','WG'],['CF','CF']],
+ '3-4-3':[['CB','CB','CB'],['SB','CM','CM','SB'],['WG','CF','WG']],
+ '3-5-2':[['CB','CB','CB'],['SB','CM','CM','CM','SB'],['CF','CF']],
+ '3-4-2-1':[['CB','CB','CB'],['SB','CM','CM','SB'],['OM','OM'],['CF']],
+ '5-3-2':[['SB','CB','CB','CB','SB'],['CM','CM','CM'],['CF','CF']],
+ '5-4-1':[['SB','CB','CB','CB','SB'],['WG','CM','CM','WG'],['CF']]};
+var XS={1:[50],2:[34,66],3:[20,50,80],4:[12,37,63,88],5:[9,29,50,71,91]};
+var YS={3:[78,50,20],4:[80,60,39,17]};
+function isWide(r){return r==='SB'||r==='WG';}
+function presetSet(k){var b=BANDS[k];S.fs=['GK'];S.fbl=[];b.forEach(function(x){S.fbl.push(x.length);x.forEach(function(r){S.fs.push(r);});});S.form=k;}
+function bandsOf(){var out=[],k=1;S.fbl.forEach(function(n){var b=[];for(var j=0;j<n;j++){b.push({r:S.fs[k],id:S.xi[k]});k++;}out.push(b);});return out;}
+function sortBand(b){var w=b.filter(function(s){return isWide(s.r);}),c=b.filter(function(s){return !isWide(s.r);});return w.length===2?[w[0]].concat(c,[w[1]]):c.concat(w);}
+function setBands(bands){
+ var fs=['GK'],xi=[S.xi[0]];S.fbl=[];
+ bands.forEach(function(b){if(!b.length)return;b=sortBand(b);S.fbl.push(b.length);b.forEach(function(x){fs.push(x.r);xi.push(x.id||null);});});
+ S.fs=fs;S.xi=xi;S.form=fName();
+}
+function fName(){
+ var n=S.fbl.join('-');
+ for(var k in BANDS){var b=BANDS[k],fs=['GK'];b.forEach(function(x){fs=fs.concat(x);});if(fs.join()===S.fs.join())return k;}
+ return n+'（カスタム）';
+}
+function slotXY(){
+ var out=[{x:50,y:92}],ys=YS[S.fbl.length]||YS[3];
+ S.fbl.forEach(function(n,bi){XS[n].forEach(function(x){out.push({x:x,y:ys[bi]});});});
+ return out;
+}
+function bandRoles(bi){var n=S.fbl.length;if(bi===0)return ['CB','SB'];if(bi===n-1)return ['CF','WG','OM'];var r=['DM','CM','OM','WG'];if(S.fbl[0]===3)r.push('SB');return r;}
 var TACS={bal:{n:'バランス',d:'攻守のバランスをとる',f:1,a:1},
  atk:{n:'攻撃的',d:'点を取りにいくが、失点も増える',f:1.13,a:1.12},
  def:{n:'守備的',d:'しっかり守る。点は入りにくい',f:.85,a:.8},
  cnt:{n:'カウンター',d:'格上相手に強い',f:.94,a:.92,cnt:1},
  pos:{n:'ポゼッション',d:'ボールを持つ。連携が高いほど効く',f:1,a:1,pos:1}};
-var FOC={atk:{n:'攻撃練習',d:'シュートと崩しを徹底。FWと攻撃的なMFが伸びやすい',m:{fw:1.4,mf:1.15,df:.8,gk:.8},inj:1,chem:1},
- def:{n:'守備練習',d:'守備の組織と1対1。DFとGKが伸びやすい',m:{fw:.8,mf:1.1,df:1.4,gk:1.4},inj:1,chem:1},
- phy:{n:'フィジカル強化',d:'走り込みと筋トレ。全員がよく伸びるが、ケガが増える',m:{fw:1.25,mf:1.25,df:1.25,gk:1.1},inj:1.8,chem:1},
- tac:{n:'戦術・連携',d:'紅白戦とミーティング。個人の伸びは控えめで、チームの連携が上がる',m:{fw:.85,mf:.9,df:.85,gk:.85},inj:.8,chem:8},
- rest:{n:'休養・調整',d:'疲れを抜く。ケガが早く治る。伸びは小さい',m:{fw:.5,mf:.5,df:.5,gk:.5},inj:.4,chem:2,heal:1},
- camp:{n:'夏合宿',d:'8月だけ。全員が大きく伸びるが、ケガも増える',m:{fw:1.6,mf:1.6,df:1.6,gk:1.5},inj:1.5,chem:5}};
+var FOC={atk:{n:'攻撃練習',d:'シュートと崩しを徹底。<br>FWと攻撃的MFが伸びやすい',ab:{ATK:.18,PAS:.08},m:{fw:1.4,mf:1.15,df:.8,gk:.8},inj:1,chem:1},
+ def:{n:'守備練習',d:'守備の組織と1対1。<br>DFとGKが伸びやすい',ab:{DEF:.18},m:{fw:.8,mf:1.1,df:1.4,gk:1.4},inj:1,chem:1},
+ phy:{n:'フィジカル強化',d:'走り込みと筋トレ。<br>全員よく伸びるが、ケガが増える',ab:{PHY:.14,SPD:.06,STA:.14},m:{fw:1.25,mf:1.25,df:1.25,gk:1.1},inj:1.8,chem:1},
+ tac:{n:'戦術・連携',d:'紅白戦とミーティング。<br>連携が上がる。個人の伸びは控えめ',ab:{PAS:.12},m:{fw:.85,mf:.9,df:.85,gk:.85},inj:.8,chem:8},
+ rest:{n:'休養・調整',d:'疲れを抜く。<br>ケガが早く治る。伸びは小さい',m:{fw:.5,mf:.5,df:.5,gk:.5},inj:.4,chem:2,heal:1},
+ camp:{n:'夏合宿',d:'8月だけ。<br>全員が大きく伸びるが、ケガも増える',ab:{STA:.1,PHY:.06},m:{fw:1.6,mf:1.6,df:1.6,gk:1.5},inj:1.5,chem:5}};
+var AB=['ATK','DEF','PAS','SPD','PHY','STA'];
+var ABJ={ATK:'攻撃',DEF:'守備',PAS:'パス',SPD:'スピード',PHY:'フィジカル',STA:'スタミナ'};
+var ABGK={ATK:'攻撃',DEF:'セービング',PAS:'キック',SPD:'反応',PHY:'フィジカル',STA:'スタミナ'};
+var ABP={GK:[-25,6,-4,2,3,-2],CB:[-12,7,-3,-2,6,0],SB:[-3,3,0,4,-2,4],DM:[-6,5,3,-3,2,3],CM:[-1,0,5,-1,-1,3],OM:[4,-8,6,1,-4,0],WG:[4,-8,1,7,-4,1],CF:[8,-12,-2,2,4,-1]};
 var TIERN=['無名','新鋭','中堅','強豪','名門'];
 var GOALV=[2,3,4,6,9];
-var GOALT=['県予選でベスト16（インハイか選手権）','県予選でベスト8（インハイか選手権）','県予選でベスト4（インハイか選手権）','全国大会に出場（インハイか選手権）','全国大会でベスト8（インハイか選手権）'];
+var GOALM=['県予選ベスト16','県予選ベスト8','県予選ベスト4','全国大会に出場','全国大会ベスト8'];
+function goalTxt(t,sep){return GOALM[t]+(sep||'（')+'インハイか選手権'+(sep?'':'）')+(t<=2?' または昇格':'');}
 var PREF_RN=['1回戦','2回戦','準々決勝','準決勝','決勝'];
 var NAT_RN=['1回戦','2回戦','3回戦','準々決勝','準決勝','決勝'];
 var PREF_RES=['','1回戦敗退','ベスト16','ベスト8','ベスト4','準優勝','優勝'];
@@ -476,8 +532,11 @@ function mkPlayer(o){
   var cs=POS.filter(function(x){return x!=='GK'&&x!==pos&&ADJ[pos].indexOf(x)<0;});
   p.hpos=pick(cs);
  }
+ p.off=mkOff(pos);
  return p;
 }
+function mkOff(pos){var o={};AB.forEach(function(k,i){o[k]=ABP[pos][i]+gauss()*3;});return o;}
+function abv(p,k){if(!p.off)p.off=mkOff(p.pos);return clamp(Math.round(p.ovr+p.off[k]),1,99);}
 function height(pos){return pos==='GK'?178+rnd(12):pos==='CB'?175+rnd(13):162+rnd(18);}
 function ov(p){return Math.round(p.ovr);}
 function aptm(p,slot){
@@ -493,7 +552,7 @@ function posTag(pos){return '<span class="pos '+PGRP[pos]+'">'+pos+'</span>';}
 /* ============ スタメン ============ */
 function avail(p){return p&&p.inj<=0&&inA(p.id);}
 function bestXI(){
- var slots=FORMS[S.form],xi=new Array(11),used={};
+ var slots=S.fs,xi=new Array(11),used={};
  var order=slots.map(function(s,i){return i;}).sort(function(a,b){return (slots[a]==='GK'?-1:0)-(slots[b]==='GK'?-1:0);});
  order.forEach(function(i){
   var best=null,bv=-1;
@@ -503,7 +562,7 @@ function bestXI(){
  S.xi=xi;
 }
 function ensureXI(){
- var slots=FORMS[S.form],used={},fixed=[],i;
+ var slots=S.fs,used={},fixed=[],i;
  if(!S.xi||S.xi.length!==11)S.xi=new Array(11);
  for(i=0;i<11;i++){var p=getP(S.xi[i]);if(avail(p)&&!used[p.id])used[p.id]=1;else{if(S.xi[i]&&p)fixed.push(p.name);S.xi[i]=null;}}
  for(i=0;i<11;i++){
@@ -514,7 +573,7 @@ function ensureXI(){
  }
  return fixed;
 }
-function xiList(){var slots=FORMS[S.form];return S.xi.map(function(id,i){return {slot:slots[i],p:getP(id)};});}
+function xiList(){var slots=S.fs;return S.xi.map(function(id,i){return {slot:slots[i],p:getP(id)};});}
 function strengthOf(on){
  var s=0;on.forEach(function(x){s+=x.p?eff(x.p,x.slot):18;});
  return s/11+(S.chem-50)*.06;
@@ -797,9 +856,9 @@ function dispName(n,type){return (type==='高校'||type==='高等学校')?n:n+ty
 function startNew(){
  var n=$('in-name').value.trim()||'千住',type=$('in-type').value,pi=+$('in-pref').value;
  S={v:1,nid:1,tid:1,teams:{},tnames:{},school:{name:n,type:type,full:n+type,disp:dispName(n,type),pi:pi},
-  year:1,y0:2027,month:4,rep:4,trust:50,warn:0,chem:30,form:'4-4-2',tac:'bal',xi:[],A:[],B:[],extra:6,
+  year:1,y0:2027,month:4,rep:4,trust:50,warn:0,chem:30,form:'4-4-2',fs:null,fbl:null,tac:'bal',xi:[],A:[],B:[],extra:6,
   recruits:[],offers:[],lost:[],hist:[],hall:[],titles:[],grads:[],natApps:0,anime:[],goalTier:0,cands:null,slotsLeft:0,shares:[]};
- initWorld();
+ initWorld();presetSet('4-4-2');
  var pos=['GK','GK','CB','CB','CB','SB','SB','DM','CM','CM','OM','WG','WG','CF','CF','SB'];
  var gr=shuffle([3,3,3,3,3,2,2,2,2,2,2,1,1,1,1,1]);
  pos.forEach(function(ps,i){var o=35+rnd(13)+gr[i]*1.6;S.A.push(mkPlayer({pos:ps,grade:gr[i],ovr:o,pot:o+5+rnd(13),src:'init',gen:1}));});
@@ -809,14 +868,14 @@ function startNew(){
  Q=[function(){
   fx({k:'2027年 春',h:esc(S.school.full)+'サッカー部',s:'無名のサッカー部の監督を<br>頼まれた。'},go);
  },function(){
-  infoScreen({k:'APRIL',h:'部員は'+S.A.length+'人',body:'<p>グラウンドに集まったのは、たった'+S.A.length+'人。'+lgName('K3')+'からのスタートです。</p><ul class="plist">'+sortPos(S.A).map(function(p){return pRow(p);}).join('')+'</ul>'});
+  infoScreen({k:'APRIL',h:'部員は'+S.A.length+'人',body:'<p>グラウンドに集まったのは、たった'+S.A.length+'人。<br>'+lgName('K3')+'からのスタートです。</p><ul class="plist">'+sortPos(S.A).map(function(p){return pRow(p);}).join('')+'</ul>'});
  },stepGoal];
  go();
 }
 function stepGoal(){
  S.goalTier=tier();
- var g=GOALT[S.goalTier]+(S.goalTier<=2?'<br>またはリーグで昇格':'');
- infoScreen({k:'校長室',h:'今年の目標',body:'<div class="hcard"><div class="big"><em>'+g+'</em></div></div><p style="margin-top:12px">「'+pick(['期待していますよ、監督。','結果を見せてください。','生徒たちのこと、よろしくお願いします。','うちの学校の名前を広めてほしい。'])+'」</p><p class="sub">部の評判：'+TIERN[tier()]+'。評判が上がるほど目標も高くなります。3月の面談で目標に届いていないと、解任されることがあります。</p>',btn:'練習を始める'});
+ var t=S.goalTier;
+ infoScreen({k:'校長室',h:'今年の目標',body:'<div class="hcard"><div class="big"><em>'+GOALM[t]+'</em></div><div style="font-size:14px;margin-top:4px">インハイか選手権のどちらかで'+(t<=2?'<br>または、リーグで昇格':'')+'</div></div><p style="margin-top:12px">「'+pick(['期待していますよ、監督。','結果を見せてください。','生徒たちのこと、よろしくお願いします。','うちの学校の名前を広めてほしい。'])+'」</p><p class="sub">部の評判：'+TIERN[tier()]+'<br>評判が上がるほど、目標も高くなります。<br>3月の校長面談で目標に届いていないと、<br>解任されることもあります。</p>',btn:'練習を始める'});
 }
 
 /* ============ 毎月のホーム ============ */
@@ -847,7 +906,7 @@ function toHome(){
  var trustT=S.trust>=70?'厚い':S.trust>=45?'ふつう':S.trust>=25?'不安':'かなり不安';
  var h='<div class="hhead"><div><div class="yr">'+yearLabel()+'</div><div class="mo">'+m+'<small>月</small></div></div><div class="sch">'+esc(S.school.full)+'<small>'+prefName()+' ・ 部員'+members()+'人</small></div></div>'
  +'<div class="hcard"><div class="kv"><s>部の評判</s><b><span class="rep">'+TIERN[tier()]+'</span></b>'
- +'<s>今年の目標</s><b>'+GOALT[S.goalTier]+(S.goalTier<=2?' または昇格':'')+'</b>'
+ +'<s>今年の目標</s><b>'+GOALM[S.goalTier]+'<small style="display:block;font-weight:700;font-size:11.5px;color:var(--dim)">インハイか選手権で'+(S.goalTier<=2?'／またはリーグ昇格':'')+'</small></b>'
  +'<s>所属</s><b>'+lgName(ss.lg)+' '+(sumGames()?rank+'位':'')+'</b>'
  +'<s>チーム連携</s><b>'+Math.round(S.chem)+'</b>'
  +'<s>校長の信頼</s><b>'+trustT+(S.warn?'（厳重注意中）':'')+'</b></div></div>'
@@ -873,6 +932,7 @@ function grow(f){
   var gap=p.pot-p.ovr;if(gap<=0){p.ovr+=Math.max(0,gauss()*.1);return;}
   var g=gap*.058*f.m[PGRP[p.pos]]*tm[p.gt][p.grade-1]*(inA(p.id)?1:.8)*(p.inj>0?.2:1)+gauss()*.25;
   g=Math.max(-.2,g);p.ovr=Math.min(p.pot+.5,p.ovr+g);p.gy+=g;
+  if(f.ab){if(!p.off)p.off=mkOff(p.pos);var add=0;for(var k in f.ab){var d=f.ab[k]*(.6+Math.random()*.8);if(p.off[k]+d>18)d=0;p.off[k]+=d;add+=d;}AB.forEach(function(k2){p.off[k2]-=add/6;});}
  });
 }
 function runMonth(fk){
@@ -1064,7 +1124,7 @@ var EVENTS=[
  {f:'atk',c:function(){return rA(function(p){return p.pos!=='GK'&&p.pos!=='CB';});},t:'無回転FK',d:function(p){return p.name+'が「無回転FKを習得したい」と言い出した。';},
   o:[{t:'とことんやらせる',d:'足への負担が心配',r:function(p){bump(p,2.2);if(Math.random()<.3){p.inj=1;return p.name+'のキックが鋭くなった。ただ、足を少し痛めてしまった（1ヶ月）。';}return p.name+'のキックが別物になった！';}},{t:'ほどほどに',r:function(p){bump(p,.8);return '少しずつ形になってきた。';}}]},
  {f:'*',w:.6,c:function(){return rA(function(p){return !!p.hpos;});},t:'隠れた適性？',d:function(p){return p.name+'（'+p.pos+'）の動きを見ていて、ふと思った。「こいつ、'+POSJ[p.hpos]+'のほうが向いてるんじゃないか？」';},
-  o:[{t:POSJ_T('試してみる'),d:'ポジションを変えてみる',r:function(p){var o=p.pos;p.pos=p.hpos;p.hpos=null;bump(p,3);return '大当たり！ '+p.name+'は'+o+'から'+p.pos+'にコンバート。見違えるように動けている。';}},{t:'今のままでいく',r:function(p){return '今のポジションで育てることにした。';}}]},
+  o:[{t:POSJ_T('試してみる'),d:'ポジションを変えてみる',r:function(p){var o=p.pos;p.pos=p.hpos;p.hpos=null;bump(p,3);var no=mkOff(p.pos);if(p.off)AB.forEach(function(k){p.off[k]=(p.off[k]+no[k]*3)/4;});else p.off=no;return '大当たり！ '+p.name+'は'+o+'から'+p.pos+'にコンバート。見違えるように動けている。';}},{t:'今のままでいく',r:function(p){return '今のポジションで育てることにした。';}}]},
  {f:'def',c:function(){return true;},t:'ゾーンかマンツーマンか',d:function(){return 'DF陣で守り方の意見が割れた。キャプテンが判断を求めてくる。';},
   o:[{t:'ゾーンで守る',r:function(){chem(4);return '全員で守備の約束を確認した。（連携アップ）';}},{t:'マンツーマンで守る',r:function(){S.A.filter(function(p){return PGRP[p.pos]==='df';}).forEach(function(p){bump(p,.6);});return '1対1の強さを鍛えることになった。DFが少し伸びた。';}}]},
  {f:'def',c:function(){return rA(function(p){return p.pos==='GK';});},t:'GKのPK特訓',d:function(p){return 'GKの'+p.name+'が、毎日PKを止める練習をしたいと言ってきた。';},
@@ -1247,7 +1307,7 @@ function stepPrincipal(){
  else{fired=true;verdict='「残念ですが、今年度で監督を退いていただきます。」';h='解任';}
  var yr={y:S.year,lg:lgName(ss.lg),rank:ss.rank,promo:ss.promo,ih:ss.res.ih,sk:ss.res.sk,ihT:ss.res.ihT,skT:ss.res.skT,shinT:ss.res.shinT,tier:tier(),ok:ok};
  S.hist.push(yr);
- var body='<div class="hcard"><div class="sub">今年の目標</div><div style="font-weight:900">'+GOALT[gt]+(gt<=2?' または昇格':'')+'</div><div class="sub" style="margin-top:8px">今年の成績</div>'+best.map(function(x){return '<div>'+esc(x)+'</div>';}).join('')+'</div>'
+ var body='<div class="hcard"><div class="sub">今年の目標</div><div style="font-weight:900">'+GOALM[gt]+'</div><div class="sub">インハイか選手権で'+(gt<=2?'／またはリーグ昇格':'')+'</div><div class="sub" style="margin-top:8px">今年の成績</div>'+best.map(function(x){return '<div>'+esc(x)+'</div>';}).join('')+'</div>'
   +'<p style="margin-top:12px">'+verdict+'</p><div class="big" style="margin-top:8px">'+(fired?'<span class="l">解任</span>':'<em>'+h+'</em>')+'</div>';
  if(fired){
   S.over=1;save();
@@ -1369,53 +1429,80 @@ function showMatch(res,opts){
 /* ============ メンバー画面 ============ */
 function teamScreen(tab){
  ensureXI();
- var h='<div class="sec"><div class="kicker">TEAM</div><h2>メンバー</h2><div class="chips"><button class="chip'+(tab==='xi'?' on':'')+'" data-t="xi">スタメン</button><button class="chip'+(tab==='a'?' on':'')+'" data-t="a">Aチーム '+S.A.length+'</button><button class="chip'+(tab==='b'?' on':'')+'" data-t="b">Bチーム '+S.B.length+'</button></div>';
+ var h='<div class="sec"><div class="kicker">TEAM</div><h2>メンバー</h2><div class="chips"><button class="chip'+(tab==='xi'?' on':'')+'" data-t="xi">布陣・スタメン</button><button class="chip'+(tab==='a'?' on':'')+'" data-t="a">選手一覧 '+S.A.length+'人</button></div>';
  if(tab==='xi'){
-  var xs=xiList(),st=strengthOf(xs);
-  h+='<label class="fld">フォーメーション<select id="t-form">'+Object.keys(FORMS).map(function(f){return '<option'+(f===S.form?' selected':'')+'>'+f+'</option>';}).join('')+'</select></label>'
+  var xs=xiList(),st=strengthOf(xs),pos=slotXY();
+  h+='<div class="str"><div><b>'+Math.round(st)+'</b><s>チーム戦力</s></div><div><b>'+Math.round(S.chem)+'</b><s>連携</s></div><div><b class="fn">'+esc(S.fbl.join('-'))+'</b><s>布陣</s></div></div>'
+   +'<div class="pitchbox" id="t-pitch"><div class="box1"></div><div class="box2"></div>'+xs.map(function(x,i){var p=x.p,e=p?eff(p,x.slot):0,warn=p&&e<p.ovr-1;
+     return '<div class="slot" data-i="'+i+'" style="left:'+pos[i].x+'%;top:'+pos[i].y+'%"><div class="disc'+(warn?' warn':'')+'">'+(p?Math.round(e):'')+'</div><div class="nm">'+(p?esc(p.name.split(' ')[0]):'（空き）')+'<em>'+x.slot+(p?' '+p.grade+'年':'')+'</em></div></div>';}).join('')+'</div>'
+   +'<p class="hint">選手をタップすると、入れ替えやポジション変更ができます。赤い数字は本職ではないポジション。</p>'
+   +'<label class="fld">基本の形から選ぶ<select id="t-form"><option value="">'+esc(S.form)+'</option>'+Object.keys(BANDS).map(function(f){return '<option value="'+f+'">'+f+'</option>';}).join('')+'</select></label>'
    +'<label class="fld">戦術<select id="t-tac">'+Object.keys(TACS).map(function(k){return '<option value="'+k+'"'+(k===S.tac?' selected':'')+'>'+TACS[k].n+'（'+TACS[k].d+'）</option>';}).join('')+'</select></label>'
-   +'<div class="str"><div><b>'+Math.round(st)+'</b><s>チーム戦力</s></div><div><b>'+Math.round(S.chem)+'</b><s>連携</s></div><div><b>'+members()+'</b><s>部員総数</s></div></div>'
-   +'<p class="sub" style="margin-top:10px">選手をタップすると入れ替えできます。数字はそのポジションでの力。</p><ul class="xi" id="t-xi">'
-   +xs.map(function(x,i){var p=x.p;if(!p)return '<li data-i="'+i+'">'+posTag(x.slot)+'<div class="nm">（空き）</div><div></div></li>';var e=eff(p,x.slot);
-    return '<li data-i="'+i+'">'+posTag(x.slot)+'<div class="nm">'+esc(p.name)+'<small style="display:block;font-size:11px;color:var(--dim)">'+p.grade+'年 ・ 本職'+p.pos+(S.captain===p.id?' ・ キャプテン':'')+'</small></div><div class="ef'+(e<p.ovr-1?' lo':'')+'">'+Math.round(e)+'</div></li>';}).join('')+'</ul>'
    +'<button class="btn small cta" id="t-best">ベストメンバーで組む</button>'
-   +'<h3 style="margin-top:18px;font-size:15px">ベンチ</h3><ul class="plist">'+benchList().map(function(p){return pRow(p);}).join('')+'</ul>';
+   +'<h3 style="margin-top:18px;font-size:15px">ベンチ</h3><ul class="plist" id="t-bench">'+benchList().map(function(p){return pRow(p);}).join('')+'</ul>';
  }else{
-  var list=tab==='a'?S.A:S.B;
-  h+='<p class="sub" style="margin-top:8px">'+(tab==='a'?'Aチームは30人まで。':'Bチームの選手は少し伸びにくい。コーチから推薦が来ることも。')+'タップで詳細。</p><ul class="plist" id="t-list">'+sortPos(list).map(function(p){return pRow(p,{sub:p.s.app+'試合'+p.s.g+'得点'});}).join('')+'</ul>';
-  if(!list.length)h+='<p class="sub">まだいません。部員が増えるとBチームができます。</p>';
+  h+='<p class="sub" style="margin-top:8px">Aチームは30人まで。タップで能力を見られます。</p><ul class="plist" id="t-list">'+sortPos(S.A).map(function(p){return pRow(p,{sub:p.s.app+'試合'+p.s.g+'得点'});}).join('')+'</ul>';
+  if(S.B.length)h+='<p class="sub" style="margin-top:12px">Bチームの'+S.B.length+'人は、B監督におまかせ。いい選手がいれば推薦が来ます。</p>';
  }
  h+='<button class="btn ghost cta" id="t-back">戻る</button></div>';
  $('s-team').innerHTML=h;show('s-team');topNow();
  var ch=document.querySelectorAll('#s-team .chip');for(var i=0;i<ch.length;i++)ch[i].onclick=function(){teamScreen(this.getAttribute('data-t'));};
  $('t-back').onclick=toHome;
  if(tab==='xi'){
-  $('t-form').onchange=function(){S.form=this.value;bestXI();teamScreen('xi');};
+  $('t-form').onchange=function(){if(!this.value)return;presetSet(this.value);bestXI();teamScreen('xi');};
   $('t-tac').onchange=function(){S.tac=this.value;teamScreen('xi');};
   $('t-best').onclick=function(){bestXI();teamScreen('xi');};
-  $('t-xi').onclick=function(e){var li=e.target.closest('li');if(li)pickSlot(+li.getAttribute('data-i'));};
+  $('t-pitch').onclick=function(e){var sl=e.target.closest('.slot');if(sl)slotModal(+sl.getAttribute('data-i'));};
+  $('t-bench').onclick=function(e){var li=e.target.closest('li');if(li)playerModal(getP(li.getAttribute('data-id')));};
  }else{
-  var tl=$('t-list');if(tl)tl.onclick=function(e){var li=e.target.closest('li');if(li)playerModal(getP(li.getAttribute('data-id')),tab);};
+  $('t-list').onclick=function(e){var li=e.target.closest('li');if(li)playerModal(getP(li.getAttribute('data-id')));};
  }
 }
-function pickSlot(i){
- var slot=FORMS[S.form][i];
+function locate(i){var k=i-1,b=0;while(k>=S.fbl[b]){k-=S.fbl[b];b++;}return {b:b,k:k};}
+function canMove(i,dir){
+ if(i===0)return false;
+ var L=locate(i),n=S.fbl.length,t=L.b+dir;
+ if(t<0||t>=n||S.fbl[t]>=5)return false;
+ if(L.b===0&&S.fbl[0]<=3)return false;
+ if(S.fbl[L.b]===1&&(L.b===n-1||n<=3))return false;
+ if(t===n-1&&S.fbl[t]>=3)return false;
+ if(n===3&&L.b===1&&S.fbl[1]<=2)return false;
+ return true;
+}
+function moveSlot(i,dir){
+ var L=locate(i),bands=bandsOf(),s=bands[L.b].splice(L.k,1)[0],t=L.b+dir;
+ s.r=t===0?'CB':t===bands.length-1?'CF':'CM';bands[t].push(s);setBands(bands);
+}
+function slotModal(i){
+ var slot=S.fs[i],cur=getP(S.xi[i]);
+ var h='<h3>'+slot+'（'+POSJ[slot]+'）</h3>'+(cur?'<p class="sub" style="margin:4px 0 0">いまは '+esc(cur.name)+'（本職'+cur.pos+'）</p>':'');
+ if(i>0){
+  var L=locate(i),bands=bandsOf(),band=bands[L.b],wides=band.filter(function(s,k){return k!==L.k&&isWide(s.r);}).length;
+  h+='<div class="sub" style="margin-top:12px;font-weight:700">ポジションを変える</div><div class="chips">'+bandRoles(L.b).map(function(r){var dis=isWide(r)&&wides>=2;return '<button class="chip'+(r===slot?' on':'')+'" data-r="'+r+'"'+(dis?' disabled style="opacity:.35"':'')+'>'+r+'</button>';}).join('')+'</div>'
+   +'<div class="btnrow"><button class="btn ghost small" id="sm-f"'+(canMove(i,1)?'':' disabled')+'>1列前へ</button><button class="btn ghost small" id="sm-b"'+(canMove(i,-1)?'':' disabled')+'>1列後ろへ</button></div>';
+ }
  var list=S.A.filter(function(p){return p.inj<=0;}).sort(function(a,b){return eff(b,slot)-eff(a,slot);});
- modal('<h3>'+slot+'（'+POSJ[slot]+'）に入れる選手</h3><ul class="plist" id="ps-l">'+list.map(function(p){var inx=S.xi.indexOf(p.id);return pRow(p,{v:Math.round(eff(p,slot)),sub:'本職'+p.pos+(inx>=0?' ・ 出場中（'+FORMS[S.form][inx]+'）':'')});}).join('')+'</ul><button class="btn ghost small cta" id="ps-c">やめる</button>');
+ h+='<div class="sub" style="margin-top:14px;font-weight:700">この位置に入れる選手</div><ul class="plist" id="ps-l">'+list.map(function(p){var inx=S.xi.indexOf(p.id);return pRow(p,{v:Math.round(eff(p,slot)),sub:'本職'+p.pos+(inx>=0?' ・ 出場中（'+S.fs[inx]+'）':'')},p===cur?'off':'');}).join('')+'</ul>'
+  +'<div class="btnrow">'+(cur?'<button class="btn ghost small" id="ps-d">能力を見る</button>':'')+'<button class="btn small" id="ps-c">閉じる</button></div>';
+ modal(h);
  $('ps-c').onclick=closeModal;
+ if(cur)$('ps-d').onclick=function(){playerModal(cur);};
+ var rc=document.querySelectorAll('#modal-box .chip');
+ for(var k=0;k<rc.length;k++)rc[k].onclick=function(){if(this.disabled)return;S.fs[i]=this.getAttribute('data-r');setBands(bandsOf());closeModal();teamScreen('xi');};
+ if(i>0){$('sm-f').onclick=function(){if(canMove(i,1)){moveSlot(i,1);closeModal();teamScreen('xi');}};$('sm-b').onclick=function(){if(canMove(i,-1)){moveSlot(i,-1);closeModal();teamScreen('xi');}};}
  $('ps-l').onclick=function(e){var li=e.target.closest('li');if(!li)return;var id=li.getAttribute('data-id'),j=S.xi.indexOf(id);if(j>=0)S.xi[j]=S.xi[i];S.xi[i]=id;closeModal();teamScreen('xi');};
 }
-function playerModal(p,tab){
- var gtT={early:'早熟',norm:'ふつう',late:'晩成'};
- var h='<div style="display:flex;justify-content:space-between;align-items:flex-start"><div>'+posTag(p.pos)+'<h3 style="font-size:22px;margin-top:6px">'+esc(p.name)+'</h3><div class="sub">'+p.grade+'年 ・ '+POSJ[p.pos]+' ・ '+p.ht+'cm'+(p.from?' ・ '+esc(p.from)+'出身':'')+'</div></div><div class="num" style="font-size:44px;line-height:1">'+ov(p)+'</div></div>'
+function playerModal(p){
+ if(!p)return;
+ var lab=p.pos==='GK'?ABGK:ABJ;
+ var h='<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><div>'+posTag(p.pos)+'<h3 style="font-size:22px;margin-top:6px">'+esc(p.name)+'</h3><div class="sub">'+p.grade+'年 ・ '+POSJ[p.pos]+' ・ '+p.ht+'cm</div>'+(p.from?'<div class="sub">'+esc(p.from)+'出身</div>':'')+'</div><div style="text-align:center"><div class="num" style="font-size:44px;line-height:1">'+ov(p)+'</div><div class="sub" style="font-size:10px">総合</div></div></div>'
+  +'<div class="abs">'+AB.map(function(k){var v=abv(p,k);return '<div class="ab"><s>'+lab[k]+'</s><div class="bar"><i class="'+(v>=ov(p)+5?'hi':'')+'" style="width:'+v+'%"></i></div><u>'+v+'</u></div>';}).join('')+'</div>'
   +'<div class="kv" style="margin-top:12px"><s>今季</s><b>'+p.s.app+'試合 '+p.s.g+'得点 '+p.s.a+'アシスト</b><s>通算</s><b>'+p.c.app+'試合 '+p.c.g+'得点 '+p.c.a+'アシスト</b><s>今年の成長</s><b>'+(p.gy>=0?'+':'')+p.gy.toFixed(1)+'</b><s>入部</s><b>'+(p.src==='scout'?'スカウト':p.src==='init'?'監督就任前から':'一般入部')+'</b>'+(p.inj>0?'<s>ケガ</s><b class="inj">残り'+p.inj+'ヶ月</b>':'')+'</div><div class="btnrow">';
- if(tab==='a')h+='<button class="btn ghost small" id="pm-mv">Bチームに回す</button>';
- if(tab==='b')h+='<button class="btn ghost small" id="pm-mv"'+(S.A.length>=30?' disabled':'')+'>Aチームに上げる</button>';
+ if(inA(p.id)&&S.A.length>12)h+='<button class="btn ghost small" id="pm-mv">Bチームに回す</button>';
  h+='<button class="btn small" id="pm-c">閉じる</button></div>';
- if(tab==='b'&&S.A.length>=30)h+='<p class="hint">Aチームが30人いっぱいです。先に誰かをBに回してください。</p>';
  modal(h);
  $('pm-c').onclick=closeModal;
- var mv=$('pm-mv');if(mv)mv.onclick=function(){if(tab==='a'){if(S.A.length<=12)return;moveToB(p);}else moveToA(p);closeModal();teamScreen(tab);};
+ var mv=$('pm-mv');if(mv)mv.onclick=function(){modal('<h3>'+esc(p.name)+'をBチームに回す？</h3><p class="sub" style="margin-top:6px">Bチームはおまかせになります。戻すには、B監督の推薦を待つことになります。</p><div class="btnrow"><button class="btn ghost small" id="mb-n">やめる</button><button class="btn small" id="mb-y">回す</button></div>');$('mb-n').onclick=closeModal;$('mb-y').onclick=function(){moveToB(p);closeModal();teamScreen('a');};};
 }
 
 /* ============ 順位表・記録 ============ */
@@ -1506,7 +1593,7 @@ function load(){try{var t=localStorage.getItem(SAVEKEY);if(!t)return null;var s=
 initSetup();
 (function(){
  var sv=load();
- if(sv){$('btn-cont').style.display='block';$('btn-cont').onclick=function(){S=sv;toHome();};}
+ if(sv){$('btn-cont').style.display='block';$('btn-cont').onclick=function(){S=sv;if(!S.fs){presetSet(BANDS[S.form]?S.form:'4-4-2');bestXI();}allP().forEach(function(p){if(!p.off)p.off=mkOff(p.pos);});toHome();};}
  $('btn-new').onclick=function(){show('s-setup');};
  $('btn-back').onclick=function(){show('s-title');};
  $('btn-go').onclick=startNew;
