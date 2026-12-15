@@ -259,7 +259,7 @@ details.fold[open] summary::after{content:"－";}
  <button class="btn cta" id="btn-new">監督を引き受ける</button>
  <button class="btn ghost cta" id="btn-cont" style="display:none;margin-top:10px">続きから</button>
  <button class="btn ghost small cta" id="btn-titles" style="margin-top:10px">称号コレクション</button>
- <div class="foot"><span class="nw">Football Champion Road シリーズ</span><br><a class="nw" href="https://kanasama0809.github.io/FCRJ/">FCRJ（Jリーグ版）</a><br><a class="nw" href="https://kanasama0809.github.io/FCRE/">FCRE（欧州版）</a><br><a class="nw" href="https://kanasama0809.github.io/FLR/">FLR（選手キャリア版）</a><br>KanasamaGames ・ ver 1.6</div>
+ <div class="foot"><span class="nw">Football Champion Road シリーズ</span><br><a class="nw" href="https://kanasama0809.github.io/FCRJ/">FCRJ（Jリーグ版）</a><br><a class="nw" href="https://kanasama0809.github.io/FCRE/">FCRE（欧州版）</a><br><a class="nw" href="https://kanasama0809.github.io/FLR/">FLR（選手キャリア版）</a><br>KanasamaGames ・ ver 1.7</div>
 </section>
 
 <section class="screen" id="s-setup">
@@ -268,7 +268,7 @@ details.fold[open] summary::after{content:"－";}
   <h2>学校をつくる</h2>
   <p class="sub" style="margin-top:6px">あなたが監督を頼まれた学校です。</p>
   <label class="fld">学校名
-   <div class="namerow"><input type="text" id="in-name" maxlength="8" placeholder="例：千住"><select id="in-type"></select></div>
+   <div class="namerow"><input type="text" id="in-name" maxlength="8" placeholder="例：桜ヶ丘"><select id="in-type"></select></div>
   </label>
   <label class="fld">所在地<select id="in-pref"></select></label>
   <p class="preview" id="pv"></p>
@@ -881,12 +881,12 @@ function initSetup(){
  STYPES.forEach(function(x){var o=document.createElement('option');o.value=x;o.textContent=x;t.appendChild(o);});
  PREFS.forEach(function(x,i){var o=document.createElement('option');o.value=i;o.textContent=x[1];p.appendChild(o);});
  p.value=12;
- function pv(){var n=$('in-name').value.trim()||'千住';$('pv').innerHTML='大会での表示：<b>'+esc(dispName(n,t.value))+'</b>（'+PREFS[+p.value][1]+'）';}
+ function pv(){var n=$('in-name').value.trim()||'桜ヶ丘';$('pv').innerHTML='大会での表示：<b>'+esc(dispName(n,t.value))+'</b>（'+PREFS[+p.value][1]+'）';}
  $('in-name').oninput=pv;t.onchange=pv;p.onchange=pv;pv();
 }
 function dispName(n,type){return (type==='高校'||type==='高等学校')?n:n+type.replace('高校','');}
 function startNew(){
- var n=$('in-name').value.trim()||'千住',type=$('in-type').value,pi=+$('in-pref').value;
+ var n=$('in-name').value.trim()||'桜ヶ丘',type=$('in-type').value,pi=+$('in-pref').value;
  S={v:1,nid:1,tid:1,teams:{},tnames:{},school:{name:n,type:type,full:n+type,disp:dispName(n,type),pi:pi},
   year:1,y0:2027,month:4,rep:4,trust:50,warn:0,chem:30,form:'4-4-2',fs:null,fbl:null,tac:'poss',xi:[],A:[],B:[],extra:6,
   recruits:[],offers:[],lost:[],hist:[],hall:[],titles:[],grads:[],natApps:0,anime:[],goalTier:0,cands:null,slotsLeft:0,shares:[]};
