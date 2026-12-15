@@ -205,6 +205,12 @@ details.fold[open] summary::after{content:"－";}
 .ab .bar i.hi{background:var(--amber);}
 .ab u{text-decoration:none;font-family:"Oswald",sans-serif;font-weight:700;font-size:14px;text-align:right;}
 .chip:disabled{cursor:default;}
+.slot{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;}
+.slot.drag{z-index:5;}.slot.drag .disc{transform:scale(1.18);box-shadow:0 0 0 3px var(--amber),0 6px 14px rgba(0,0,0,.5);}
+.fg{display:block;width:56px;height:4px;border-radius:2px;background:rgba(242,245,238,.16);overflow:hidden;margin:3px 0 1px;}
+.fg i{display:block;height:100%;background:#7BE0A1;}.fg i.md{background:var(--amber);}.fg i.lo{background:var(--clay);}
+.fg.s{width:34px;margin:0 auto 2px;}
+.ab .bar i.ok{background:#7BE0A1;}.ab .bar i.md{background:var(--amber);}.ab .bar i.lo{background:var(--clay);}
 .nw{display:inline-block;}
 .fx .h,.fx .s,.fx .k{max-width:420px;width:100%;}
 .toast{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top,0px));transform:translate(-50%,-140%);z-index:60;width:calc(100% - 24px);max-width:440px;background:var(--deep);border:2px solid var(--amber);border-radius:8px;padding:10px 14px;box-shadow:0 10px 26px rgba(0,0,0,.45);transition:transform .45s cubic-bezier(.2,.9,.3,1.2),opacity .3s;opacity:0;pointer-events:none;}
@@ -402,25 +408,18 @@ var BANDS={
 var XS={1:[50],2:[34,66],3:[20,50,80],4:[12,37,63,88],5:[9,29,50,71,91]};
 var YS={3:[78,50,20],4:[80,60,39,17]};
 function isWide(r){return r==='SB'||r==='WG';}
-function presetSet(k){var b=BANDS[k];S.fs=['GK'];S.fbl=[];b.forEach(function(x){S.fbl.push(x.length);x.forEach(function(r){S.fs.push(r);});});S.form=k;}
-function bandsOf(){var out=[],k=1;S.fbl.forEach(function(n){var b=[];for(var j=0;j<n;j++){b.push({r:S.fs[k],id:S.xi[k]});k++;}out.push(b);});return out;}
-function sortBand(b){var w=b.filter(function(s){return isWide(s.r);}),c=b.filter(function(s){return !isWide(s.r);});return w.length===2?[w[0]].concat(c,[w[1]]):c.concat(w);}
-function setBands(bands){
- var fs=['GK'],xi=[S.xi[0]];S.fbl=[];
- bands.forEach(function(b){if(!b.length)return;b=sortBand(b);S.fbl.push(b.length);b.forEach(function(x){fs.push(x.r);xi.push(x.id||null);});});
- S.fs=fs;S.xi=xi;S.form=fName();
+function roleAt(x,y){var e=x<24||x>76;if(y>=70)return e?'SB':'CB';if(y>=57)return e?'SB':'DM';if(y>=43)return e?'WG':'CM';if(y>=29)return e?'WG':'OM';return e?'WG':'CF';}
+function presetSet(k){var b=BANDS[k],ys=YS[b.length]||YS[3];S.fs=['GK'];S.fpos=[{x:50,y:92}];b.forEach(function(row,bi){row.forEach(function(r,j){S.fs.push(r);S.fpos.push({x:XS[row.length][j],y:ys[bi]});});});S.form=k;}
+function slotXY(){return S.fpos;}
+function clusterName(){
+ var ys=S.fpos.slice(1).map(function(p){return p.y;}).sort(function(a,b){return b-a;}),g=[],c=1;
+ for(var i=1;i<ys.length;i++){if(ys[i-1]-ys[i]>7){g.push(c);c=1;}else c++;}g.push(c);return g.join('-');
 }
-function fName(){
- var n=S.fbl.join('-');
- for(var k in BANDS){var b=BANDS[k],fs=['GK'];b.forEach(function(x){fs=fs.concat(x);});if(fs.join()===S.fs.join())return k;}
- return n+'（カスタム）';
+function migrateForm(){
+ if(S.fpos)return;
+ if(S.fs&&S.fbl){var out=[{x:50,y:92}],yy=YS[S.fbl.length]||YS[3];S.fbl.forEach(function(n,bi){XS[n].forEach(function(x){out.push({x:x,y:yy[bi]});});});S.fpos=out;}
+ else{presetSet(BANDS[S.form]?S.form:'4-4-2');bestXI();}
 }
-function slotXY(){
- var out=[{x:50,y:92}],ys=YS[S.fbl.length]||YS[3];
- S.fbl.forEach(function(n,bi){XS[n].forEach(function(x){out.push({x:x,y:ys[bi]});});});
- return out;
-}
-function bandRoles(bi){var n=S.fbl.length;if(bi===0)return ['CB','SB'];if(bi===n-1)return ['CF','WG','OM'];var r=['DM','CM','OM','WG'];if(S.fbl[0]===3)r.push('SB');return r;}
 var TACS={bal:{n:'バランス',d:'攻守のバランスをとる',f:1,a:1},
  atk:{n:'攻撃的',d:'点を取りにいくが、失点も増える',f:1.13,a:1.12},
  def:{n:'守備的',d:'しっかり守る。点は入りにくい',f:.85,a:.8},
@@ -564,6 +563,8 @@ function aptm(p,slot){
  return ADJ[p.pos].indexOf(slot)>=0?.9:.75;
 }
 function eff(p,slot){return p.ovr*aptm(p,slot);}
+function effC(p,slot){return eff(p,slot)*(1-(p.fat||0)/600);}
+function stam(p){return Math.round(100-(p.fat||0));}
 function sortPos(list){return list.slice().sort(function(a,b){return (PORD[a.pos]-PORD[b.pos])||(b.ovr-a.ovr);});}
 function posTag(pos){return '<span class="pos '+PGRP[pos]+'">'+pos+'</span>';}
 
@@ -574,7 +575,7 @@ function bestXI(){
  var order=slots.map(function(s,i){return i;}).sort(function(a,b){return (slots[a]==='GK'?-1:0)-(slots[b]==='GK'?-1:0);});
  order.forEach(function(i){
   var best=null,bv=-1;
-  S.A.forEach(function(p){if(used[p.id]||p.inj>0)return;var v=eff(p,slots[i]);if(v>bv){bv=v;best=p;}});
+  S.A.forEach(function(p){if(used[p.id]||p.inj>0)return;var v=effC(p,slots[i]);if(v>bv){bv=v;best=p;}});
   if(best){xi[i]=best.id;used[best.id]=1;}else xi[i]=null;
  });
  S.xi=xi;
@@ -586,14 +587,14 @@ function ensureXI(){
  for(i=0;i<11;i++){
   if(S.xi[i])continue;
   var best=null,bv=-1;
-  S.A.forEach(function(q){if(used[q.id]||q.inj>0)return;var v=eff(q,slots[i]);if(v>bv){bv=v;best=q;}});
+  S.A.forEach(function(q){if(used[q.id]||q.inj>0)return;var v=effC(q,slots[i]);if(v>bv){bv=v;best=q;}});
   if(best){S.xi[i]=best.id;used[best.id]=1;}
  }
  return fixed;
 }
 function xiList(){var slots=S.fs;return S.xi.map(function(id,i){return {slot:slots[i],p:getP(id)};});}
 function strengthOf(on){
- var s=0;on.forEach(function(x){s+=x.p?eff(x.p,x.slot):18;});
+ var s=0;on.forEach(function(x){s+=x.p?effC(x.p,x.slot):18;});
  return s/11+(S.chem-50)*.06;
 }
 function benchList(){
@@ -613,7 +614,7 @@ function simMatch(opp,cfg){
  var on=xiList().filter(function(x){return x.p;});
  var bench=benchList();
  var T0=TACS[S.tac],ev=[],gf=0,ga=0,subs=0,partic={};
- on.forEach(function(x){partic[x.p.id]=x.p;});
+ var mins={};on.forEach(function(x){partic[x.p.id]=x.p;mins[x.p.id]=90;});
  var os=opp.st+gauss()*1.2;
  var lost=lostIn(opp.id);
  if(fixed.length)ev.push({m:0,t:'スタメン変更：'+fixed.join('、')+'（ケガ）の代わりを入れた',c:'ph'});
@@ -651,7 +652,7 @@ function simMatch(opp,cfg){
   var losing=gf<ga,cand=on.filter(function(x){return x.slot!=='GK';});
   var out;
   if(losing&&m>=70){var d=cand.filter(function(x){return PGRP[x.slot]==='df'||x.slot==='DM';});out=d.length?d.sort(function(a,b){return eff(a.p,a.slot)-eff(b.p,b.slot);})[0]:null;}
-  if(!out)out=cand.sort(function(a,b){return (eff(a.p,a.slot)+(a.p.grade*1.5))-(eff(b.p,b.slot)+(b.p.grade*1.5))+gauss()*3;})[0];
+  if(!out)out=cand.sort(function(a,b){return (effC(a.p,a.slot)-(a.p.fat||0)*.08)-(effC(b.p,b.slot)-(b.p.fat||0)*.08)+gauss()*2;})[0];
   var slot=out.slot;
   if(losing&&m>=70&&(PGRP[slot]==='df'||slot==='DM'))slot=Math.random()<.5?'CF':'WG';
   var inn=bench.slice().sort(function(a,b){return eff(b,slot)-eff(a,slot);})[0];
@@ -659,13 +660,13 @@ function simMatch(opp,cfg){
   if(eff(inn,slot)<eff(out.p,out.slot)-9&&!(losing&&m>=70))return;
   bench.splice(bench.indexOf(inn),1);
   ev.push({m:m,t:'交代 IN '+inn.name+' ／ OUT '+out.p.name+(slot!==out.slot?'（攻撃的に）':''),c:'sub'});
-  out.p=inn;out.slot=slot;partic[inn.id]=inn;subs++;
+  mins[out.p.id]=m;mins[inn.id]=90-m;out.p=inn;out.slot=slot;partic[inn.id]=inn;subs++;
  }
  ev.push({m:0,t:'キックオフ',c:'ph'});
  seg(1,45);
  ev.push({m:45.5,t:'前半終了',c:'ph',half:1});
  seg(46,60);doSub(60+rnd(3));
- seg(61,72);doSub(70+rnd(4));if(Math.random()<.6)doSub(73+rnd(3));
+ seg(61,72);var tired=on.filter(function(x){return (x.p.fat||0)>=65;});if(tired.length)ev.push({m:68,t:pick(tired).p.name+'の足が止まってきた…',c:''});doSub(70+rnd(4));if(Math.random()<.6)doSub(73+rnd(3));
  seg(73,90);if(Math.random()<.5)doSub(80+rnd(4));
  var et=false,pk=null;
  if(cfg.ko&&gf===ga){
@@ -679,8 +680,10 @@ function simMatch(opp,cfg){
  ev.push({m:200,t:'試合終了',c:'ph'});
  /* 出場・ケガ */
  var injs=[];
+ S.A.forEach(function(q){q.fat=Math.max(0,(q.fat||0)-8);});
  for(var id in partic){var p=partic[id];p.s.app++;p.c.app++;
-  if(Math.random()<.011*(S.injMul||1)){p.inj=1+rnd(3);injs.push(p);}}
+  if(Math.random()<.011*(S.injMul||1)*(1+(p.fat||0)/80)){p.inj=1+rnd(3);injs.push(p);}
+  p.fat=Math.min(100,(p.fat||0)+16*((mins[id]||45)/90)*(1.22-abv(p,'STA')/250));}
  var me=strengthOf(on);
  var poss=clamp(Math.round(50+(me-os)*.8+(T0.pos?6:0)-(T0.cnt?6:0)-(S.tac==='def'?5:0)+gauss()*3),28,72);
  var sh1=Math.min(26,gf+2+pois(Math.min(3,lam(me,os,true))*3.2)),sh2=Math.min(26,ga+2+pois(Math.min(3,lam(me,os,false))*3.2));
@@ -858,8 +861,9 @@ function infoScreen(o){
  $('info-next').onclick=function(){if(o.fn)o.fn();else go();};
  if(o.after)o.after();
 }
+function fgauge(p){var v=stam(p);return '<span class="fg"><i class="'+(v<45?'lo':v<70?'md':'')+'" style="width:'+v+'%"></i></span>';}
 function pRow(p,right,cls){
- return '<li class="'+(cls||'')+'" data-id="'+p.id+'">'+posTag(p.pos)+'<div class="nm">'+esc(p.name)+'<small>'+p.grade+'年'+(p.inj>0?' <span class="inj">ケガ 残り'+p.inj+'ヶ月</span>':'')+(right&&right.sub?' ・ '+right.sub:'')+'</small></div><div class="ov">'+(right&&right.v!==undefined?right.v:ov(p))+'</div></li>';
+ return '<li class="'+(cls||'')+'" data-id="'+p.id+'">'+posTag(p.pos)+'<div class="nm">'+esc(p.name)+(inA(p.id)?fgauge(p):'')+'<small>'+p.grade+'年'+(p.inj>0?' <span class="inj">ケガ 残り'+p.inj+'ヶ月</span>':'')+(right&&right.sub?' ・ '+right.sub:'')+'</small></div><div class="ov">'+(right&&right.v!==undefined?right.v:ov(p))+'</div></li>';
 }
 
 /* ============ 開始 ============ */
@@ -959,6 +963,7 @@ function runMonth(fk){
  S.focus=fk;S.injMul=f.inj;S.mlog=[];ss.mres=[];
  allP().forEach(function(p){if(p.inj>0){p.inj=Math.max(0,p.inj-1-(f.heal||0));if(p.inj===0&&inA(p.id))S.mlog.push(p.name+'がケガから復帰');}});
  grow(f);
+ var rec={rest:50,phy:18,camp:12}[fk]||30;allP().forEach(function(p){p.fat=Math.max(0,(p.fat||0)-rec);});
  S.chem=clamp(S.chem+f.chem,0,100);
  Q=[];
  if(Math.random()<.65)Q.push(stepEvent);
@@ -1455,11 +1460,11 @@ function teamScreen(tab){
  var h='<div class="sec"><div class="kicker">TEAM</div><h2>メンバー</h2><div class="chips"><button class="chip'+(tab==='xi'?' on':'')+'" data-t="xi">布陣・スタメン</button><button class="chip'+(tab==='a'?' on':'')+'" data-t="a">選手一覧 '+S.A.length+'人</button></div>';
  if(tab==='xi'){
   var xs=xiList(),st=strengthOf(xs),pos=slotXY();
-  h+='<div class="str"><div><b>'+Math.round(st)+'</b><s>チーム戦力</s></div><div><b>'+Math.round(S.chem)+'</b><s>連携</s></div><div><b class="fn">'+esc(S.fbl.join('-'))+'</b><s>布陣</s></div></div>'
-   +'<div class="pitchbox" id="t-pitch"><div class="box1"></div><div class="box2"></div>'+xs.map(function(x,i){var p=x.p,e=p?eff(p,x.slot):0,warn=p&&e<p.ovr-1;
-     return '<div class="slot" data-i="'+i+'" style="left:'+pos[i].x+'%;top:'+pos[i].y+'%"><div class="disc'+(warn?' warn':'')+'">'+(p?Math.round(e):'')+'</div><div class="nm">'+(p?esc(p.name.split(' ')[0]):'（空き）')+'<em>'+x.slot+(p?' '+p.grade+'年':'')+'</em></div></div>';}).join('')+'</div>'
-   +'<p class="hint">選手をタップすると、入れ替えやポジション変更ができます。赤い数字は本職ではないポジション。</p>'
-   +'<label class="fld">基本の形から選ぶ<select id="t-form"><option value="">'+esc(S.form)+'</option>'+Object.keys(BANDS).map(function(f){return '<option value="'+f+'">'+f+'</option>';}).join('')+'</select></label>'
+  h+='<div class="str"><div><b>'+Math.round(st)+'</b><s>チーム戦力</s></div><div><b>'+Math.round(S.chem)+'</b><s>連携</s></div><div><b class="fn">'+esc(clusterName())+'</b><s>布陣</s></div></div>'
+   +'<div class="pitchbox" id="t-pitch"><div class="box1"></div><div class="box2"></div>'+xs.map(function(x,i){var p=x.p,e=p?eff(p,x.slot):0,warn=p&&e<p.ovr-1;var v=p?stam(p):100;
+     return '<div class="slot" data-i="'+i+'" style="left:'+pos[i].x+'%;top:'+pos[i].y+'%"><div class="disc'+(warn?' warn':'')+'">'+(p?Math.round(e):'')+'</div>'+(p?'<span class="fg s"><i class="'+(v<45?'lo':v<70?'md':'')+'" style="width:'+v+'%"></i></span>':'')+'<div class="nm">'+(p?esc(p.name.split(' ')[0]):'（空き）')+'<em>'+x.slot+(p?' '+p.grade+'年':'')+'</em></div></div>';}).join('')+'</div>'
+   +'<p class="hint">選手を<b>ドラッグ</b>すると位置を動かせます（場所でポジションが決まります）。タップで入れ替え。<br>赤い数字は本職ではないポジション。下のバーは体力。</p>'
+   +'<label class="fld">基本の形から選ぶ<select id="t-form"><option value="">いまの布陣：'+esc(S.form)+'</option>'+Object.keys(BANDS).map(function(f){return '<option value="'+f+'">'+f+'</option>';}).join('')+'</select></label>'
    +'<label class="fld">戦術<select id="t-tac">'+Object.keys(TACS).map(function(k){return '<option value="'+k+'"'+(k===S.tac?' selected':'')+'>'+TACS[k].n+'（'+TACS[k].d+'）</option>';}).join('')+'</select></label>'
    +'<button class="btn small cta" id="t-best">ベストメンバーで組む</button>'
    +'<h3 style="margin-top:18px;font-size:15px">ベンチ</h3><ul class="plist" id="t-bench">'+benchList().map(function(p){return pRow(p);}).join('')+'</ul>';
@@ -1475,44 +1480,43 @@ function teamScreen(tab){
   $('t-form').onchange=function(){if(!this.value)return;presetSet(this.value);bestXI();teamScreen('xi');};
   $('t-tac').onchange=function(){S.tac=this.value;teamScreen('xi');};
   $('t-best').onclick=function(){bestXI();teamScreen('xi');};
-  $('t-pitch').onclick=function(e){var sl=e.target.closest('.slot');if(sl)slotModal(+sl.getAttribute('data-i'));};
+  pitchDrag();
   $('t-bench').onclick=function(e){var li=e.target.closest('li');if(li)playerModal(getP(li.getAttribute('data-id')));};
  }else{
   $('t-list').onclick=function(e){var li=e.target.closest('li');if(li)playerModal(getP(li.getAttribute('data-id')));};
  }
 }
-function locate(i){var k=i-1,b=0;while(k>=S.fbl[b]){k-=S.fbl[b];b++;}return {b:b,k:k};}
-function canMove(i,dir){
- if(i===0)return false;
- var L=locate(i),n=S.fbl.length,t=L.b+dir;
- if(t<0||t>=n||S.fbl[t]>=5)return false;
- if(L.b===0&&S.fbl[0]<=3)return false;
- if(S.fbl[L.b]===1&&(L.b===n-1||n<=3))return false;
- if(t===n-1&&S.fbl[t]>=3)return false;
- if(n===3&&L.b===1&&S.fbl[1]<=2)return false;
- return true;
-}
-function moveSlot(i,dir){
- var L=locate(i),bands=bandsOf(),s=bands[L.b].splice(L.k,1)[0],t=L.b+dir;
- s.r=t===0?'CB':t===bands.length-1?'CF':'CM';bands[t].push(s);setBands(bands);
+function pitchDrag(){
+ var pitch=$('t-pitch'),drag=null;
+ pitch.addEventListener('pointerdown',function(e){var sl=e.target.closest('.slot');if(!sl)return;e.preventDefault();drag={i:+sl.getAttribute('data-i'),sl:sl,x0:e.clientX,y0:e.clientY,moved:false};try{sl.setPointerCapture(e.pointerId);}catch(er){}});
+ pitch.addEventListener('pointermove',function(e){
+  if(!drag)return;var dx=e.clientX-drag.x0,dy=e.clientY-drag.y0;
+  if(!drag.moved&&Math.sqrt(dx*dx+dy*dy)<7)return;
+  if(drag.i===0)return;
+  drag.moved=true;var r=pitch.getBoundingClientRect();
+  drag.x=clamp((e.clientX-r.left)/r.width*100,7,93);drag.y=clamp((e.clientY-r.top)/r.height*100,9,82);
+  drag.sl.style.left=drag.x+'%';drag.sl.style.top=drag.y+'%';drag.sl.classList.add('drag');
+  var em=drag.sl.querySelector('em');if(em)em.textContent=roleAt(drag.x,drag.y);
+ });
+ function end(e){
+  if(!drag)return;var d=drag;drag=null;
+  if(!d.moved){slotModal(d.i);return;}
+  S.fpos[d.i]={x:Math.round(d.x),y:Math.round(d.y)};S.fs[d.i]=roleAt(d.x,d.y);
+  S.form=clusterName()+'（カスタム）';teamScreen('xi');
+ }
+ pitch.addEventListener('pointerup',end);
+ pitch.addEventListener('pointercancel',function(){drag=null;teamScreen('xi');});
 }
 function slotModal(i){
  var slot=S.fs[i],cur=getP(S.xi[i]);
  var h='<h3>'+slot+'（'+POSJ[slot]+'）</h3>'+(cur?'<p class="sub" style="margin:4px 0 0">いまは '+esc(cur.name)+'（本職'+cur.pos+'）</p>':'');
- if(i>0){
-  var L=locate(i),bands=bandsOf(),band=bands[L.b],wides=band.filter(function(s,k){return k!==L.k&&isWide(s.r);}).length;
-  h+='<div class="sub" style="margin-top:12px;font-weight:700">ポジションを変える</div><div class="chips">'+bandRoles(L.b).map(function(r){var dis=isWide(r)&&wides>=2;return '<button class="chip'+(r===slot?' on':'')+'" data-r="'+r+'"'+(dis?' disabled style="opacity:.35"':'')+'>'+r+'</button>';}).join('')+'</div>'
-   +'<div class="btnrow"><button class="btn ghost small" id="sm-f"'+(canMove(i,1)?'':' disabled')+'>1列前へ</button><button class="btn ghost small" id="sm-b"'+(canMove(i,-1)?'':' disabled')+'>1列後ろへ</button></div>';
- }
+ if(i>0)h+='<p class="hint">位置を変えたいときは、ピッチ上でドラッグしてね。</p>';
  var list=S.A.filter(function(p){return p.inj<=0;}).sort(function(a,b){return eff(b,slot)-eff(a,slot);});
  h+='<div class="sub" style="margin-top:14px;font-weight:700">この位置に入れる選手</div><ul class="plist" id="ps-l">'+list.map(function(p){var inx=S.xi.indexOf(p.id);return pRow(p,{v:Math.round(eff(p,slot)),sub:'本職'+p.pos+(inx>=0?' ・ 出場中（'+S.fs[inx]+'）':'')},p===cur?'off':'');}).join('')+'</ul>'
   +'<div class="btnrow">'+(cur?'<button class="btn ghost small" id="ps-d">能力を見る</button>':'')+'<button class="btn small" id="ps-c">閉じる</button></div>';
  modal(h);
  $('ps-c').onclick=closeModal;
  if(cur)$('ps-d').onclick=function(){playerModal(cur);};
- var rc=document.querySelectorAll('#modal-box .chip');
- for(var k=0;k<rc.length;k++)rc[k].onclick=function(){if(this.disabled)return;S.fs[i]=this.getAttribute('data-r');setBands(bandsOf());closeModal();teamScreen('xi');};
- if(i>0){$('sm-f').onclick=function(){if(canMove(i,1)){moveSlot(i,1);closeModal();teamScreen('xi');}};$('sm-b').onclick=function(){if(canMove(i,-1)){moveSlot(i,-1);closeModal();teamScreen('xi');}};}
  $('ps-l').onclick=function(e){var li=e.target.closest('li');if(!li)return;var id=li.getAttribute('data-id'),j=S.xi.indexOf(id);if(j>=0)S.xi[j]=S.xi[i];S.xi[i]=id;closeModal();teamScreen('xi');};
 }
 function playerModal(p){
@@ -1520,6 +1524,7 @@ function playerModal(p){
  var lab=p.pos==='GK'?ABGK:ABJ;
  var h='<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><div>'+posTag(p.pos)+'<h3 style="font-size:22px;margin-top:6px">'+esc(p.name)+'</h3><div class="sub">'+p.grade+'年 ・ '+POSJ[p.pos]+' ・ '+p.ht+'cm</div>'+(p.from?'<div class="sub">'+esc(p.from)+'出身</div>':'')+'</div><div style="text-align:center"><div class="num" style="font-size:44px;line-height:1">'+ov(p)+'</div><div class="sub" style="font-size:10px">総合</div></div></div>'
   +'<div class="abs">'+AB.map(function(k){var v=abv(p,k);return '<div class="ab"><s>'+lab[k]+'</s><div class="bar"><i class="'+(v>=ov(p)+5?'hi':'')+'" style="width:'+v+'%"></i></div><u>'+v+'</u></div>';}).join('')+'</div>'
+  +'<div class="ab" style="margin-top:2px"><s>体力</s><div class="bar"><i class="'+(stam(p)<45?'lo':stam(p)<70?'md':'ok')+'" style="width:'+stam(p)+'%"></i></div><u>'+stam(p)+'</u></div>'
   +'<div class="kv" style="margin-top:12px"><s>今季</s><b>'+p.s.app+'試合 '+p.s.g+'得点 '+p.s.a+'アシスト</b><s>通算</s><b>'+p.c.app+'試合 '+p.c.g+'得点 '+p.c.a+'アシスト</b><s>今年の成長</s><b>'+(p.gy>=0?'+':'')+p.gy.toFixed(1)+'</b><s>入部</s><b>'+(p.src==='scout'?'スカウト':p.src==='init'?'監督就任前から':'一般入部')+'</b>'+(p.inj>0?'<s>ケガ</s><b class="inj">残り'+p.inj+'ヶ月</b>':'')+'</div><div class="btnrow">';
  if(inA(p.id)&&S.A.length>12)h+='<button class="btn ghost small" id="pm-mv">Bチームに回す</button>';
  h+='<button class="btn small" id="pm-c">閉じる</button></div>';
@@ -1616,7 +1621,7 @@ function load(){try{var t=localStorage.getItem(SAVEKEY);if(!t)return null;var s=
 initSetup();
 (function(){
  var sv=load();
- if(sv){$('btn-cont').style.display='block';$('btn-cont').onclick=function(){S=sv;if(!S.fs){presetSet(BANDS[S.form]?S.form:'4-4-2');bestXI();}allP().forEach(function(p){if(!p.off)p.off=mkOff(p.pos);});toHome();};}
+ if(sv){$('btn-cont').style.display='block';$('btn-cont').onclick=function(){S=sv;if(!S.fs){presetSet(BANDS[S.form]?S.form:'4-4-2');bestXI();}migrateForm();allP().forEach(function(p){if(!p.off)p.off=mkOff(p.pos);});toHome();};}
  $('btn-new').onclick=function(){show('s-setup');};
  $('btn-back').onclick=function(){show('s-title');};
  $('btn-go').onclick=startNew;
